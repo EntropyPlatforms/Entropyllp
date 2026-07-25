@@ -18,6 +18,7 @@ import hero from "@/assets/hero.jpg";
 import pooja from "@/assets/pooja.jpg";
 import kartik from "@/assets/kartik.jpg";
 import adarsh from "@/assets/adarsh.jpg";
+import agraney from "@/assets/agraney.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
