@@ -299,7 +299,7 @@ function Why() {
   const stats = [
     ["10+", "Years combined experience"],
     ["30+", "Products shipped"],
-    ["3", "Founding partners, hands-on"],
+    ["4", "Founding partners, hands-on"],
     ["100%", "Conflict-free engagements"],
   ];
   return (
