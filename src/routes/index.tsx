@@ -18,6 +18,7 @@ import hero from "@/assets/hero.jpg";
 import pooja from "@/assets/pooja.jpg";
 import kartik from "@/assets/kartik.jpg";
 import adarsh from "@/assets/adarsh.jpg";
+import agraney from "@/assets/agraney.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -203,6 +204,7 @@ function Trusted() {
       tag: "Legal Advisory",
       font: "font-serif italic",
     },
+    { name: "Inor Fresh", tag: "Fresh Food & Dairy", font: "font-sans font-semibold" },
   ];
   return (
     <section className="bg-background border-b border-border/60">
@@ -210,7 +212,7 @@ function Trusted() {
         <p className="text-center text-xs tracking-[0.25em] uppercase text-muted-foreground">
           Trusted by teams we're proud of
         </p>
-        <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {clients.map((c) => (
             <div
               key={c.name}
@@ -297,7 +299,7 @@ function Why() {
   const stats = [
     ["10+", "Years combined experience"],
     ["30+", "Products shipped"],
-    ["3", "Founding partners, hands-on"],
+    ["4", "Founding partners, hands-on"],
     ["100%", "Conflict-free engagements"],
   ];
   return (
@@ -352,6 +354,12 @@ function Team() {
       bio: "Builds brand and growth engines for founders and challenger brands.",
       img: adarsh,
     },
+    {
+      name: "Agraney Tripathy",
+      role: "Partner and Deputy CTO",
+      bio: "Drives engineering execution, architecture and team scale alongside the CTO.",
+      img: agraney,
+    },
   ];
   return (
     <section id="team" className="py-24 lg:py-32">
@@ -359,7 +367,7 @@ function Team() {
         <div className="max-w-2xl">
           <span className="text-xs tracking-[0.25em] uppercase text-ember">The partners</span>
           <h2 className="mt-4 text-4xl sm:text-5xl text-brand-deep">
-            Three founders, <span className="italic-serif text-brand">one table</span>.
+            Four partners, <span className="italic-serif text-brand">one table</span>.
           </h2>
           <p className="mt-5 text-muted-foreground text-lg">
             You talk directly with the people doing the work.
