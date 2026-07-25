@@ -349,16 +349,16 @@ function Team() {
       img: kartik,
     },
     {
-      name: "Adarsh Mishra",
-      role: "Chief Marketing Officer",
-      bio: "Builds brand and growth engines for founders and challenger brands.",
-      img: adarsh,
-    },
-    {
       name: "Agraney Tripathy",
       role: "Partner and Deputy CTO",
       bio: "Drives engineering execution, architecture and team scale alongside the CTO.",
       img: agraney,
+    },
+    {
+      name: "Adarsh Mishra",
+      role: "Chief Marketing Officer",
+      bio: "Builds brand and growth engines for founders and challenger brands.",
+      img: adarsh,
     },
   ];
   return (
