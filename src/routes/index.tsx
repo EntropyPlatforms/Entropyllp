@@ -337,12 +337,6 @@ function Why() {
 function Team() {
   const team = [
     {
-      name: "Pooja Sharma",
-      role: "Co-founder & CPO",
-      bio: "Leads product strategy and consultancy — from discovery to launch.",
-      img: pooja,
-    },
-    {
       name: "Kartik Sharma",
       role: "Co-founder & CTO",
       bio: "Heads engineering across web, mobile and AI-powered products.",
@@ -353,6 +347,12 @@ function Team() {
       role: "Partner and Deputy CTO",
       bio: "Drives engineering execution, architecture and team scale alongside the CTO.",
       img: agraney,
+    },
+    {
+      name: "Pooja Sharma",
+      role: "Co-founder & CPO",
+      bio: "Leads product strategy and consultancy — from discovery to launch.",
+      img: pooja,
     },
     {
       name: "Adarsh Mishra",
