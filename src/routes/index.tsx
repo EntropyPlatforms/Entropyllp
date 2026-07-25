@@ -204,6 +204,7 @@ function Trusted() {
       tag: "Legal Advisory",
       font: "font-serif italic",
     },
+    { name: "Inor Fresh", tag: "Fresh Food & Dairy", font: "font-sans font-semibold" },
   ];
   return (
     <section className="bg-background border-b border-border/60">
@@ -211,7 +212,7 @@ function Trusted() {
         <p className="text-center text-xs tracking-[0.25em] uppercase text-muted-foreground">
           Trusted by teams we're proud of
         </p>
-        <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {clients.map((c) => (
             <div
               key={c.name}
@@ -352,6 +353,12 @@ function Team() {
       role: "Chief Marketing Officer",
       bio: "Builds brand and growth engines for founders and challenger brands.",
       img: adarsh,
+    },
+    {
+      name: "Agraney Tripathy",
+      role: "Partner and Deputy CTO",
+      bio: "Drives engineering execution, architecture and team scale alongside the CTO.",
+      img: agraney,
     },
   ];
   return (
