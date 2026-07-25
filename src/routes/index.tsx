@@ -367,7 +367,7 @@ function Team() {
         <div className="max-w-2xl">
           <span className="text-xs tracking-[0.25em] uppercase text-ember">The partners</span>
           <h2 className="mt-4 text-4xl sm:text-5xl text-brand-deep">
-            Three founders, <span className="italic-serif text-brand">one table</span>.
+            Four partners, <span className="italic-serif text-brand">one table</span>.
           </h2>
           <p className="mt-5 text-muted-foreground text-lg">
             You talk directly with the people doing the work.
