@@ -13,7 +13,7 @@ import {
   CheckCircle2,
   Sparkles,
 } from "lucide-react";
-import logo from "@/assets/confidous-logo.asset.json";
+import logo from "@/assets/confidous-logo.png";
 import hero from "@/assets/hero.jpg";
 import pooja from "@/assets/pooja.jpg";
 import kartik from "@/assets/kartik.jpg";
@@ -52,7 +52,7 @@ const PHONE = "9412229666";
 const WHATSAPP = `https://wa.me/91${PHONE}?text=${encodeURIComponent(
   "Hi Confidous, I'd like to discuss a project.",
 )}`;
-const EMAIL = "teamconfidous@gmail.com";
+const EMAIL = "info@confidous.co.in";
 
 function Home() {
   return (
@@ -82,7 +82,7 @@ function Nav() {
     <header className="sticky top-0 z-40 backdrop-blur bg-background/80 border-b border-border/60">
       <div className="max-w-7xl mx-auto px-5 lg:px-10 h-18 py-3 flex items-center justify-between">
         <a href="#top" className="flex items-center gap-2">
-          <img src={logo.url} alt="Confidous" className="h-11 w-11 rounded-lg object-cover" />
+          <img src={logo} alt="Confidous" className="h-11 w-11 rounded-lg object-cover" />
           <span className="font-serif text-2xl text-brand-deep">confidous</span>
         </a>
         <nav className="hidden md:flex items-center gap-8 text-sm text-foreground/80">
@@ -539,7 +539,7 @@ function Footer() {
       <div className="max-w-7xl mx-auto px-5 lg:px-10 py-14 grid md:grid-cols-3 gap-10">
         <div>
           <div className="flex items-center gap-2">
-            <img src={logo.url} alt="Confidous" className="h-10 w-10 rounded-lg" />
+            <img src={logo} alt="Confidous" className="h-10 w-10 rounded-lg object-cover" />
             <span className="font-serif text-2xl text-white">confidous</span>
           </div>
           <p className="mt-4 text-sm max-w-xs">

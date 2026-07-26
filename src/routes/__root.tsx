@@ -10,7 +10,14 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
+import logo from "../assets/confidous-logo.png";
+import { reportError } from "../lib/error-reporting";
+
+// Absolute base URL for social-card images. Crawlers (Twitter/X, LinkedIn,
+// WhatsApp) need absolute URLs — set VITE_SITE_URL in .env for production,
+// e.g. VITE_SITE_URL=https://confidous.com
+const SITE_URL = (import.meta.env.VITE_SITE_URL ?? "").replace(/\/$/, "");
+const OG_IMAGE = `${SITE_URL}${logo}`;
 
 function NotFoundComponent() {
   return (
@@ -38,7 +45,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
+    reportError(error, { boundary: "tanstack_root_error_component" });
   }, [error]);
 
   return (
@@ -79,18 +86,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Confidous" },
       { name: "description", content: "Software Development ,Product Management and Marketing" },
-      { name: "author", content: "Lovable" },
+      { name: "author", content: "Confidous" },
+      { property: "og:site_name", content: "Confidous" },
       { property: "og:title", content: "Confidous" },
-      { property: "og:description", content: "Software Development ,Product Management and Marketing" },
+      { property: "og:description", content: "Software Development, Product Management and Marketing" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
       { name: "twitter:title", content: "Confidous" },
-      { name: "twitter:description", content: "Software Development ,Product Management and Marketing" },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/c48736c7-1453-4ad9-8ff7-927d0b8e069a" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/c48736c7-1453-4ad9-8ff7-927d0b8e069a" },
+      { name: "twitter:description", content: "Software Development, Product Management and Marketing" },
+      { property: "og:image", content: OG_IMAGE },
+      { property: "og:image:alt", content: "Confidous" },
+      { name: "twitter:image", content: OG_IMAGE },
     ],
     links: [
+      { rel: "icon", href: "/favicon.ico", sizes: "any" },
+      { rel: "apple-touch-icon", href: logo },
       {
         rel: "stylesheet",
         href: appCss,

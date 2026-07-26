@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(python3 - /private/tmp/claude-501/-Users-kartiksharma-Downloads-confidous-main/1636d1b3-6d12-45f4-ab02-bd9427b5c33b/scratchpad/page.html)",
+      "Read(//Applications/Google Chrome.app/**)",
+      "Bash(\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --disable-gpu --hide-scrollbars --screenshot=header.png --window-size=1280,900 --virtual-time-budget=8000 http://localhost:8080/)",
+      "Bash(cp full.png f2.png)",
+      "Bash(sips -c 500 1280 --cropOffset 5230 0 f2.png --out footer2.png)",
+      "Bash(sips -g pixelWidth -g pixelHeight footer2.png)",
+      "Bash(curl -s -o /dev/null -w \"still up: HTTP %{http_code}\\\\n\" http://localhost:8080/)"
+    ]
+  }
+}
