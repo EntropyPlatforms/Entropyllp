@@ -132,9 +132,12 @@ function Services() {
               )}
             >
               <span className={cn("eyebrow", dark ? "text-lilac" : "text-flare")}>{s.index}</span>
-              <h3 className="mt-3 text-[24px]">{s.title}</h3>
+              <h3 className="mt-3 pr-16 text-[22px] sm:pr-28 sm:text-[24px]">{s.title}</h3>
               <p
-                className={cn("mt-2 max-w-sm text-sm", dark ? "text-bone/70" : "text-muted-light")}
+                className={cn(
+                  "mt-2 max-w-sm pr-14 text-sm sm:pr-0",
+                  dark ? "text-bone/70" : "text-muted-light",
+                )}
               >
                 {s.short}
               </p>
@@ -159,7 +162,7 @@ function Services() {
               <ServiceGlyph
                 kind={s.glyph}
                 className={cn(
-                  "absolute right-6 top-6 h-24 w-24 transition-transform duration-500 group-hover:scale-110",
+                  "absolute right-5 top-5 h-14 w-14 transition-transform duration-500 group-hover:scale-110 sm:right-6 sm:top-6 sm:h-24 sm:w-24",
                   dark ? "text-bone" : "text-night",
                 )}
               />

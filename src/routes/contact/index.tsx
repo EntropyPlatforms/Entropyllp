@@ -122,7 +122,7 @@ function ContactPage() {
   return (
     <div className="flex min-h-screen flex-col bg-bone">
       <Nav />
-      <div className="grid flex-1 lg:grid-cols-[5fr_7fr]">
+      <div className="grid flex-1 content-start lg:grid-cols-[5fr_7fr] lg:content-stretch">
         {/* Left */}
         <aside className="grid-night relative text-bone">
           <div className="sticky top-[72px] px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
