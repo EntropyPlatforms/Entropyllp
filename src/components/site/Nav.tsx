@@ -11,6 +11,7 @@ import {
   Youtube,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 import { Logo } from "./Logo";
 import { ButtonLink, Hand } from "./ui";
@@ -114,127 +115,131 @@ export function Nav() {
         </button>
       </div>
 
-      {/* Mobile drawer */}
-      {open && (
-        <div className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-night text-bone lg:hidden">
-          <div className="container-x flex h-[72px] items-center justify-between border-b border-line-dark">
-            <Logo tone="dark" />
-            <button onClick={() => setOpen(false)} aria-label="Close menu" className="-mr-2 p-2">
-              <X className="h-6 w-6" />
-            </button>
-          </div>
-          <nav className="container-x flex-1 pt-4">
-            <div className="border-b border-line-dark py-4">
-              <button
-                className="flex w-full items-center justify-between"
-                onClick={() => setServicesOpen((v) => !v)}
-              >
-                <span className="flex items-center gap-5">
-                  <span className="eyebrow text-muted-dark">01</span>
-                  <span className="font-display text-[26px] font-bold">Services</span>
-                </span>
-                {servicesOpen ? (
-                  <ChevronUp className="h-5 w-5" />
-                ) : (
-                  <ChevronDown className="h-5 w-5" />
-                )}
+      {/* Mobile drawer — portalled to <body>: the sticky/blurred header would
+          otherwise become the containing block and clip a fixed drawer. */}
+      {open &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-night text-bone lg:hidden">
+            <div className="container-x flex h-[72px] items-center justify-between border-b border-line-dark">
+              <Logo tone="dark" />
+              <button onClick={() => setOpen(false)} aria-label="Close menu" className="-mr-2 p-2">
+                <X className="h-6 w-6" />
               </button>
-              {servicesOpen && (
-                <ul className="mt-3 space-y-3 pl-14">
-                  {SERVICES.map((s) => (
-                    <li key={s.slug}>
-                      <Link
-                        to="/services/$slug"
-                        params={{ slug: s.slug }}
-                        className="text-base text-bone/85"
-                      >
-                        {s.title}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              )}
             </div>
-            {NAV_LINKS.filter((l) => !("children" in l && l.children)).map((l, i) => (
-              <Link
-                key={l.to}
-                to={l.to}
-                className="flex items-center justify-between border-b border-line-dark py-5"
-              >
-                <span className="flex items-center gap-5">
-                  <span className="eyebrow text-muted-dark">0{i + 2}</span>
-                  <span className="font-display text-[26px] font-bold">{l.label}</span>
-                </span>
-                <ChevronDown className="h-5 w-5 opacity-60" />
-              </Link>
-            ))}
-
-            <div className="flex items-end justify-between py-8">
-              <Hand className="text-[30px]">{"Ideas\nbuild\nbetter\ntomorrow."}</Hand>
-              <span className="eyebrow max-w-[9rem] text-right text-muted-dark">
-                A founder-led studio for what's next.
-              </span>
-            </div>
-
-            <ButtonLink to="/contact" size="lg" arrow className="w-full">
-              Start a project
-            </ButtonLink>
-
-            <ul className="mt-6 space-y-4 text-[15px]">
-              <li>
-                <a href={`mailto:${EMAIL}`} className="flex items-center gap-4">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full border border-line-dark">
-                    <Mail className="h-4 w-4" />
-                  </span>
-                  {EMAIL}
-                </a>
-              </li>
-              <li>
-                <a href={`tel:+91${PHONE}`} className="flex items-center gap-4">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full border border-line-dark">
-                    <Phone className="h-4 w-4" />
-                  </span>
-                  {PHONE_DISPLAY}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={WHATSAPP}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-4"
+            <nav className="container-x flex-1 pt-4">
+              <div className="border-b border-line-dark py-4">
+                <button
+                  className="flex w-full items-center justify-between"
+                  onClick={() => setServicesOpen((v) => !v)}
                 >
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#25D366] text-white">
-                    <MessageCircle className="h-4 w-4" />
+                  <span className="flex items-center gap-5">
+                    <span className="eyebrow text-muted-dark">01</span>
+                    <span className="font-display text-[26px] font-bold">Services</span>
                   </span>
-                  WhatsApp us
-                </a>
-              </li>
-            </ul>
-            <div className="flex gap-3 py-8">
-              {[
-                ...TEAM.map((t) => ({
-                  href: t.linkedin,
-                  Icon: Linkedin,
-                  label: `${t.first} on LinkedIn`,
-                })),
-                { href: INSTAGRAM, Icon: Instagram, label: "Instagram" },
-              ].map(({ href, Icon, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={label}
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-line-dark"
+                  {servicesOpen ? (
+                    <ChevronUp className="h-5 w-5" />
+                  ) : (
+                    <ChevronDown className="h-5 w-5" />
+                  )}
+                </button>
+                {servicesOpen && (
+                  <ul className="mt-3 space-y-3 pl-14">
+                    {SERVICES.map((s) => (
+                      <li key={s.slug}>
+                        <Link
+                          to="/services/$slug"
+                          params={{ slug: s.slug }}
+                          className="text-base text-bone/85"
+                        >
+                          {s.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+              {NAV_LINKS.filter((l) => !("children" in l && l.children)).map((l, i) => (
+                <Link
+                  key={l.to}
+                  to={l.to}
+                  className="flex items-center justify-between border-b border-line-dark py-5"
                 >
-                  <Icon className="h-4 w-4" />
-                </a>
+                  <span className="flex items-center gap-5">
+                    <span className="eyebrow text-muted-dark">0{i + 2}</span>
+                    <span className="font-display text-[26px] font-bold">{l.label}</span>
+                  </span>
+                  <ChevronDown className="h-5 w-5 opacity-60" />
+                </Link>
               ))}
-            </div>
-          </nav>
-        </div>
-      )}
+
+              <div className="flex items-end justify-between py-8">
+                <Hand className="text-[30px]">{"Ideas\nbuild\nbetter\ntomorrow."}</Hand>
+                <span className="eyebrow max-w-[9rem] text-right text-muted-dark">
+                  A founder-led studio for what's next.
+                </span>
+              </div>
+
+              <ButtonLink to="/contact" size="lg" arrow className="w-full">
+                Start a project
+              </ButtonLink>
+
+              <ul className="mt-6 space-y-4 text-[15px]">
+                <li>
+                  <a href={`mailto:${EMAIL}`} className="flex items-center gap-4">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full border border-line-dark">
+                      <Mail className="h-4 w-4" />
+                    </span>
+                    {EMAIL}
+                  </a>
+                </li>
+                <li>
+                  <a href={`tel:+91${PHONE}`} className="flex items-center gap-4">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full border border-line-dark">
+                      <Phone className="h-4 w-4" />
+                    </span>
+                    {PHONE_DISPLAY}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={WHATSAPP}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-4"
+                  >
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#25D366] text-white">
+                      <MessageCircle className="h-4 w-4" />
+                    </span>
+                    WhatsApp us
+                  </a>
+                </li>
+              </ul>
+              <div className="flex gap-3 py-8">
+                {[
+                  ...TEAM.map((t) => ({
+                    href: t.linkedin,
+                    Icon: Linkedin,
+                    label: `${t.first} on LinkedIn`,
+                  })),
+                  { href: INSTAGRAM, Icon: Instagram, label: "Instagram" },
+                ].map(({ href, Icon, label }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={label}
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-line-dark"
+                  >
+                    <Icon className="h-4 w-4" />
+                  </a>
+                ))}
+              </div>
+            </nav>
+          </div>,
+          document.body,
+        )}
     </header>
   );
 }
