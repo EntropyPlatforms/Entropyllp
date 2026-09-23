@@ -6,7 +6,7 @@ import {
   ADDRESS,
   EMAIL,
   INSTAGRAM,
-  LINKEDIN,
+  TEAM,
   PHONE,
   PHONE_DISPLAY,
   SERVICES,
@@ -99,16 +99,18 @@ export function Footer() {
                 <MessageCircle className="h-4 w-4" /> WhatsApp
               </a>
             </li>
-            <li>
-              <a
-                href={LINKEDIN}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-2.5 hover:text-bone"
-              >
-                <Linkedin className="h-4 w-4" /> LinkedIn
-              </a>
-            </li>
+            {TEAM.map((t) => (
+              <li key={t.slug}>
+                <a
+                  href={t.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-2.5 hover:text-bone"
+                >
+                  <Linkedin className="h-4 w-4" /> {t.first} on LinkedIn
+                </a>
+              </li>
+            ))}
             <li>
               <a
                 href={INSTAGRAM}

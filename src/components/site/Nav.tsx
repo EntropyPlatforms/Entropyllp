@@ -17,7 +17,7 @@ import { ButtonLink, Hand } from "./ui";
 import {
   EMAIL,
   INSTAGRAM,
-  LINKEDIN,
+  TEAM,
   NAV_LINKS,
   PHONE,
   PHONE_DISPLAY,
@@ -213,10 +213,12 @@ export function Nav() {
             </ul>
             <div className="flex gap-3 py-8">
               {[
-                { href: LINKEDIN, Icon: Linkedin, label: "LinkedIn" },
+                ...TEAM.map((t) => ({
+                  href: t.linkedin,
+                  Icon: Linkedin,
+                  label: `${t.first} on LinkedIn`,
+                })),
                 { href: INSTAGRAM, Icon: Instagram, label: "Instagram" },
-                { href: "https://x.com", Icon: X, label: "X" },
-                { href: "https://youtube.com", Icon: Youtube, label: "YouTube" },
               ].map(({ href, Icon, label }) => (
                 <a
                   key={label}

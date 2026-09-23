@@ -8,7 +8,7 @@ export const PHONE_2_DISPLAY = "+91 89207 12165";
 export const EMAIL = "info@confidous.co.in";
 export const ADDRESS = "B-240, PD Vihar, Delhi, India";
 export const ADDRESS_SHORT = "B-240, PD Vihar, Delhi";
-export const LINKEDIN = "https://www.linkedin.com/company/confidous";
+export const LINKEDIN = "https://www.linkedin.com/in/kartik-sharma-29a9b824a/"; // founder profile; no company page yet
 export const INSTAGRAM = "https://www.instagram.com/confidous";
 export const WHATSAPP = `https://wa.me/91${PHONE}?text=${encodeURIComponent(
   "Hi Confidous, I'd like to discuss a project.",
@@ -36,6 +36,7 @@ export type Partner = {
   education: string;
   areas: string[];
   email: string;
+  linkedin: string;
   quote: string;
 };
 
@@ -50,6 +51,7 @@ export const TEAM: Partner[] = [
     education: "BITS Mesra · IIT Madras (Data Science)",
     areas: ["Product Strategy", "Analytics & BI", "AI Roadmaps"],
     email: "kartik.sharma@confidous.co.in",
+    linkedin: "https://www.linkedin.com/in/kartik-sharma-29a9b824a/",
     quote: "Good AI starts with a business problem, not a model.",
   },
   {
@@ -62,6 +64,7 @@ export const TEAM: Partner[] = [
     education: "IIIT Delhi",
     areas: ["AI Engineering", "Platform Engineering", "Automation"],
     email: "agraney.tripathi@confidous.co.in",
+    linkedin: "https://www.linkedin.com/in/agraney-t-a15967179/",
     quote: "We care about building things that last — and the teams that can keep building them.",
   },
 ];

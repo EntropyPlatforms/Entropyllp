@@ -7,7 +7,7 @@ import { CountUp, NetworkBg } from "./motion";
 import { Avatar, Chip, Eyebrow, Hand, TextLink } from "./ui";
 import agraney from "@/assets/agraney.jpg";
 import kartik from "@/assets/kartik.jpg";
-import { LINKEDIN, STATS, TEAM, type CaseStudy, type Partner } from "@/lib/site";
+import { STATS, TEAM, type CaseStudy, type Partner } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export const PHOTOS: Record<Partner["slug"], string> = { kartik, agraney };
@@ -200,7 +200,7 @@ export function PartnerCard({ p, className }: { p: Partner; className?: string }
           <p className="mt-2 text-sm text-muted-light">{p.focus}</p>
         </div>
         <a
-          href={LINKEDIN}
+          href={p.linkedin}
           target="_blank"
           rel="noreferrer"
           aria-label={`${p.name} on LinkedIn`}
@@ -242,10 +242,10 @@ export function PartnerRow({ p }: { p: Partner }) {
         </div>
         <div className="mt-4 flex items-center gap-4 text-sm">
           <a
-            href={LINKEDIN}
+            href={p.linkedin}
             target="_blank"
             rel="noreferrer"
-            aria-label="LinkedIn"
+            aria-label={`${p.name} on LinkedIn`}
             className="text-night hover:text-flare"
           >
             <Linkedin className="h-4 w-4" />
@@ -299,7 +299,15 @@ export function LeadCard({ slug, ctaLabel }: { slug: Partner["slug"]; ctaLabel?:
                 <div className="font-display text-sm font-bold">{t.name}</div>
                 <div className="text-xs text-muted-light">{t.role}</div>
               </div>
-              <Linkedin className="h-3.5 w-3.5" />
+              <a
+                href={t.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${t.name} on LinkedIn`}
+                className="text-night hover:text-flare"
+              >
+                <Linkedin className="h-3.5 w-3.5" />
+              </a>
             </div>
           </div>
         ))}

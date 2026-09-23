@@ -121,7 +121,14 @@ function ArticlePage() {
               </div>
             </div>
             <div className="flex gap-3 text-night">
-              <Linkedin className="h-4 w-4" />
+              <a
+                href={author.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${author.name} on LinkedIn`}
+              >
+                <Linkedin className="h-4 w-4" />
+              </a>
               <a href={`mailto:${author.email}`} aria-label="Email">
                 <Mail className="h-4 w-4" />
               </a>
