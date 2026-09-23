@@ -30,6 +30,7 @@ import { CtaBand } from "@/components/site/Cta";
 import { Faq } from "@/components/site/Faq";
 import { Footer } from "@/components/site/Footer";
 import { ServiceArt } from "@/components/site/Illustrations";
+import { useReveal } from "@/components/site/motion";
 import { Nav } from "@/components/site/Nav";
 import { ButtonLink, Hand, SectionHead, TextLink } from "@/components/site/ui";
 import { ROI_CLAIMS, serviceBySlug, workBySlug } from "@/lib/site";
@@ -69,6 +70,7 @@ const ICONS = [
 ];
 
 function ServicePage() {
+  useReveal();
   const { service: s } = Route.useLoaderData();
   const related = workBySlug(s.relatedWork)!;
   const isConsulting = s.slug === "ai-strategy-consulting";

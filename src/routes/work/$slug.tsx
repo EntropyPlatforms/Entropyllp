@@ -5,6 +5,7 @@ import { AvatarStack, PageHeader } from "@/components/site/blocks";
 import { CtaBand } from "@/components/site/Cta";
 import { Footer } from "@/components/site/Footer";
 import { WorkMock } from "@/components/site/Mockup";
+import { useReveal } from "@/components/site/motion";
 import { Nav } from "@/components/site/Nav";
 import { CheckItem, Chip, Eyebrow, Hand } from "@/components/site/ui";
 import { nextWork, workBySlug } from "@/lib/site";
@@ -25,6 +26,7 @@ export const Route = createFileRoute("/work/$slug")({
 });
 
 function CaseStudyPage() {
+  useReveal();
   const { cs, next } = Route.useLoaderData();
   const meta = [
     { Icon: Layers, k: "Services", v: cs.services },

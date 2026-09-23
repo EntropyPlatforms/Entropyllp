@@ -1,4 +1,5 @@
 import { FooterMinimal } from "./Footer";
+import { useReveal } from "./motion";
 import { Nav } from "./Nav";
 
 export function LegalPage({
@@ -10,6 +11,7 @@ export function LegalPage({
   updated: string;
   sections: [string, string][];
 }) {
+  useReveal();
   return (
     <div className="flex min-h-screen flex-col bg-bone">
       <Nav />

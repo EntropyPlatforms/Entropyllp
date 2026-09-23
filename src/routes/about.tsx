@@ -4,7 +4,7 @@ import { MapPin, MessageSquare, Rocket, Shield, Users } from "lucide-react";
 import { PartnerRow, StatsRow } from "@/components/site/blocks";
 import { CtaBand } from "@/components/site/Cta";
 import { Footer } from "@/components/site/Footer";
-import { NetworkBg } from "@/components/site/motion";
+import { NetworkBg, useReveal } from "@/components/site/motion";
 import { Nav } from "@/components/site/Nav";
 import { Eyebrow, Hand, SectionHead } from "@/components/site/ui";
 import { ADDRESS, TEAM } from "@/lib/site";
@@ -51,6 +51,7 @@ const PRINCIPLES = [
 ];
 
 function AboutPage() {
+  useReveal();
   return (
     <div className="min-h-screen bg-bone">
       <Nav />

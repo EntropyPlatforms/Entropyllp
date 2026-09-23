@@ -4,6 +4,7 @@ import { z } from "zod";
 
 import { WorkCardWide } from "@/components/site/blocks";
 import { FooterMinimal } from "@/components/site/Footer";
+import { useReveal } from "@/components/site/motion";
 import { Nav } from "@/components/site/Nav";
 import { ButtonA, ButtonLink, TextLink } from "@/components/site/ui";
 import { WHATSAPP, WORK } from "@/lib/site";
@@ -35,6 +36,7 @@ const STEPS = [
 ];
 
 function ThanksPage() {
+  useReveal();
   const { name } = Route.useSearch();
   return (
     <div className="flex min-h-screen flex-col bg-bone">

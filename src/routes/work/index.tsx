@@ -3,6 +3,7 @@ import { useState } from "react";
 
 import { HeaderNote, PageHeader, WorkCard } from "@/components/site/blocks";
 import { Footer } from "@/components/site/Footer";
+import { useReveal } from "@/components/site/motion";
 import { Nav } from "@/components/site/Nav";
 import { ButtonLink } from "@/components/site/ui";
 import { WORK, type WorkCategory } from "@/lib/site";
@@ -32,6 +33,7 @@ const FILTERS: ("All" | WorkCategory)[] = [
 ];
 
 function WorkPage() {
+  useReveal();
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
   const items = filter === "All" ? WORK : WORK.filter((w) => w.categories.includes(filter));
 

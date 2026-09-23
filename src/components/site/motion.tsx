@@ -1,4 +1,3 @@
-import { useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
@@ -8,40 +7,56 @@ import { cn } from "@/lib/utils";
 /* Mounted once in the root; re-scans after every route change.        */
 /* ------------------------------------------------------------------ */
 
-export function RevealObserver() {
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
-  useEffect(() => {
-    if (typeof IntersectionObserver === "undefined") {
-      document.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("in"));
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            e.target.classList.add("in");
-            io.unobserve(e.target);
-          }
-        }
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
-    );
+let io: IntersectionObserver | null = null;
+let mo: MutationObserver | null = null;
+
+function reveal(el: Element) {
+  el.setAttribute("data-in", "");
+}
+
+function scan() {
+  document.querySelectorAll("[data-reveal]:not([data-in])").forEach((el) => {
     // Anything already inside the viewport is shown straight away, so content
     // never depends on the observer firing (hidden tabs, prerender, etc).
-    const scan = () =>
-      document.querySelectorAll("[data-reveal]:not(.in)").forEach((el) => {
-        if (el.getBoundingClientRect().top < window.innerHeight * 1.1) el.classList.add("in");
-        else io.observe(el);
-      });
+    if (el.getBoundingClientRect().top < window.innerHeight * 1.1) reveal(el);
+    else io?.observe(el);
+  });
+}
+
+function ensureObservers() {
+  if (typeof IntersectionObserver === "undefined") {
+    document.querySelectorAll("[data-reveal]").forEach(reveal);
+    return;
+  }
+  io ??= new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          reveal(e.target);
+          io?.unobserve(e.target);
+        }
+      }
+    },
+    { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+  );
+  // Started only after a page has mounted (i.e. after hydration), so React
+  // never sees DOM we changed while it was still hydrating.
+  mo ??= (() => {
+    const m = new MutationObserver(scan);
+    m.observe(document.body, { childList: true, subtree: true });
+    return m;
+  })();
+}
+
+/**
+ * Call from every page component. Runs after that page has hydrated, marks
+ * in-view elements immediately and observes the rest.
+ */
+export function useReveal() {
+  useEffect(() => {
+    ensureObservers();
     scan();
-    const mo = new MutationObserver(scan);
-    mo.observe(document.body, { childList: true, subtree: true });
-    return () => {
-      io.disconnect();
-      mo.disconnect();
-    };
-  }, [pathname]);
-  return null;
+  }, []);
 }
 
 /* ------------------------------------------------------------------ */

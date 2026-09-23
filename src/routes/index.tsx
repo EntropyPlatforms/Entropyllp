@@ -5,7 +5,7 @@ import { AvatarStack, HTimeline, PartnerCard, StatsRow, WorkCard } from "@/compo
 import { CtaBand } from "@/components/site/Cta";
 import { Footer } from "@/components/site/Footer";
 import { HeroTiles, ServiceGlyph } from "@/components/site/Illustrations";
-import { Marquee, NetworkBg, Tilt } from "@/components/site/motion";
+import { Marquee, NetworkBg, Tilt, useReveal } from "@/components/site/motion";
 import { Nav } from "@/components/site/Nav";
 import { ButtonA, ButtonLink, Chip, Eyebrow, SectionHead, TextLink } from "@/components/site/ui";
 import { CLIENT_LOGOS, SERVICES, TEAM, WHATSAPP, WORK } from "@/lib/site";
@@ -26,6 +26,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
+  useReveal();
   return (
     <div className="min-h-screen bg-bone">
       <Nav />

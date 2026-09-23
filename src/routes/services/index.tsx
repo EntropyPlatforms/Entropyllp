@@ -7,6 +7,7 @@ import { CtaBand } from "@/components/site/Cta";
 import { Faq } from "@/components/site/Faq";
 import { Footer } from "@/components/site/Footer";
 import { ServiceArt } from "@/components/site/Illustrations";
+import { useReveal } from "@/components/site/motion";
 import { Nav } from "@/components/site/Nav";
 import { CheckItem, Chip, SectionHead, TextLink } from "@/components/site/ui";
 import { INDUSTRIES, SERVICES, SERVICES_FAQS, VALUE_CHAIN } from "@/lib/site";
@@ -27,6 +28,7 @@ export const Route = createFileRoute("/services/")({
 });
 
 function ServicesPage() {
+  useReveal();
   const [active, setActive] = useState(0);
   return (
     <div className="min-h-screen bg-bone">

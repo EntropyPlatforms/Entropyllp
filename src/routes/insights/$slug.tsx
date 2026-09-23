@@ -4,6 +4,7 @@ import { Facebook, Lightbulb, Link2, Linkedin, Mail, Twitter } from "lucide-reac
 import { PHOTOS } from "@/components/site/blocks";
 import { Footer } from "@/components/site/Footer";
 import { InsightArt } from "@/components/site/Illustrations";
+import { useReveal } from "@/components/site/motion";
 import { Nav } from "@/components/site/Nav";
 import { Avatar, ButtonLink, Chip, TextLink } from "@/components/site/ui";
 import { INSIGHTS, insightBySlug, partnerBySlug } from "@/lib/site";
@@ -24,6 +25,7 @@ export const Route = createFileRoute("/insights/$slug")({
 });
 
 function ArticlePage() {
+  useReveal();
   const { post } = Route.useLoaderData();
   const author = partnerBySlug(post.author);
   const related = INSIGHTS.filter((i) => i.slug !== post.slug).slice(0, 3);

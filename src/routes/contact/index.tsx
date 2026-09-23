@@ -19,6 +19,7 @@ import { z } from "zod";
 
 import { AvatarStack } from "@/components/site/blocks";
 import { FooterMinimal } from "@/components/site/Footer";
+import { useReveal } from "@/components/site/motion";
 import { Nav } from "@/components/site/Nav";
 import { Button, Hand } from "@/components/site/ui";
 import { submitBrief } from "@/lib/api/brief.functions";
@@ -55,6 +56,7 @@ const inputCls =
   "w-full rounded-xl border border-line bg-white px-4 py-3 text-sm outline-none transition focus:border-flare focus:ring-2 focus:ring-flare/30";
 
 function ContactPage() {
+  useReveal();
   const navigate = useNavigate();
   const [step, setStep] = useState(1);
   const [services, setServices] = useState<string[]>([]);

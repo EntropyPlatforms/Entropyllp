@@ -15,6 +15,7 @@ import { HeaderNote, PageHeader, ToolChips } from "@/components/site/blocks";
 import { CtaBand } from "@/components/site/Cta";
 import { Faq } from "@/components/site/Faq";
 import { Footer } from "@/components/site/Footer";
+import { useReveal } from "@/components/site/motion";
 import { Nav } from "@/components/site/Nav";
 import { ButtonLink, CheckItem, SectionHead } from "@/components/site/ui";
 import { COLLAB_TOOLS, EXPECTATIONS, HOW_FAQS, MODELS, PROCESS } from "@/lib/site";
@@ -47,6 +48,7 @@ const ICON = {
 } as const;
 
 function HowPage() {
+  useReveal();
   return (
     <div className="min-h-screen bg-bone">
       <Nav />

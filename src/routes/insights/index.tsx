@@ -5,6 +5,7 @@ import { useState } from "react";
 import { HeaderNote, PHOTOS } from "@/components/site/blocks";
 import { Footer } from "@/components/site/Footer";
 import { InsightArt } from "@/components/site/Illustrations";
+import { useReveal } from "@/components/site/motion";
 import { Nav } from "@/components/site/Nav";
 import { Avatar, Button, Chip } from "@/components/site/ui";
 import { INSIGHTS, partnerBySlug } from "@/lib/site";
@@ -27,6 +28,7 @@ export const Route = createFileRoute("/insights/")({
 const CATS = ["All", "Product", "Growth", "Engineering", "Founders"] as const;
 
 function InsightsPage() {
+  useReveal();
   const [cat, setCat] = useState<(typeof CATS)[number]>("All");
   const featured = INSIGHTS.find((i) => i.featured)!;
   const rest = INSIGHTS.filter((i) => i !== featured && (cat === "All" || i.category === cat));

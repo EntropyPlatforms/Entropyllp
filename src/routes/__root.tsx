@@ -11,7 +11,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { FooterMinimal } from "@/components/site/Footer";
 import { NotFoundArt } from "@/components/site/Illustrations";
-import { RevealObserver } from "@/components/site/motion";
+import { useReveal } from "@/components/site/motion";
 import { Nav } from "@/components/site/Nav";
 import { ButtonA, ButtonLink } from "@/components/site/ui";
 import { reportError } from "../lib/error-reporting";
@@ -22,6 +22,7 @@ const DESCRIPTION =
   "Confidous is a founder-led AI business transformation studio in Delhi. AI strategy, automation, enterprise software and growth for manufacturers and enterprises.";
 
 function NotFoundComponent() {
+  useReveal();
   return (
     <div className="flex min-h-screen flex-col bg-bone">
       <Nav />
@@ -156,7 +157,6 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <RevealObserver />
       <Outlet />
     </QueryClientProvider>
   );
