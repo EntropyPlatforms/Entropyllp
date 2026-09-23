@@ -1,589 +1,357 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import {
-  ArrowRight,
-  MessageCircle,
-  Mail,
-  Phone,
-  MapPin,
-  Lightbulb,
-  Megaphone,
-  Code2,
-  Users,
-  CheckCircle2,
-  Sparkles,
-} from "lucide-react";
-import logo from "@/assets/confidous-logo.png";
-import hero from "@/assets/hero.jpg";
-import pooja from "@/assets/pooja.jpg";
-import kartik from "@/assets/kartik.jpg";
-import adarsh from "@/assets/adarsh.jpg";
-import agraney from "@/assets/agraney.jpg";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { MessageCircle } from "lucide-react";
+
+import { AvatarStack, HTimeline, PartnerCard, StatsRow, WorkCard } from "@/components/site/blocks";
+import { CtaBand } from "@/components/site/Cta";
+import { Footer } from "@/components/site/Footer";
+import { HeroTiles, ServiceGlyph } from "@/components/site/Illustrations";
+import { Marquee, NetworkBg, Tilt } from "@/components/site/motion";
+import { Nav } from "@/components/site/Nav";
+import { ButtonA, ButtonLink, Chip, Eyebrow, SectionHead, TextLink } from "@/components/site/ui";
+import { CLIENT_LOGOS, SERVICES, TEAM, WHATSAPP, WORK } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Confidous — Product Consultancy, Marketing & Software Development" },
+      { title: "Confidous — AI strategy, automation & software for manufacturers and enterprises" },
       {
         name: "description",
         content:
-          "Confidous is a freelancing studio for product consultancy, marketing and software development. Strategy, growth and engineering, built by founders for founders.",
-      },
-      { property: "og:title", content: "Confidous — Build with confidence" },
-      {
-        property: "og:description",
-        content:
-          "Product consultancy, marketing and software development for ambitious teams.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap",
+          "Founder-led AI business transformation studio in Delhi. We help manufacturers and enterprises cut costs, automate workflows and ship intelligent products.",
       },
     ],
   }),
   component: Home,
 });
 
-const PHONE = "9412229666";
-const WHATSAPP = `https://wa.me/91${PHONE}?text=${encodeURIComponent(
-  "Hi Confidous, I'd like to discuss a project.",
-)}`;
-const EMAIL = "info@confidous.co.in";
-
 function Home() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-bone">
       <Nav />
       <Hero />
-      <Trusted />
+      <Clients />
       <Services />
-      <Why />
-      <Team />
-      <Contact />
+      <Work />
+      <HowWeWork />
+      <Founders />
+      <Stats />
+      <Promise />
+      <CtaBand />
       <Footer />
-      <WhatsAppFab />
+      <MobileBar />
     </div>
-  );
-}
-
-function Nav() {
-  const [open, setOpen] = useState(false);
-  const links = [
-    { href: "#services", label: "Services" },
-    { href: "#why", label: "Why us" },
-    { href: "#team", label: "Team" },
-    { href: "#contact", label: "Contact" },
-  ];
-  return (
-    <header className="sticky top-0 z-40 backdrop-blur bg-background/80 border-b border-border/60">
-      <div className="max-w-7xl mx-auto px-5 lg:px-10 h-18 py-3 flex items-center justify-between">
-        <a href="#top" className="flex items-center gap-2">
-          <img src={logo} alt="Confidous" className="h-11 w-11 rounded-lg object-cover" />
-          <span className="font-serif text-2xl text-brand-deep">confidous</span>
-        </a>
-        <nav className="hidden md:flex items-center gap-8 text-sm text-foreground/80">
-          {links.map((l) => (
-            <a key={l.href} href={l.href} className="hover:text-brand transition-colors">
-              {l.label}
-            </a>
-          ))}
-        </nav>
-        <a
-          href="#contact"
-          className="hidden md:inline-flex items-center gap-2 rounded-full bg-brand text-primary-foreground px-5 py-2.5 text-sm font-medium hover:bg-brand-deep transition-colors"
-        >
-          Work with us <ArrowRight className="w-4 h-4" />
-        </a>
-        <button
-          className="md:hidden p-2 -mr-2"
-          onClick={() => setOpen((o) => !o)}
-          aria-label="Toggle menu"
-        >
-          <span className="block w-6 h-0.5 bg-foreground mb-1.5" />
-          <span className="block w-6 h-0.5 bg-foreground mb-1.5" />
-          <span className="block w-4 h-0.5 bg-foreground" />
-        </button>
-      </div>
-      {open && (
-        <div className="md:hidden border-t border-border/60 px-5 py-4 space-y-3 bg-background">
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              onClick={() => setOpen(false)}
-              className="block text-foreground/80"
-            >
-              {l.label}
-            </a>
-          ))}
-          <a
-            href="#contact"
-            onClick={() => setOpen(false)}
-            className="inline-flex items-center gap-2 rounded-full bg-brand text-primary-foreground px-5 py-2.5 text-sm"
-          >
-            Work with us <ArrowRight className="w-4 h-4" />
-          </a>
-        </div>
-      )}
-    </header>
   );
 }
 
 function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden">
-      <div className="absolute inset-0">
-        <img
-          src={hero}
-          alt=""
-          width={1920}
-          height={1280}
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-hero-gradient" />
-      </div>
-      <div className="relative max-w-7xl mx-auto px-5 lg:px-10 pt-28 pb-32 lg:pt-40 lg:pb-44">
-        <div className="max-w-3xl">
-          <span className="inline-flex items-center gap-2 text-xs tracking-[0.25em] uppercase text-ember/90">
-            <Sparkles className="w-3.5 h-3.5" /> Confidous Studio
-          </span>
-          <h1 className="mt-6 font-serif text-5xl sm:text-6xl lg:text-7xl leading-[1.02] text-white">
-            Product strategy, growth & software — built for{" "}
-            <span className="italic-serif text-ember">ambitious</span> teams.
+    <section className="grid-night glow-hero relative overflow-hidden text-bone">
+      <NetworkBg />
+      <div className="container-x relative grid items-center gap-12 py-14 lg:grid-cols-[1.3fr_1fr] lg:py-20">
+        <div data-reveal>
+          <Eyebrow tone="dark">AI · Automation · Software — Delhi, India</Eyebrow>
+          <h1 className="mt-5 text-[44px] leading-[1] sm:text-[60px] lg:text-[72px]">
+            AI strategy, automation and code — from the people who'd{" "}
+            <span className="accent-serif text-lilac">build it themselves.</span>
           </h1>
-          <p className="mt-7 text-lg text-white/80 max-w-2xl">
-            A freelancing studio for product consultancy, marketing and software
-            development. We partner with founders to shape the product, sharpen
-            the story, and ship the code.
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-bone/75 sm:text-lg">
+            Confidous is a founder-led AI business transformation studio. We help manufacturers and
+            enterprises cut costs, automate workflows and ship intelligent products — without
+            handing you off to juniors.
           </p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-full bg-ember-gradient text-accent-foreground px-7 py-3.5 font-medium shadow-ember hover:opacity-95 transition"
-            >
-              Start a project <ArrowRight className="w-4 h-4" />
-            </a>
-            <a
-              href={WHATSAPP}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/30 text-white px-7 py-3.5 font-medium hover:bg-white/10 transition"
-            >
-              <MessageCircle className="w-4 h-4" /> Chat on WhatsApp
-            </a>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <ButtonLink to="/contact" size="lg" arrow>
+              Start a project
+            </ButtonLink>
+            <ButtonLink to="/work" size="lg" variant="outline-dark">
+              See our work
+            </ButtonLink>
           </div>
-          <div className="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-2xl">
-            {[
-              ["Product", "Consultancy"],
-              ["Growth", "Marketing"],
-              ["Software", "Development"],
-              ["Founder", "Mindset"],
-            ].map(([a, b]) => (
-              <div key={a} className="text-white/80 text-sm">
-                <div className="text-ember font-medium">{a}</div>
-                <div>{b}</div>
-              </div>
-            ))}
+          <div className="mt-8 flex items-center gap-4">
+            <AvatarStack />
+            <p className="text-sm text-bone/70">
+              Talk directly to a founder.
+              <br />
+              Reply within one working day.
+            </p>
           </div>
         </div>
+        <Tilt className="lg:max-w-md lg:justify-self-end">
+          <HeroTiles />
+        </Tilt>
       </div>
     </section>
   );
 }
 
-function Trusted() {
-  const clients = [
-    { name: "Accofyn", tag: "Consulting LLP", font: "font-sans font-semibold" },
-    { name: "Tata Motors", tag: "Enterprise", font: "font-sans font-bold tracking-tight" },
-    {
-      name: "Gupta & Malhotra Associates",
-      tag: "Legal Advisory",
-      font: "font-serif italic",
-    },
-    { name: "Inor Fresh", tag: "Fresh Food & Dairy", font: "font-sans font-semibold" },
-  ];
+function Clients() {
   return (
-    <section className="bg-background border-b border-border/60">
-      <div className="max-w-7xl mx-auto px-5 lg:px-10 py-14">
-        <p className="text-center text-xs tracking-[0.25em] uppercase text-muted-foreground">
-          Trusted by teams we're proud of
-        </p>
-        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {clients.map((c) => (
-            <div
+    <section className="bg-night text-bone">
+      <div className="container-x flex flex-col gap-6 border-t border-line-dark py-7 md:flex-row md:items-center">
+        <span className="eyebrow shrink-0 text-muted-dark">Trusted by</span>
+        <Marquee className="md:flex-1">
+          {CLIENT_LOGOS.map((c) => (
+            <span
               key={c.name}
-              className="rounded-2xl border border-border/70 bg-card px-6 py-7 text-center hover:shadow-soft transition"
+              className={cn("mx-8 text-xl text-bone/55 transition-colors hover:text-bone", c.style)}
             >
-              <div className={`text-xl text-brand-deep ${c.font}`}>{c.name}</div>
-              <div className="mt-1 text-xs uppercase tracking-widest text-muted-foreground">
-                {c.tag}
-              </div>
-            </div>
+              {c.name}
+            </span>
           ))}
-        </div>
+        </Marquee>
       </div>
     </section>
   );
 }
 
 function Services() {
-  const items = [
-    {
-      icon: Lightbulb,
-      title: "Product Consultancy",
-      desc: "Discovery, roadmaps and 0→1 product strategy. We help you decide what to build — and what not to.",
-      points: ["Product discovery & research", "Roadmap & MVP scoping", "UX audits & design sprints"],
-    },
-    {
-      icon: Megaphone,
-      title: "Marketing & Growth",
-      desc: "Positioning, brand and full-funnel growth for founders who want to be heard, not noisy.",
-      points: ["Brand & positioning", "Performance & content marketing", "GTM & launch playbooks"],
-    },
-    {
-      icon: Code2,
-      title: "Software Development",
-      desc: "Senior engineers shipping production-ready web, mobile and AI products end-to-end.",
-      points: ["Web & mobile applications", "AI features & integrations", "Cloud, APIs & dashboards"],
-    },
-    {
-      icon: Users,
-      title: "Fractional Leadership",
-      desc: "Bring in a Co-founder, CPO or CMO on demand — without the full-time overhead.",
-      points: ["Fractional CPO / CMO", "Founding team support", "Investor & pitch readiness"],
-    },
-  ];
   return (
-    <section id="services" className="py-24 lg:py-32">
-      <div className="max-w-7xl mx-auto px-5 lg:px-10">
-        <div className="max-w-2xl">
-          <span className="text-xs tracking-[0.25em] uppercase text-ember">What we do</span>
-          <h2 className="mt-4 text-4xl sm:text-5xl text-brand-deep">
-            One studio. Four ways to <span className="italic-serif text-brand">move faster</span>.
-          </h2>
-          <p className="mt-5 text-muted-foreground text-lg">
-            From idea to launch and beyond — we plug in where you need us most.
-          </p>
-        </div>
-        <div className="mt-14 grid md:grid-cols-2 gap-5">
-          {items.map(({ icon: Icon, title, desc, points }) => (
-            <div
-              key={title}
-              className="group rounded-3xl bg-card border border-border/70 p-8 hover:shadow-soft hover:-translate-y-0.5 transition"
-            >
-              <div className="w-12 h-12 rounded-xl bg-brand/10 text-brand flex items-center justify-center group-hover:bg-brand group-hover:text-primary-foreground transition">
-                <Icon className="w-5 h-5" />
-              </div>
-              <h3 className="mt-6 text-2xl text-brand-deep">{title}</h3>
-              <p className="mt-3 text-muted-foreground">{desc}</p>
-              <ul className="mt-5 space-y-2">
-                {points.map((p) => (
-                  <li key={p} className="flex items-start gap-2 text-sm text-foreground/80">
-                    <CheckCircle2 className="w-4 h-4 text-ember mt-0.5 shrink-0" /> {p}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Why() {
-  const stats = [
-    ["10+", "Years combined experience"],
-    ["30+", "Products shipped"],
-    ["4", "Founding partners, hands-on"],
-    ["100%", "Conflict-free engagements"],
-  ];
-  return (
-    <section id="why" className="relative bg-brand-deep text-white py-24 lg:py-28 overflow-hidden">
-      <div className="absolute -top-32 -right-32 w-[480px] h-[480px] rounded-full bg-ember/20 blur-3xl" />
-      <div className="relative max-w-7xl mx-auto px-5 lg:px-10 grid lg:grid-cols-2 gap-16 items-center">
-        <div>
-          <span className="text-xs tracking-[0.25em] uppercase text-ember">Why Confidous</span>
-          <h2 className="mt-4 font-serif text-4xl sm:text-5xl leading-tight">
-            Founder-grade thinking. <br />
-            <span className="italic-serif text-ember">Operator-grade</span> execution.
-          </h2>
-          <p className="mt-5 text-white/75 text-lg max-w-xl">
-            We're not an agency rotating juniors through your account. Every
-            engagement is led by a partner — the same people building their own
-            companies, applying that lens to yours.
-          </p>
-        </div>
-        <div className="grid grid-cols-2 gap-5">
-          {stats.map(([k, v]) => (
-            <div
-              key={v}
-              className="rounded-2xl border border-white/15 bg-white/5 p-6 backdrop-blur"
-            >
-              <div className="font-serif text-5xl text-ember">{k}</div>
-              <div className="mt-2 text-white/70 text-sm">{v}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Team() {
-  const team = [
-    {
-      name: "Kartik Sharma",
-      role: "Co-founder & CTO",
-      bio: "Heads engineering across web, mobile and AI-powered products.",
-      img: kartik,
-    },
-    {
-      name: "Agraney Tripathy",
-      role: "Partner and Deputy CTO",
-      bio: "Drives engineering execution, architecture and team scale alongside the CTO.",
-      img: agraney,
-    },
-    {
-      name: "Pooja Sharma",
-      role: "Co-founder & CPO",
-      bio: "Leads product strategy and consultancy — from discovery to launch.",
-      img: pooja,
-    },
-    {
-      name: "Adarsh Mishra",
-      role: "Chief Marketing Officer",
-      bio: "Builds brand and growth engines for founders and challenger brands.",
-      img: adarsh,
-    },
-  ];
-  return (
-    <section id="team" className="py-24 lg:py-32">
-      <div className="max-w-7xl mx-auto px-5 lg:px-10">
-        <div className="max-w-2xl">
-          <span className="text-xs tracking-[0.25em] uppercase text-ember">The partners</span>
-          <h2 className="mt-4 text-4xl sm:text-5xl text-brand-deep">
-            Four partners, <span className="italic-serif text-brand">one table</span>.
-          </h2>
-          <p className="mt-5 text-muted-foreground text-lg">
-            You talk directly with the people doing the work.
-          </p>
-        </div>
-        <div className="mt-14 grid md:grid-cols-3 gap-6">
-          {team.map((m) => (
-            <div
-              key={m.name}
-              className="group rounded-3xl overflow-hidden bg-card border border-border/70 hover:shadow-soft transition"
-            >
-              <div className="aspect-[4/5] overflow-hidden bg-muted">
-                <img
-                  src={m.img}
-                  alt={m.name}
-                  loading="lazy"
-                  width={768}
-                  height={960}
-                  className="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500"
-                />
-              </div>
-              <div className="p-6">
-                <div className="text-xs uppercase tracking-widest text-ember">{m.role}</div>
-                <h3 className="mt-2 text-2xl text-brand-deep">{m.name}</h3>
-                <p className="mt-3 text-sm text-muted-foreground">{m.bio}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Contact() {
-  const [sent, setSent] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const data = new FormData(form);
-    const name = String(data.get("name") ?? "");
-    const email = String(data.get("email") ?? "");
-    const phone = String(data.get("phone") ?? "");
-    const message = String(data.get("message") ?? "");
-    const body = `Hi Confidous,%0D%0A%0D%0A${encodeURIComponent(
-      message,
-    )}%0D%0A%0D%0A— ${encodeURIComponent(name)}%0D%0A${encodeURIComponent(
-      phone,
-    )}%0D%0A${encodeURIComponent(email)}`;
-    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(
-      `New enquiry from ${name}`,
-    )}&body=${body}`;
-    setSent(true);
-    form.reset();
-  };
-
-  return (
-    <section id="contact" className="py-24 lg:py-32 bg-secondary/60">
-      <div className="max-w-7xl mx-auto px-5 lg:px-10 grid lg:grid-cols-5 gap-12">
-        <div className="lg:col-span-2">
-          <span className="text-xs tracking-[0.25em] uppercase text-ember">Get in touch</span>
-          <h2 className="mt-4 text-4xl sm:text-5xl text-brand-deep">
-            Let's build something <span className="italic-serif text-brand">worth talking about</span>.
-          </h2>
-          <p className="mt-5 text-muted-foreground">
-            Tell us about your product, your stage and where you'd like a partner.
-            We reply within one working day.
-          </p>
-          <div className="mt-8 space-y-4 text-foreground/85">
-            <a href={`mailto:${EMAIL}`} className="flex items-start gap-3 hover:text-brand">
-              <Mail className="w-5 h-5 text-brand mt-0.5" />
-              <span>{EMAIL}</span>
-            </a>
-            <a href={`tel:+91${PHONE}`} className="flex items-start gap-3 hover:text-brand">
-              <Phone className="w-5 h-5 text-brand mt-0.5" />
-              <span>+91 {PHONE}</span>
-            </a>
-            <a
-              href={WHATSAPP}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-start gap-3 hover:text-brand"
-            >
-              <MessageCircle className="w-5 h-5 text-brand mt-0.5" />
-              <span>WhatsApp us directly</span>
-            </a>
-            <div className="flex items-start gap-3">
-              <MapPin className="w-5 h-5 text-brand mt-0.5" />
-              <span>B-240, PD Vihar, Delhi, India</span>
-            </div>
-          </div>
-        </div>
-
-        <form
-          onSubmit={handleSubmit}
-          className="lg:col-span-3 rounded-3xl bg-card border border-border/70 p-8 lg:p-10 shadow-soft"
-        >
-          <div className="grid sm:grid-cols-2 gap-5">
-            <Field label="Your name" name="name" required placeholder="Pooja Sharma" />
-            <Field label="Email" name="email" type="email" required placeholder="you@company.com" />
-            <Field label="Phone" name="phone" placeholder="+91 …" />
-            <Field label="Company" name="company" placeholder="Optional" />
-          </div>
-          <div className="mt-5">
-            <label className="block text-sm font-medium text-foreground/80 mb-2">
-              How can we help?
-            </label>
-            <textarea
-              name="message"
-              required
-              rows={5}
-              placeholder="A short brief about your product, stage and what you're looking for…"
-              className="w-full rounded-xl border border-input bg-background px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
-            />
-          </div>
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-xs text-muted-foreground">
-              By submitting, you agree to be contacted about your enquiry.
-            </p>
-            <button
-              type="submit"
-              className="inline-flex items-center gap-2 rounded-full bg-brand text-primary-foreground px-7 py-3 font-medium hover:bg-brand-deep transition"
-            >
-              Send enquiry <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
-          {sent && (
-            <p className="mt-4 text-sm text-brand">
-              Thanks! Your email app should have opened — or just WhatsApp us.
-            </p>
-          )}
-        </form>
-      </div>
-    </section>
-  );
-}
-
-function Field({
-  label,
-  name,
-  type = "text",
-  required,
-  placeholder,
-}: {
-  label: string;
-  name: string;
-  type?: string;
-  required?: boolean;
-  placeholder?: string;
-}) {
-  return (
-    <label className="block">
-      <span className="block text-sm font-medium text-foreground/80 mb-2">{label}</span>
-      <input
-        name={name}
-        type={type}
-        required={required}
-        placeholder={placeholder}
-        className="w-full rounded-xl border border-input bg-background px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+    <section className="container-x py-20 lg:py-24">
+      <SectionHead
+        n="01"
+        eyebrow="What we do"
+        title="Four ways we plug into your team."
+        right="Strategy meets execution"
       />
-    </label>
+      <div className="mt-10 grid gap-4 md:grid-cols-2">
+        {SERVICES.map((s, i) => {
+          const dark = s.tileTone === "night";
+          return (
+            <Link
+              key={s.slug}
+              to="/services/$slug"
+              params={{ slug: s.slug }}
+              data-reveal
+              style={{ "--d": `${i * 110}ms` } as React.CSSProperties}
+              className={cn(
+                "group hover-lift relative flex min-h-[260px] flex-col overflow-hidden rounded-3xl p-7",
+                s.tileTone === "haze" && "bg-haze",
+                s.tileTone === "bone" && "border border-line bg-white/60",
+                dark && "bg-night text-bone",
+              )}
+            >
+              <span className={cn("eyebrow", dark ? "text-lilac" : "text-flare")}>{s.index}</span>
+              <h3 className="mt-3 text-[24px]">{s.title}</h3>
+              <p
+                className={cn("mt-2 max-w-sm text-sm", dark ? "text-bone/70" : "text-muted-light")}
+              >
+                {s.short}
+              </p>
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {s.tags.map((t) => (
+                  <Chip key={t} tone={dark ? "outline-dark" : "outline"} className="text-[11px]">
+                    {t}
+                  </Chip>
+                ))}
+              </div>
+              <span
+                className={cn(
+                  "mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-medium",
+                  dark ? "text-bone" : "text-night",
+                )}
+              >
+                Explore{" "}
+                <span className="transition-transform duration-300 group-hover:translate-x-1">
+                  →
+                </span>
+              </span>
+              <ServiceGlyph
+                kind={s.glyph}
+                className={cn(
+                  "absolute right-6 top-6 h-24 w-24 transition-transform duration-500 group-hover:scale-110",
+                  dark ? "text-bone" : "text-night",
+                )}
+              />
+            </Link>
+          );
+        })}
+      </div>
+    </section>
   );
 }
 
-function Footer() {
+function Work() {
+  const featured = [WORK[0], WORK[2], WORK[5]];
   return (
-    <footer className="bg-brand-deep text-white/80">
-      <div className="max-w-7xl mx-auto px-5 lg:px-10 py-14 grid md:grid-cols-3 gap-10">
-        <div>
-          <div className="flex items-center gap-2">
-            <img src={logo} alt="Confidous" className="h-10 w-10 rounded-lg object-cover" />
-            <span className="font-serif text-2xl text-white">confidous</span>
+    <section className="container-x pb-20 lg:pb-24">
+      <SectionHead
+        n="02"
+        eyebrow="Selected work"
+        title="Work we're proud of."
+        right={
+          <TextLink to="/work" className="eyebrow border-0 pb-0">
+            View all work
+          </TextLink>
+        }
+      />
+      <div className="mt-10 grid gap-4 lg:grid-cols-4">
+        <div data-reveal className="lg:col-span-2">
+          <WorkCard cs={featured[0]} size="lg" className="h-full" />
+        </div>
+        <div data-reveal style={{ "--d": "120ms" } as React.CSSProperties}>
+          <WorkCard cs={featured[1]} size="sm" className="h-full" />
+        </div>
+        <div data-reveal style={{ "--d": "240ms" } as React.CSSProperties}>
+          <WorkCard cs={featured[2]} size="sm" className="h-full" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function HowWeWork() {
+  return (
+    <section className="grid-night text-bone">
+      <div className="container-x py-20 lg:py-24">
+        <SectionHead
+          n="03"
+          eyebrow="How we work"
+          tone="dark"
+          title="A founder on every engagement. No hand-offs."
+          right="Clear steps. Real progress."
+        />
+        <div className="mt-12">
+          <HTimeline
+            tone="dark"
+            steps={[
+              {
+                title: "Discover",
+                meta: "1–2 weeks",
+                bullets: ["Understand your goals, users and operations."],
+              },
+              {
+                title: "Define",
+                meta: "Roadmap & scope",
+                bullets: ["Turn insights into a clear plan with milestones."],
+              },
+              {
+                title: "Build",
+                meta: "Ship in sprints",
+                bullets: ["Design, develop and iterate with you, not in a silo."],
+              },
+              {
+                title: "Grow",
+                meta: "Launch & iterate",
+                bullets: ["Measure, learn and scale what works."],
+              },
+            ]}
+          />
+        </div>
+        <div className="eyebrow mt-12 text-muted-dark">Engagement models</div>
+        <div className="mt-4 grid gap-4 md:grid-cols-3">
+          {[
+            ["Sprint (fixed scope)", "Perfect for well-defined projects and quick wins."],
+            ["Retainer (monthly)", "Ongoing support for product, automation or growth."],
+            ["Transformation partner", "Strategy to support, with a founder accountable."],
+          ].map(([t, d]) => (
+            <Link
+              key={t}
+              to="/how-we-work"
+              data-reveal
+              className="hover-lift group flex items-center justify-between gap-4 rounded-2xl border border-line-dark bg-graphite p-6 hover:border-lilac/60"
+            >
+              <div>
+                <div className="font-display text-lg font-bold">{t}</div>
+                <div className="mt-1 text-sm text-muted-dark">{d}</div>
+              </div>
+              <span className="text-xl transition-transform duration-300 group-hover:translate-x-1">
+                →
+              </span>
+            </Link>
+          ))}
+        </div>
+        <div className="mt-6 text-right">
+          <TextLink to="/how-we-work" tone="flare">
+            How we work in detail
+          </TextLink>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Founders() {
+  return (
+    <section className="container-x py-20 lg:py-24">
+      <SectionHead
+        n="04"
+        eyebrow="The founders"
+        title="Two founders. One table."
+        right="Builders. Operators. Founders."
+      />
+      <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        {TEAM.map((p) => (
+          <PartnerCard key={p.slug} p={p} />
+        ))}
+        <div
+          data-reveal
+          style={{ "--d": "200ms" } as React.CSSProperties}
+          className="flex flex-col justify-between rounded-3xl bg-night p-7 text-bone md:col-span-2"
+        >
+          <div>
+            <Eyebrow tone="dark">Founder-led, always</Eyebrow>
+            <h3 className="mt-4 text-[28px] leading-tight">
+              You talk to the people doing the work — from the first call to launch.
+            </h3>
+            <p className="mt-4 text-sm leading-relaxed text-muted-dark">
+              No account managers, no juniors rotated through your project. Kartik leads strategy
+              and analytics; Agraney leads product and AI engineering. Between them: BITS Mesra, IIT
+              Madras and IIIT Delhi, two proprietary AI products, and 30+ clients across 15+
+              industries.
+            </p>
           </div>
-          <p className="mt-4 text-sm max-w-xs">
-            A freelancing studio for product, marketing and software — built by founders.
-          </p>
-        </div>
-        <div className="text-sm">
-          <div className="text-white font-medium mb-3">Studio</div>
-          <ul className="space-y-2">
-            <li><a href="#services" className="hover:text-ember">Services</a></li>
-            <li><a href="#team" className="hover:text-ember">Team</a></li>
-            <li><a href="#contact" className="hover:text-ember">Contact</a></li>
-          </ul>
-        </div>
-        <div className="text-sm">
-          <div className="text-white font-medium mb-3">Reach us</div>
-          <ul className="space-y-2">
-            <li>B-240, PD Vihar, Delhi</li>
-            <li><a href={`mailto:${EMAIL}`} className="hover:text-ember">{EMAIL}</a></li>
-            <li><a href={`tel:+91${PHONE}`} className="hover:text-ember">+91 {PHONE}</a></li>
-          </ul>
+          <TextLink to="/about" tone="dark" className="mt-6 self-start">
+            Meet the founders
+          </TextLink>
         </div>
       </div>
-      <div className="border-t border-white/10">
-        <div className="max-w-7xl mx-auto px-5 lg:px-10 py-5 text-xs flex flex-wrap justify-between gap-3">
-          <span>© {new Date().getFullYear()} Confidous. All rights reserved.</span>
-          <span>Made with care in Delhi.</span>
-        </div>
-      </div>
-    </footer>
+    </section>
   );
 }
 
-function WhatsAppFab() {
+function Stats() {
   return (
-    <a
-      href={WHATSAPP}
-      target="_blank"
-      rel="noreferrer"
-      aria-label="Chat on WhatsApp"
-      className="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2 rounded-full bg-[#25D366] text-white pl-4 pr-5 py-3 shadow-ember hover:scale-[1.03] transition"
-    >
-      <MessageCircle className="w-5 h-5" />
-      <span className="text-sm font-medium">WhatsApp</span>
-    </a>
+    <section className="container-x border-t border-line py-6">
+      <StatsRow />
+    </section>
+  );
+}
+
+function Promise() {
+  return (
+    <section className="bg-haze">
+      <div data-reveal className="container-x py-16 text-center">
+        <span className="eyebrow text-night/60">Our promise</span>
+        <p className="accent-serif mx-auto mt-5 max-w-3xl text-[26px] leading-snug text-night sm:text-[34px]">
+          “We don't sell software. We build intelligent business systems that help organisations
+          reduce costs, increase productivity, make faster decisions and scale with confidence.”
+        </p>
+        <div className="mt-6 flex items-center justify-center gap-3">
+          <AvatarStack dark={false} size="h-8 w-8" />
+          <div className="text-left text-sm">
+            <div className="font-semibold">Kartik & Agraney</div>
+            <div className="text-muted-light">Founders, Confidous</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function MobileBar() {
+  return (
+    <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-2 border-t border-line-dark bg-night p-3 lg:hidden">
+      <ButtonA
+        href={WHATSAPP}
+        target="_blank"
+        rel="noreferrer"
+        variant="outline-dark"
+        icon={<MessageCircle className="h-4 w-4 text-[#25D366]" />}
+      >
+        WhatsApp
+      </ButtonA>
+      <ButtonLink to="/contact">Start a project</ButtonLink>
+    </div>
   );
 }

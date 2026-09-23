@@ -1,7 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
-  Link,
   createRootRouteWithContext,
   useRouter,
   HeadContent,
@@ -10,33 +9,58 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import logo from "../assets/confidous-logo.png";
+import { FooterMinimal } from "@/components/site/Footer";
+import { NotFoundArt } from "@/components/site/Illustrations";
+import { RevealObserver } from "@/components/site/motion";
+import { Nav } from "@/components/site/Nav";
+import { ButtonA, ButtonLink } from "@/components/site/ui";
 import { reportError } from "../lib/error-reporting";
 
-// Absolute base URL for social-card images. Crawlers (Twitter/X, LinkedIn,
-// WhatsApp) need absolute URLs — set VITE_SITE_URL in .env for production,
-// e.g. VITE_SITE_URL=https://confidous.com
 const SITE_URL = (import.meta.env.VITE_SITE_URL ?? "").replace(/\/$/, "");
-const OG_IMAGE = `${SITE_URL}${logo}`;
+const OG_IMAGE = `${SITE_URL}/og.png`;
+const DESCRIPTION =
+  "Confidous is a founder-led AI business transformation studio in Delhi. AI strategy, automation, enterprise software and growth for manufacturers and enterprises.";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
+    <div className="flex min-h-screen flex-col bg-bone">
+      <Nav />
+      <main className="container-x flex flex-1 flex-col items-center py-12 text-center">
+        <NotFoundArt className="w-full max-w-4xl" />
+        <h1 className="mt-2 text-[36px] sm:text-[52px]">
+          This page didn't make the roadmap<span className="text-flare">.</span>
+        </h1>
+        <p className="mt-3 text-lg text-muted-light">It may have moved or never shipped.</p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <ButtonLink to="/" size="lg" arrow>
+            Back to home
+          </ButtonLink>
+          <ButtonLink to="/contact" size="lg" variant="outline-light">
+            Start a project
+          </ButtonLink>
         </div>
-      </div>
+        <div className="mt-14 w-full max-w-2xl border-t border-line pt-8">
+          <div className="eyebrow text-muted-light">Quick links</div>
+          <div className="mt-4 flex justify-center divide-x divide-line">
+            {[
+              ["Services", "/services"],
+              ["Work", "/work"],
+              ["About", "/about"],
+              ["Contact", "/contact"],
+            ].map(([l, to]) => (
+              <ButtonLink
+                key={to}
+                to={to}
+                variant="outline-light"
+                className="rounded-none border-0 px-6 text-base hover:bg-transparent hover:text-flare"
+              >
+                {l}
+              </ButtonLink>
+            ))}
+          </div>
+        </div>
+      </main>
+      <FooterMinimal />
     </div>
   );
 }
@@ -49,12 +73,10 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="flex min-h-screen items-center justify-center bg-bone px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <h1 className="text-2xl">This page didn't load</h1>
+        <p className="mt-2 text-sm text-muted-light">
           Something went wrong on our end. You can try refreshing or head back home.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
@@ -63,16 +85,13 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex items-center justify-center rounded-full bg-flare px-5 py-2.5 text-sm font-medium text-white"
           >
             Try again
           </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
+          <ButtonA href="/" variant="outline-light">
             Go home
-          </a>
+          </ButtonA>
         </div>
       </div>
     </div>
@@ -84,27 +103,31 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Confidous" },
-      { name: "description", content: "Software Development ,Product Management and Marketing" },
+      { title: "Confidous — AI Business Transformation" },
+      { name: "description", content: DESCRIPTION },
       { name: "author", content: "Confidous" },
+      { name: "theme-color", content: "#071a3f" },
       { property: "og:site_name", content: "Confidous" },
-      { property: "og:title", content: "Confidous" },
-      { property: "og:description", content: "Software Development, Product Management and Marketing" },
+      { property: "og:title", content: "Confidous — AI Business Transformation" },
+      { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:title", content: "Confidous" },
-      { name: "twitter:description", content: "Software Development, Product Management and Marketing" },
       { property: "og:image", content: OG_IMAGE },
       { property: "og:image:alt", content: "Confidous" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Confidous — AI Business Transformation" },
+      { name: "twitter:description", content: DESCRIPTION },
       { name: "twitter:image", content: OG_IMAGE },
     ],
     links: [
-      { rel: "icon", href: "/favicon.ico", sizes: "any" },
-      { rel: "apple-touch-icon", href: logo },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: appCss,
+        href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400&family=Caveat:wght@500&display=swap",
       },
+      { rel: "stylesheet", href: appCss },
     ],
   }),
   shellComponent: RootShell,
@@ -133,6 +156,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <RevealObserver />
       <Outlet />
     </QueryClientProvider>
   );
