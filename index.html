@@ -1,0 +1,180 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Entropy LLP</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mark1:#6e93ff; --mark2:#1f4fe0; --mark3:#14171c;
+  --bg:#f3f1ec; --fg:#14171c; --muted:#555b63; --faint:#8b9098;
+  --rule:#14171c; --hair:#d6d3cb; --accent:#1f4fe0; --band:#14171c; --bandfg:#f3f1ec; --bandmuted:#a4a9b0;
+  --display:'Jost','Helvetica Neue',Helvetica,Arial,sans-serif;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --body:'Helvetica Neue',Helvetica,Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --mark1:#6e93ff; --mark2:#a9c0ff; --mark3:#ecebe6;
+  --bg:#101215; --fg:#ecebe6; --muted:#a2a6ac; --faint:#6d7279;
+  --rule:#ecebe6; --hair:#2a2e34; --accent:#9db4ff; --band:#1a1d22; --bandfg:#ecebe6; --bandmuted:#9a9fa6; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --mark1:#6e93ff; --mark2:#a9c0ff; --mark3:#ecebe6;
+  --bg:#101215; --fg:#ecebe6; --muted:#a2a6ac; --faint:#6d7279;
+  --rule:#ecebe6; --hair:#2a2e34; --accent:#9db4ff; --band:#1a1d22; --bandfg:#ecebe6; --bandmuted:#9a9fa6; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.6;
+  padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto}
+.m1{fill:var(--mark1)} .m2{fill:var(--mark2)} .m3{fill:var(--mark3)}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:#fff}
+
+/* masthead */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding:22px 0 18px;border-bottom:2px solid var(--rule)}
+.bar .lock{display:flex;align-items:flex-end;gap:7px;text-decoration:none}
+.bar svg{height:24px;width:auto}
+.llp{font-family:var(--display);font-weight:500;letter-spacing:.18em;color:var(--accent)}
+.bar .llp{font-size:10px;padding-bottom:1px}
+.bar nav{display:flex;gap:28px;font-family:var(--display);font-size:14px;font-weight:500}
+.bar nav a{text-decoration:none;color:var(--muted);padding:2px 0;border-bottom:1px solid transparent;transition:color .15s,border-color .15s}
+.bar nav a:hover{color:var(--fg);border-color:var(--fg)}
+
+/* hero */
+.hero{padding:clamp(48px,9vw,104px) 0 clamp(40px,6vw,72px)}
+.hero .lockup{display:flex;align-items:flex-end;gap:12px;max-width:100%}
+.hero .lockup svg{height:clamp(54px,12vw,128px);width:auto;max-width:100%}
+.hero .lockup .llp{font-size:clamp(11px,1.6vw,16px);padding-bottom:.25em}
+.tagline{margin:22px 0 0;font-family:var(--serif);font-style:italic;font-size:clamp(17px,2vw,20px);color:var(--muted)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:end;
+  margin-top:clamp(40px,6vw,72px);padding-top:22px;border-top:1px solid var(--hair)}
+.hero h1{font-family:var(--display);font-weight:500;font-size:clamp(30px,4.8vw,52px);line-height:1.04;letter-spacing:-.025em;margin:0;text-wrap:balance}
+.hero-grid p{margin:0;color:var(--muted);font-size:16px;line-height:1.65;max-width:44ch;text-wrap:pretty}
+@media (max-width:760px){.hero-grid{grid-template-columns:1fr}}
+
+/* products */
+.products{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--rule)}
+.prod{padding:36px 0 48px;min-width:0}
+.prod + .prod{border-left:1px solid var(--hair);padding-left:clamp(24px,4vw,48px)}
+.prod:first-child{padding-right:clamp(24px,4vw,48px)}
+.prod .head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.prod h2{font-family:var(--display);font-weight:600;font-size:clamp(30px,3.6vw,40px);line-height:1;letter-spacing:-.025em;margin:0}
+.prod .kind{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted);margin-top:8px}
+.prod .glyph{flex:none;padding-top:6px}
+.prod .glyph svg{height:22px;width:auto;display:block}
+.prod .lede{margin:26px 0 30px;font-size:16px;line-height:1.6;max-width:48ch}
+.caps{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.caps li{display:grid;grid-template-columns:148px 1fr;gap:18px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.caps b{font-family:var(--display);font-weight:500;font-size:14px;line-height:1.5}
+.caps span{color:var(--muted);font-size:14px;line-height:1.55}
+@media (max-width:880px){
+  .products{grid-template-columns:1fr}
+  .prod + .prod{border-left:0;padding-left:0;border-top:1px solid var(--hair)}
+  .prod:first-child{padding-right:0}
+}
+@media (max-width:520px){.caps li{grid-template-columns:1fr;gap:2px}}
+
+/* connect */
+.connect{background:var(--band);color:var(--bandfg);margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));
+  padding:clamp(36px,6vw,64px) max(16px,env(safe-area-inset-left,0px))}
+.connect-in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:start}
+.flow{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;font-family:var(--display);font-weight:500;font-size:clamp(26px,3.6vw,40px);line-height:1.1;letter-spacing:-.02em}
+.flow .arrow{color:var(--mark1);font-weight:400}
+.connect p{margin:0;color:var(--bandmuted);font-size:15.5px;line-height:1.65;max-width:46ch}
+.connect p strong{color:var(--bandfg);font-weight:600}
+@media (max-width:760px){.connect-in{grid-template-columns:1fr}}
+
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--display);font-size:13px;color:var(--faint);
+  padding:22px 0 calc(28px + env(safe-area-inset-bottom,0px))}
+footer span:last-child{letter-spacing:.04em}
+</style></head><body>
+
+<div class="wrap">
+  <header class="bar">
+    <a class="lock" href="#top" aria-label="Entropy LLP">
+      <svg viewBox="-8 -10 640 150" role="img" aria-hidden="true">
+        <rect class="m1" x="0" y="1" width="28" height="28" transform="rotate(-11 14 15)"/><rect class="m1" x="0" y="39" width="28" height="28" transform="rotate(9 14 53)"/><rect class="m1" x="0" y="77" width="28" height="28" transform="rotate(-7 14 91)"/>
+        <rect class="m2" x="38" y="1" width="28" height="28" transform="rotate(8 52 15)"/><rect class="m2" x="38" y="39" width="28" height="28" transform="rotate(-6 52 53)"/><rect class="m2" x="38" y="77" width="28" height="28" transform="rotate(5 52 91)"/>
+        <rect class="m3" x="76" y="0" width="28" height="28"/><rect class="m3" x="76" y="38" width="28" height="28"/><rect class="m3" x="76" y="76" width="28" height="28"/>
+        <rect class="m3" x="110" y="0" width="66" height="28"/><rect class="m3" x="110" y="38" width="58" height="28"/><rect class="m3" x="110" y="76" width="66" height="28"/>
+        <text class="m3" x="190" y="104" font-family="Jost,Helvetica Neue,Helvetica,sans-serif" font-weight="600" font-size="142" letter-spacing="-2">ntropy</text>
+      </svg>
+      <span class="llp">LLP</span>
+    </a>
+    <nav aria-label="Products"><a href="#bharattruck">BharatTruck</a><a href="#bahi">Bahi</a></nav>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="lockup">
+      <svg viewBox="-8 -10 640 150" role="img" aria-label="Entropy">
+        <rect class="m1" x="0" y="1" width="28" height="28" transform="rotate(-11 14 15)"/><rect class="m1" x="0" y="39" width="28" height="28" transform="rotate(9 14 53)"/><rect class="m1" x="0" y="77" width="28" height="28" transform="rotate(-7 14 91)"/>
+        <rect class="m2" x="38" y="1" width="28" height="28" transform="rotate(8 52 15)"/><rect class="m2" x="38" y="39" width="28" height="28" transform="rotate(-6 52 53)"/><rect class="m2" x="38" y="77" width="28" height="28" transform="rotate(5 52 91)"/>
+        <rect class="m3" x="76" y="0" width="28" height="28"/><rect class="m3" x="76" y="38" width="28" height="28"/><rect class="m3" x="76" y="76" width="28" height="28"/>
+        <rect class="m3" x="110" y="0" width="66" height="28"/><rect class="m3" x="110" y="38" width="58" height="28"/><rect class="m3" x="110" y="76" width="66" height="28"/>
+        <text class="m3" x="190" y="104" font-family="Jost,Helvetica Neue,Helvetica,sans-serif" font-weight="600" font-size="142" letter-spacing="-2">ntropy</text>
+      </svg>
+      <span class="llp">LLP</span>
+    </div>
+    <p class="tagline">Measure Randomness Of Your Business Universe</p>
+    <div class="hero-grid">
+      <h1>Operating systems for Indian freight and Indian SMEs</h1>
+      <p>Entropy LLP builds software that brings order to the paperwork, payments and phone calls that run a business. BharatTruck runs road freight. Bahi runs the business behind it.</p>
+    </div>
+  </section>
+
+  <div class="products">
+    <article class="prod" id="bharattruck">
+      <div class="head">
+        <div><h2>BharatTruck</h2><div class="kind">Logistics operating system</div></div>
+        <div class="glyph" aria-hidden="true"><svg viewBox="-8 -8 192 120"><rect class="m1" x="0" y="1" width="28" height="28" transform="rotate(-11 14 15)"/><rect class="m1" x="0" y="39" width="28" height="28" transform="rotate(9 14 53)"/><rect class="m1" x="0" y="77" width="28" height="28" transform="rotate(-7 14 91)"/><rect class="m2" x="38" y="1" width="28" height="28" transform="rotate(8 52 15)"/><rect class="m2" x="38" y="39" width="28" height="28" transform="rotate(-6 52 53)"/><rect class="m2" x="38" y="77" width="28" height="28" transform="rotate(5 52 91)"/><rect class="m3" x="76" y="0" width="28" height="28"/><rect class="m3" x="76" y="38" width="28" height="28"/><rect class="m3" x="76" y="76" width="28" height="28"/><rect class="m3" x="110" y="0" width="66" height="28"/><rect class="m3" x="110" y="38" width="58" height="28"/><rect class="m3" x="110" y="76" width="66" height="28"/></svg></div>
+      </div>
+      <p class="lede">For fleet operators and the shippers they carry for. Every trip runs from booking to settlement in one place, with the documents to prove it.</p>
+      <ul class="caps">
+        <li><b>Fleet and drivers</b><span>Register trucks by RC, affiliate drivers, and run trips from the driver's phone.</span></li>
+        <li><b>Trips and tracking</b><span>Bookings, live GPS tracking, and shipper tracking links for every load.</span></li>
+        <li><b>Proof of delivery</b><span>POD photos, settlement records and trip documents kept against each trip.</span></li>
+        <li><b>E-way bills</b><span>Generate and extend e-way bills from the assigned truck.</span></li>
+        <li><b>Preferred partners</b><span>Shippers nominate their carrier; the carrier onboards its own trucks and drivers.</span></li>
+        <li><b>Load marketplace</b><span>Find loads for empty return legs.</span></li>
+        <li><b>Trip ledger</b><span>Every party confirms its role and terms through DigiLocker, for payment recovery and legal protection.</span></li>
+        <li><b>AI agent</b><span>Takes load requests, sends status updates and follows up on balances across WhatsApp, app and web.</span></li>
+      </ul>
+    </article>
+
+    <article class="prod" id="bahi">
+      <div class="head">
+        <div><h2>Bahi</h2><div class="kind">Business operating system for SMEs</div></div>
+        <div class="glyph" aria-hidden="true"><svg viewBox="-8 -8 192 120"><rect class="m1" x="0" y="1" width="28" height="28" transform="rotate(-11 14 15)"/><rect class="m1" x="0" y="39" width="28" height="28" transform="rotate(9 14 53)"/><rect class="m1" x="0" y="77" width="28" height="28" transform="rotate(-7 14 91)"/><rect class="m2" x="38" y="1" width="28" height="28" transform="rotate(8 52 15)"/><rect class="m2" x="38" y="39" width="28" height="28" transform="rotate(-6 52 53)"/><rect class="m2" x="38" y="77" width="28" height="28" transform="rotate(5 52 91)"/><rect class="m3" x="76" y="0" width="28" height="28"/><rect class="m3" x="76" y="38" width="28" height="28"/><rect class="m3" x="76" y="76" width="28" height="28"/><rect class="m3" x="110" y="0" width="66" height="28"/><rect class="m3" x="110" y="38" width="58" height="28"/><rect class="m3" x="110" y="76" width="66" height="28"/></svg></div>
+      </div>
+      <p class="lede">For manufacturers, traders and distributors. GST-ready from the first invoice, run by the owner on a phone and the munim at the desk.</p>
+      <ul class="caps">
+        <li><b>Invoicing</b><span>Sales and purchase invoices with e-invoice IRN, sent on WhatsApp with a UPI link.</span></li>
+        <li><b>GST compliance</b><span>E-way bills, GSTR-1 and 3B with one approval, and GSTR-2B reconciliation.</span></li>
+        <li><b>Receivables</b><span>Payment reminders, ageing and cash-flow forecasts.</span></li>
+        <li><b>Sales and POS</b><span>Sales orders and counter billing with day close.</span></li>
+        <li><b>Catalogue and stock</b><span>Products, warehouses and an append-only stock ledger.</span></li>
+        <li><b>CRM and SRM</b><span>Customer and supplier records, RFQs and supplier links.</span></li>
+        <li><b>Owner's view</b><span>A decision feed with voice in Hindi, Hinglish and Marathi.</span></li>
+        <li><b>Accountant ready</b><span>A desk interface for the munim and CA, with Tally export.</span></li>
+      </ul>
+    </article>
+  </div>
+</div>
+
+<section class="connect" aria-label="How the products connect">
+  <div class="connect-in">
+    <div class="flow"><span>Bahi invoice</span><span class="arrow">→</span><span>BharatTruck load</span></div>
+    <p>The two products stay independent, with separate accounts and data. When a Bahi invoice needs a truck, <strong>Post-a-load</strong> books it on BharatTruck, and documents move between them at each step of the trip.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer><span>Entropy LLP · Mumbai</span><span>Measure · Reduce · Lock in · Order</span></footer>
+</div>
+
+</body></html>
