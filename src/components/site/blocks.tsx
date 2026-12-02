@@ -7,7 +7,7 @@ import { CountUp, NetworkBg } from "./motion";
 import { Avatar, Chip, Eyebrow, Hand, TextLink } from "./ui";
 import agraney from "@/assets/agraney.jpg";
 import kartik from "@/assets/kartik.jpg";
-import { STATS, TEAM, type CaseStudy, type Partner } from "@/lib/site";
+import { STATS, TEAM, type Advisor, type CaseStudy, type Partner } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export const PHOTOS: Record<Partner["slug"], string> = { kartik, agraney };
@@ -257,6 +257,59 @@ export function PartnerRow({ p }: { p: Partner }) {
             <Mail className="h-4 w-4" />
             <span className="underline decoration-flare underline-offset-4">{p.email}</span>
           </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function AdvisorCard({ a, index }: { a: Advisor; index: number }) {
+  return (
+    <div
+      data-reveal
+      style={{ "--d": `${index * 120}ms` } as React.CSSProperties}
+      className="hover-lift flex flex-col rounded-3xl border border-line bg-white/70 p-7"
+    >
+      <div className="flex items-start justify-between gap-4">
+        <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-lilac/60 font-display text-lg font-bold text-night">
+          {a.initials}
+        </span>
+        <div className="text-right">
+          <div className="font-display text-[34px] font-bold leading-none">{a.years}</div>
+          <div className="mt-1 text-xs text-muted-light">years of experience</div>
+        </div>
+      </div>
+      {a.badge && (
+        <span className="mt-5 self-start rounded-full bg-night px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-lilac">
+          {a.badge}
+        </span>
+      )}
+      <h3 className={cn("text-[26px] leading-tight", a.badge ? "mt-3" : "mt-5")}>{a.name}</h3>
+      <div className="eyebrow mt-2 text-flare">{a.role}</div>
+      <div className="mt-4 flex flex-wrap gap-1.5">
+        {a.companies.map((c) => (
+          <span
+            key={c}
+            className="rounded-md border border-night/15 bg-bone px-2.5 py-1 font-display text-sm font-bold"
+          >
+            {c}
+          </span>
+        ))}
+      </div>
+      <div className="mt-6 border-t border-line pt-5">
+        <div className="text-xs text-muted-light">Professional experience</div>
+        <ul className="mt-2 space-y-1 text-sm text-night">
+          {a.experience.map((e) => (
+            <li key={e}>{e}</li>
+          ))}
+        </ul>
+      </div>
+      <div className="mt-5">
+        <div className="text-xs text-muted-light">Core expertise</div>
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {a.expertise.map((x) => (
+            <Chip key={x}>{x}</Chip>
+          ))}
         </div>
       </div>
     </div>

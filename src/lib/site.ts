@@ -70,6 +70,85 @@ export const TEAM: Partner[] = [
 ];
 
 /* ------------------------------------------------------------------ */
+/* Leadership & advisory                                               */
+/* ------------------------------------------------------------------ */
+
+export type Advisor = {
+  slug: string;
+  name: string;
+  initials: string;
+  role: string;
+  badge?: string;
+  years: string;
+  headline: string;
+  companies: string[];
+  experience: string[];
+  expertise: string[];
+};
+
+export const ADVISORS_INTRO =
+  "At Confidous, we bring together experienced industry professionals and technology specialists to bridge the gap between complex business challenges and practical technology solutions.";
+
+export const ADVISORS: Advisor[] = [
+  {
+    slug: "apurva-tripathi",
+    name: "Apurva Tripathi",
+    initials: "AT",
+    role: "Chief Industry Consultant — Steel & Manufacturing",
+    badge: "Senior-most consulting position",
+    years: "20+",
+    headline: "Former General Manager — Tata Steel",
+    companies: ["Tata Steel"],
+    experience: ["Tata Steel — General Manager"],
+    expertise: [
+      "Steel and heavy manufacturing",
+      "Industrial operations and process optimization",
+      "Supply chain and inventory management",
+      "Manufacturing strategy",
+      "Industrial transformation and automation",
+    ],
+  },
+  {
+    slug: "piyush-upadhyay",
+    name: "Piyush Upadhyay",
+    initials: "PU",
+    role: "Senior Engineering Advisor",
+    years: "18+",
+    headline: "HCL Technologies",
+    companies: ["HCL Technologies"],
+    experience: ["HCL — 18+ years of software engineering experience"],
+    expertise: [
+      "Software engineering",
+      "Enterprise application architecture",
+      "Technology strategy",
+      "Software development and delivery",
+    ],
+  },
+  {
+    slug: "abhinav-tripathi",
+    name: "Abhinav Tripathi",
+    initials: "AT",
+    role: "Senior AI & Technology Advisor",
+    years: "16+",
+    headline: "Samsung R&D · IndiGo · GST India · Integra Technologies",
+    companies: ["Samsung R&D", "IndiGo", "GST India", "Integra Technologies"],
+    experience: [
+      "Samsung R&D Institute, Delhi",
+      "IndiGo, Gurgaon",
+      "GST (India) Pvt. Ltd.",
+      "Integra Technologies Pvt. Ltd.",
+    ],
+    expertise: [
+      "AI engineering and Generative AI",
+      "Mobile application development",
+      "Backend engineering",
+      "Web development",
+      "Research and development",
+    ],
+  },
+];
+
+/* ------------------------------------------------------------------ */
 /* Services                                                            */
 /* ------------------------------------------------------------------ */
 

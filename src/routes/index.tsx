@@ -1,14 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MessageCircle } from "lucide-react";
 
-import { AvatarStack, HTimeline, PartnerCard, StatsRow, WorkCard } from "@/components/site/blocks";
+import { AdvisorCard, AvatarStack, HTimeline, PartnerCard, StatsRow, WorkCard } from "@/components/site/blocks";
 import { CtaBand } from "@/components/site/Cta";
 import { Footer } from "@/components/site/Footer";
 import { HeroTiles, ServiceGlyph } from "@/components/site/Illustrations";
 import { Marquee, NetworkBg, Tilt, useReveal } from "@/components/site/motion";
 import { Nav } from "@/components/site/Nav";
 import { ButtonA, ButtonLink, Chip, Eyebrow, SectionHead, TextLink } from "@/components/site/ui";
-import { CLIENT_LOGOS, SERVICES, TEAM, WHATSAPP, WORK } from "@/lib/site";
+import { ADVISORS, ADVISORS_INTRO, CLIENT_LOGOS, SERVICES, TEAM, WHATSAPP, WORK } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
@@ -36,6 +36,7 @@ function Home() {
       <Work />
       <HowWeWork />
       <Founders />
+      <Advisors />
       <Stats />
       <Promise />
       <CtaBand />
@@ -309,6 +310,25 @@ function Founders() {
             Meet the founders
           </TextLink>
         </div>
+      </div>
+    </section>
+  );
+}
+
+function Advisors() {
+  return (
+    <section className="container-x pb-20 lg:pb-24">
+      <SectionHead
+        n="05"
+        eyebrow="Leadership & advisory"
+        title="Decades of industry experience, on your side."
+        right="Tata Steel · HCL · Samsung R&D"
+      />
+      <p className="mt-6 max-w-3xl text-base leading-relaxed text-muted-light">{ADVISORS_INTRO}</p>
+      <div className="mt-10 grid gap-4 lg:grid-cols-3">
+        {ADVISORS.map((a, i) => (
+          <AdvisorCard key={a.slug} a={a} index={i} />
+        ))}
       </div>
     </section>
   );
