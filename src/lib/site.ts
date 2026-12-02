@@ -473,7 +473,7 @@ export const SERVICES: Service[] = [
       "Google Cloud",
       "Razorpay",
     ],
-    relatedWork: "tata-bharattruck",
+    relatedWork: "entropy-bharattruck",
     lead: "agraney",
     faqs: [
       {
@@ -640,8 +640,8 @@ export type CaseStudy = {
 
 export const WORK: CaseStudy[] = [
   {
-    slug: "tata-bharattruck",
-    client: "Tata · BharatTruck",
+    slug: "entropy-bharattruck",
+    client: "Entropy LLP · BharatTruck",
     kind: "client",
     index: "01",
     kicker: "AI pricing for logistics",
@@ -971,7 +971,7 @@ export const nextWork = (slug: string) => {
 };
 
 export const CLIENT_LOGOS = [
-  { name: "Tata · BharatTruck", style: "font-display font-bold tracking-tight" },
+  { name: "Entropy LLP · BharatTruck", style: "font-display font-bold tracking-tight" },
   { name: "Samtech", style: "font-display font-medium tracking-wide uppercase" },
   { name: "INOR Fresh", style: "font-display font-semibold" },
   { name: "Om Astrology", style: "font-serif italic text-2xl" },
