@@ -1,13 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MapPin, MessageSquare, Rocket, Shield, Users } from "lucide-react";
 
-import { PartnerRow, StatsRow } from "@/components/site/blocks";
+import { AdvisorCard, PartnerRow, StatsRow } from "@/components/site/blocks";
 import { CtaBand } from "@/components/site/Cta";
 import { Footer } from "@/components/site/Footer";
 import { NetworkBg, useReveal } from "@/components/site/motion";
 import { Nav } from "@/components/site/Nav";
 import { Eyebrow, Hand, SectionHead } from "@/components/site/ui";
-import { ADDRESS, TEAM } from "@/lib/site";
+import { ADDRESS, ADVISORS, ADVISORS_INTRO, TEAM } from "@/lib/site";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -143,10 +143,27 @@ function AboutPage() {
         </div>
       </section>
 
+      <section className="container-x pb-16">
+        <SectionHead
+          n="03"
+          eyebrow="Leadership & advisory"
+          title="Our Leadership & Advisory Team."
+          right="Tata Steel · HCL · Samsung R&D"
+        />
+        <p className="mt-6 max-w-3xl text-base leading-relaxed text-muted-light">
+          {ADVISORS_INTRO}
+        </p>
+        <div className="mt-8 grid gap-4 lg:grid-cols-3">
+          {ADVISORS.map((a, i) => (
+            <AdvisorCard key={a.slug} a={a} index={i} />
+          ))}
+        </div>
+      </section>
+
       <section className="grid-night text-bone">
         <div className="container-x py-12">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <span className="eyebrow text-lilac">03 — By the numbers</span>
+            <span className="eyebrow text-lilac">04 — By the numbers</span>
             <span className="eyebrow text-muted-dark">A small team. A bigger tomorrow.</span>
           </div>
           <div className="mt-6">
@@ -164,7 +181,7 @@ function AboutPage() {
       </section>
 
       <section className="container-x py-16">
-        <SectionHead n="04" eyebrow="Our studio" title="Where the work happens." />
+        <SectionHead n="05" eyebrow="Our studio" title="Where the work happens." />
         <div className="mt-6 grid gap-4 lg:grid-cols-[2fr_1fr]">
           <div className="relative flex min-h-[260px] items-end overflow-hidden rounded-3xl bg-night p-8 text-bone">
             <div className="absolute inset-0 grid-night opacity-60" />
