@@ -148,7 +148,7 @@ function AboutPage() {
           n="03"
           eyebrow="Leadership & advisory"
           title="Our Leadership & Advisory Team."
-          right="Tata Steel · HCL · Samsung R&D"
+          right="Entropy LLP · HCL · Samsung R&D"
         />
         <p className="mt-6 max-w-3xl text-base leading-relaxed text-muted-light">
           {ADVISORS_INTRO}

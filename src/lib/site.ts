@@ -97,9 +97,9 @@ export const ADVISORS: Advisor[] = [
     role: "Chief Industry Consultant — Steel & Manufacturing",
     badge: "Senior-most consulting position",
     years: "20+",
-    headline: "Former General Manager — Tata Steel",
-    companies: ["Tata Steel"],
-    experience: ["Tata Steel — General Manager"],
+    headline: "Former General Manager — Entropy LLP",
+    companies: ["Entropy LLP"],
+    experience: ["Entropy LLP — General Manager"],
     expertise: [
       "Steel and heavy manufacturing",
       "Industrial operations and process optimization",
