@@ -1,180 +1,1085 @@
-<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Entropy LLP</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entropy LLP — Operating systems for Indian freight and SMEs</title>
+<meta name="description" content="Entropy LLP builds BharatTruck, the logistics operating system, and Bahi, the business operating system for Indian SMEs. Mumbai.">
+<meta name="theme-color" content="#0B0B0C">
+<script>
+/* The intro plays only at the top of the page, with script on and motion allowed. Everything it hides is keyed off this class. */
+try{if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro')}catch(e){}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;700&family=Outfit:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --mark1:#6e93ff; --mark2:#1f4fe0; --mark3:#14171c;
-  --bg:#f3f1ec; --fg:#14171c; --muted:#555b63; --faint:#8b9098;
-  --rule:#14171c; --hair:#d6d3cb; --accent:#1f4fe0; --band:#14171c; --bandfg:#f3f1ec; --bandmuted:#a4a9b0;
-  --display:'Jost','Helvetica Neue',Helvetica,Arial,sans-serif;
-  --serif:'Newsreader',Georgia,'Times New Roman',serif;
-  --body:'Helvetica Neue',Helvetica,Arial,sans-serif;
-  color-scheme:light;
+  --bg:#FAFAF9; --white:#fff; --ink:#0A0A0A; --ink-2:#525252; --ink-3:#6B6B6B; --ink-dim:#78716C; --line:#E7E5E4; --line-2:#F0EFED;
+  --night:#0B0B0C; --night-line:#232325; --night-ink:#A1A1AA;
+  /* BharatTruck (bt-app) */
+  --bt:#2563EB; --bt-700:#1D4ED8; --bt-50:#EFF6FF; --bt-900:#1E3A8A; --sun:#F59E0B;
+  /* Bahi (Maapan/dukaan tokens) */
+  --navy:#062C60; --navy-700:#0B3A78; --navy-950:#03183A; --green:#0EA673; --green-50:#EBF9F3; --green-400:#34BB8A; --ink-bahi:#071A36;
+  --sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Geist Mono",ui-monospace,Consolas,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --max:1240px;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --mark1:#6e93ff; --mark2:#a9c0ff; --mark3:#ecebe6;
-  --bg:#101215; --fg:#ecebe6; --muted:#a2a6ac; --faint:#6d7279;
-  --rule:#ecebe6; --hair:#2a2e34; --accent:#9db4ff; --band:#1a1d22; --bandfg:#ecebe6; --bandmuted:#9a9fa6; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --mark1:#6e93ff; --mark2:#a9c0ff; --mark3:#ecebe6;
-  --bg:#101215; --fg:#ecebe6; --muted:#a2a6ac; --faint:#6d7279;
-  --rule:#ecebe6; --hair:#2a2e34; --accent:#9db4ff; --band:#1a1d22; --bandfg:#ecebe6; --bandmuted:#9a9fa6; color-scheme:dark}
-
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.6;
-  padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));
-  -webkit-font-smoothing:antialiased}
-.wrap{max-width:1120px;margin:0 auto}
-.m1{fill:var(--mark1)} .m2{fill:var(--mark2)} .m3{fill:var(--mark3)}
-a{color:inherit}
-a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-::selection{background:var(--accent);color:#fff}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,svg,canvas{display:block;max-width:100%}
+[hidden]{display:none !important}
+::selection{background:var(--sun);color:var(--ink)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+.num{font-variant-numeric:tabular-nums}
 
-/* masthead */
-.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
-  padding:22px 0 18px;border-bottom:2px solid var(--rule)}
-.bar .lock{display:flex;align-items:flex-end;gap:7px;text-decoration:none}
-.bar svg{height:24px;width:auto}
-.llp{font-family:var(--display);font-weight:500;letter-spacing:.18em;color:var(--accent)}
-.bar .llp{font-size:10px;padding-bottom:1px}
-.bar nav{display:flex;gap:28px;font-family:var(--display);font-size:14px;font-weight:500}
-.bar nav a{text-decoration:none;color:var(--muted);padding:2px 0;border-bottom:1px solid transparent;transition:color .15s,border-color .15s}
-.bar nav a:hover{color:var(--fg);border-color:var(--fg)}
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:60;transition:background .35s var(--ease),border-color .35s,color .35s;border-bottom:1px solid transparent;color:#fff}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.nav.solid{background:rgba(250,250,249,.82);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);border-bottom-color:var(--line);color:var(--ink)}
+.wordmark{font-weight:600;font-size:19px;letter-spacing:-.03em;white-space:nowrap}
+.wordmark span{opacity:.6}
+.nav-links{display:flex;align-items:center;gap:30px;font-size:14.5px}
+.nav-links a{opacity:.82;transition:opacity .2s}
+.nav-links a:hover{opacity:1}
+.nav-cta{opacity:1 !important;padding:9px 16px;border-radius:999px;border:1px solid currentColor;font-weight:500}
+.nav.solid .nav-cta{background:var(--ink);color:#fff;border-color:var(--ink)}
+.nav-right{display:flex;align-items:center;gap:10px}
+/* phone menu: the three section links, behind a native <details> so it works without script */
+.nav-menu{display:none;position:relative}
+.nav-menu summary{list-style:none;width:44px;height:44px;border-radius:50%;border:1px solid currentColor;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nav-menu summary::-webkit-details-marker{display:none}
+.nav-menu nav{position:absolute;right:0;top:calc(100% + 10px);min-width:220px;padding:6px;display:grid;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 48px -20px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.06)}
+.nav-menu nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;font-size:15px;font-weight:500}
+.nav-menu nav a:active{background:var(--line-2)}
+@media (hover:hover){.nav-menu nav a:hover{background:var(--line-2)}}
+/* two icons in one slot, cross-faded when the state flips (menu/close, pause/play) */
+.swap{display:grid;place-items:center}
+.swap svg{grid-area:1/1;width:16px;height:16px;transition:opacity .3s cubic-bezier(.2,0,0,1),transform .3s cubic-bezier(.2,0,0,1),filter .3s cubic-bezier(.2,0,0,1)}
+.swap .b,.swap.alt .a,.nav-menu[open] .swap .a{opacity:0;transform:scale(.25);filter:blur(4px)}
+.swap.alt .b,.nav-menu[open] .swap .b{opacity:1;transform:none;filter:none}
 
-/* hero */
-.hero{padding:clamp(48px,9vw,104px) 0 clamp(40px,6vw,72px)}
-.hero .lockup{display:flex;align-items:flex-end;gap:12px;max-width:100%}
-.hero .lockup svg{height:clamp(54px,12vw,128px);width:auto;max-width:100%}
-.hero .lockup .llp{font-size:clamp(11px,1.6vw,16px);padding-bottom:.25em}
-.tagline{margin:22px 0 0;font-family:var(--serif);font-style:italic;font-size:clamp(17px,2vw,20px);color:var(--muted)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:end;
-  margin-top:clamp(40px,6vw,72px);padding-top:22px;border-top:1px solid var(--hair)}
-.hero h1{font-family:var(--display);font-weight:500;font-size:clamp(30px,4.8vw,52px);line-height:1.04;letter-spacing:-.025em;margin:0;text-wrap:balance}
-.hero-grid p{margin:0;color:var(--muted);font-size:16px;line-height:1.65;max-width:44ch;text-wrap:pretty}
-@media (max-width:760px){.hero-grid{grid-template-columns:1fr}}
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;color:#fff;background:var(--night)}
+.hero-inner{display:flex;flex-direction:column;width:100%;padding-top:72px;padding-bottom:40px}
+.hero-copy{margin:auto 0;padding:48px 0;text-align:center}
+.hero h1{font-size:clamp(40px,5.9vw,88px);font-weight:600;letter-spacing:-.045em;line-height:1.05}
+.hero h1 .ln{display:block;text-wrap:balance}
+.hero .sub{margin:28px auto 0;font-size:clamp(17px,1.6vw,20px);color:rgba(255,255,255,.78);max-width:52ch;line-height:1.5;text-wrap:pretty}
+.hero-actions{display:flex;justify-content:center;gap:12px;margin-top:34px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:999px;font-weight:500;font-size:15px;transition:transform .2s var(--ease),background .2s,color .2s,border-color .2s;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn svg{width:16px;height:16px;transition:transform .2s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.btn svg.lead,.btn:hover svg.lead{transform:none}
+.btn-white{background:#fff;color:var(--ink)}
+.btn-white:hover{background:#F2F2F0}
+.btn-glass{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn-glass:hover{background:rgba(255,255,255,.2)}
+.btn-sun{background:var(--sun);color:var(--ink)}
+@media (hover:hover){.btn-sun:hover{background:#FBBF24}}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#262626}
+.hero-foot{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.2)}
+.hero-foot a,.hero-foot div{padding:18px 0 0;display:flex;justify-content:space-between;gap:16px;font-size:14px;color:rgba(255,255,255,.7)}
+.hero-foot > *:not(:first-child){padding-left:24px;border-left:1px solid rgba(255,255,255,.2)}
+.hero-foot b{color:#fff;font-weight:500;display:block}
+.hero-foot a:hover b{text-decoration:underline;text-underline-offset:4px}
+.hero-foot a svg{flex:none;width:16px;height:16px;margin-top:3px;color:#fff;transition:transform .2s var(--ease)}
+@media (hover:hover){.hero-foot a:hover svg{transform:translateX(3px)}}
 
-/* products */
-.products{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--rule)}
-.prod{padding:36px 0 48px;min-width:0}
-.prod + .prod{border-left:1px solid var(--hair);padding-left:clamp(24px,4vw,48px)}
-.prod:first-child{padding-right:clamp(24px,4vw,48px)}
-.prod .head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
-.prod h2{font-family:var(--display);font-weight:600;font-size:clamp(30px,3.6vw,40px);line-height:1;letter-spacing:-.025em;margin:0}
-.prod .kind{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted);margin-top:8px}
-.prod .glyph{flex:none;padding-top:6px}
-.prod .glyph svg{height:22px;width:auto;display:block}
-.prod .lede{margin:26px 0 30px;font-size:16px;line-height:1.6;max-width:48ch}
-.caps{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
-.caps li{display:grid;grid-template-columns:148px 1fr;gap:18px;padding:13px 0;border-bottom:1px solid var(--hair)}
-.caps b{font-family:var(--display);font-weight:500;font-size:14px;line-height:1.5}
-.caps span{color:var(--muted);font-size:14px;line-height:1.55}
-@media (max-width:880px){
-  .products{grid-template-columns:1fr}
-  .prod + .prod{border-left:0;padding-left:0;border-top:1px solid var(--hair)}
-  .prod:first-child{padding-right:0}
+/* ---------- intro ---------- */
+/* A canvas over the page: dots lock into the name, the night colour rises, the name travels to the navigation.
+   .intro is set in <head>; .intro-go starts the hero coming in; .intro-done hands the name back to the real wordmark. */
+#intro{display:none}
+.intro #intro{display:block;position:fixed;inset:0;z-index:100;background:var(--bg)}
+.intro #intro.clear{background:none}
+#intro canvas{width:100%;height:100%}
+.intro .nav .wordmark{visibility:hidden}
+.intro.intro-done .nav .wordmark{visibility:visible}
+.intro .nav-right,.intro .hero h1 .ln,.intro .hero .sub,.intro .hero-actions,.intro .hero-foot{opacity:0}
+.intro-go .nav-right{animation:intro-in .7s .5s cubic-bezier(.33,1,.68,1) both}
+.intro-go .hero h1 .ln{--rise:34px;animation:intro-up .8s .35s cubic-bezier(.33,1,.68,1) both}
+.intro-go .hero h1 .ln + .ln{animation-delay:.45s}
+.intro-go .hero .sub{--rise:16px;animation:intro-up .7s .8s cubic-bezier(.33,1,.68,1) both}
+.intro-go .hero-actions{--rise:14px;animation:intro-up .7s 1s cubic-bezier(.33,1,.68,1) both}
+.intro-go .hero-foot{animation:intro-in .7s 1.15s cubic-bezier(.33,1,.68,1) both}
+@keyframes intro-in{from{opacity:0}to{opacity:1}}
+@keyframes intro-up{from{opacity:0;transform:translateY(var(--rise))}to{opacity:1;transform:none}}
+
+/* ---------- statement ---------- */
+.statement{padding:150px 0 120px}
+.statement p{font-size:clamp(28px,3.6vw,48px);line-height:1.14;letter-spacing:-.03em;font-weight:500;max-width:22ch}
+.statement p .dim{color:var(--ink-dim)}
+.statement-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:64px;align-items:end}
+.statement aside{color:var(--ink-2);font-size:16.5px;max-width:38ch;padding-bottom:8px}
+
+/* product tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-bottom:140px}
+.tile{display:block;position:relative}
+.tile-art{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:5/4;display:flex;padding:44px 44px 0;transition:transform .5s var(--ease)}
+/* the sample screen fills the tile and runs off its bottom edge, like a cropped screenshot */
+.tile-card{width:100%;zoom:1.05;border-radius:16px 16px 0 0;border-bottom:0;overflow:hidden}
+.tile-card .stat .v{white-space:nowrap}
+@media (min-width:1200px){.tile-card{zoom:1.25}}
+.tile.bh .tile-card{background:#fff;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.tile:hover .tile-art{transform:translateY(-4px)}
+.tile.bt .tile-art{background:linear-gradient(160deg,#F5F7FB 0%,#E9EEF7 100%)}
+.tile.bh .tile-art{background:radial-gradient(120% 90% at 80% 0%,#0B3A78 0%,#03183A 55%,#020F26 100%)}
+.tile-meta{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:22px 4px 0}
+.tile-meta h3{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.tile-meta p{color:var(--ink-2);font-size:15px;margin-top:4px;max-width:40ch}
+.tile-meta .arrow{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .2s,border-color .2s,color .2s}
+.tile:hover .arrow{background:var(--ink);border-color:var(--ink);color:#fff}
+.arrow svg{width:16px;height:16px}
+
+/* ---------- shared app mock styles ---------- */
+.app-card{background:#fff;border:1px solid #E5E7EB;border-radius:14px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:500;white-space:nowrap}
+.chip.transit{background:#F3E8FF;color:#6B21A8}
+.chip.paid{background:#D1FAE5;color:#065F46}
+.chip.pending{background:#FEF3C7;color:#92400E}
+.chip.done{background:#F3F4F6;color:#4B5563}
+.chip.blue{background:#DBEAFE;color:#1E40AF}
+.lbl{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:#6B7280;font-weight:500}
+
+/* ---------- product sections ---------- */
+.product{padding:140px 0}
+.p-head{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;margin-bottom:72px}
+.p-brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px;letter-spacing:-.01em;margin-bottom:28px}
+.p-brand svg{width:34px;height:34px}
+.p-head h2{font-size:clamp(38px,5vw,68px);font-weight:600;letter-spacing:-.04em;line-height:1}
+.p-head p{font-size:18px;color:var(--ink-2);max-width:44ch}
+
+/* BharatTruck showcase */
+.bt-sec{background:#fff;border-top:1px solid var(--line)}
+.shell{border:1px solid #E5E7EB;border-radius:20px;overflow:hidden;background:#F9FAFB;display:grid;grid-template-columns:220px 1fr;box-shadow:0 40px 80px -40px rgba(15,23,42,.22),0 0 0 6px #F5F5F4}
+.rail{background:#fff;border-right:1px solid #E5E7EB;padding:18px 12px;font-size:13.5px}
+.rail-brand{display:flex;align-items:center;gap:9px;font-weight:700;padding:2px 8px 18px;border-bottom:1px solid #F3F4F6;margin-bottom:12px;font-size:14px}
+.rail-brand svg{width:26px;height:26px}
+.rail a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:#4B5563;font-weight:500}
+.rail a svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.rail a.on{background:var(--bt-50);color:var(--bt-700)}
+.rail a.on svg{stroke-width:2.3}
+.rail .sep{height:1px;background:#F3F4F6;margin:10px 4px}
+.main{padding:22px;display:grid;gap:14px;grid-template-columns:1.35fr 1fr;align-content:start;min-width:0}
+.load-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.load-head h4{font-size:20px;font-weight:700;letter-spacing:-.02em;color:#111827;display:flex;align-items:center;gap:10px}
+.load-head h4 .ar{color:#9CA3AF;font-weight:400}
+.load-head .meta{font-size:12.5px;color:#6B7280}
+.map{position:relative;overflow:hidden;min-height:300px;padding:0}
+.map svg.m{position:absolute;inset:0;width:100%;height:100%}
+.map .float{position:absolute;left:12px;bottom:12px;right:12px;display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:10px 12px;box-shadow:0 8px 20px -10px rgba(0,0,0,.18);font-size:12.5px;gap:10px}
+.map .float b{font-weight:600;color:#111827}
+.live{display:inline-flex;align-items:center;gap:6px;color:#047857;font-weight:500}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#10B981;box-shadow:0 0 0 0 rgba(16,185,129,.5)}
+.shell.in .live::before{animation:ping 1.8s .6s 3}
+@keyframes ping{70%{box-shadow:0 0 0 7px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+.side{display:grid;gap:14px;align-content:start}
+.stats{display:grid;grid-template-columns:1fr 1fr;padding:0}
+.stat{padding:14px 16px}
+.stat:nth-child(odd){border-right:1px solid #F3F4F6}
+.stat:nth-child(-n+2){border-bottom:1px solid #F3F4F6}
+.stat .v{font-size:19px;font-weight:700;color:#111827;margin-top:4px;letter-spacing:-.01em}
+.timeline{padding:14px 16px}
+.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 8px}
+.bars i{height:6px;border-radius:99px;background:#E5E7EB}
+.bars i.d{background:#22C55E}
+.bars i.c{background:linear-gradient(90deg,#22C55E 55%,#E5E7EB 55%)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:11px;color:#6B7280;line-height:1.3}
+.steps .d{color:#047857;font-weight:500}
+.docs{padding:6px 0}
+.doc{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 16px;font-size:13px;color:#374151}
+.doc + .doc{border-top:1px solid #F3F4F6}
+.doc span:first-child{display:flex;align-items:center;gap:10px}
+.doc svg{width:15px;height:15px;stroke:#9CA3AF;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+/* fleet and driver sample screens */
+.shell .main{min-height:440px}
+.fleet{padding:4px 0;align-self:start}
+.fl-row{display:grid;grid-template-columns:1.15fr 1fr 1.1fr 92px;align-items:center;gap:10px;padding:12px 16px;font-size:13px;color:#374151}
+.fl-row + .fl-row{border-top:1px solid #F3F4F6}
+.fl-row b{font-weight:600;color:#111827}
+.fl-head{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:#6B7280;font-weight:500;padding-top:10px;padding-bottom:10px}
+.fl-row .chip{justify-self:start}
+.offer{padding:16px}
+.offer-route{font-size:17px;font-weight:700;color:#111827;letter-spacing:-.01em;margin-top:6px}
+.offer-meta{font-size:12.5px;color:#6B7280;margin-top:2px}
+.offer-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}
+.offer-foot b{font-size:19px;font-weight:700;color:#111827}
+.mock-btn{display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:8px;background:var(--bt);color:#fff;font-size:12.5px;font-weight:600;white-space:nowrap}
+.mock-btn.ghost{background:var(--bt-50);color:var(--bt-700)}
+.agent{padding:12px 16px;font-size:13px;color:#374151;display:flex;align-items:center;gap:10px}
+.ai-tag{flex:none;font-size:10px;font-weight:600;letter-spacing:.06em;color:var(--bt-700);border:1px solid #BFDBFE;background:var(--bt-50);padding:1px 6px;border-radius:99px}
+.todo{padding:4px 0;align-self:start}
+.td{display:flex;align-items:center;gap:12px;padding:13px 16px;font-size:13px;color:#374151}
+.td + .td{border-top:1px solid #F3F4F6}
+.td i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11.5px;font-weight:700;background:#F3F4F6;color:#4B5563}
+.td.done i{background:#D1FAE5;color:#065F46}
+.td.now i{background:var(--bt);color:#fff}
+.td b{display:block;font-weight:600;color:#111827}
+.td small{font-size:12px;color:#6B7280}
+.td .mock-btn{margin-left:auto}
+.shots{padding:14px 16px}
+.shot-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.shot-row i{aspect-ratio:4/3;border-radius:8px;border:1px dashed #D1D5DB;background:#F9FAFB}
+@media (prefers-reduced-motion:no-preference){.shell .main{animation:pane .28s cubic-bezier(.2,0,0,1)}}
+@keyframes pane{from{opacity:0}}
+
+/* who it's for: three statements that switch the sample screen and the copy under it */
+.who-tabs{display:flex;gap:36px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+.who-tabs button{appearance:none;-webkit-appearance:none;border:0;background:none;font:inherit;cursor:pointer;position:relative;padding:8px 0 16px;font-size:clamp(18px,2vw,24px);font-weight:600;letter-spacing:-.025em;color:var(--ink-3);text-align:left;-webkit-tap-highlight-color:transparent;transition:color .2s}
+.who-tabs button[aria-selected="true"]{color:var(--ink)}
+.who-tabs button[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink)}
+@media (hover:hover){.who-tabs button:hover{color:var(--ink)}}
+.js .personas{grid-template-columns:1fr;margin-top:0;border-top:0}
+.js .persona,.js .persona:not(:first-child){display:grid;grid-template-columns:1fr 2.2fr;gap:56px;padding:44px 0 0;border-left:0;border-top:0}
+.js .persona .who{display:none}
+.js .persona h3{margin:0;font-size:clamp(24px,2.4vw,32px)}
+.js .persona ul{grid-template-columns:repeat(3,1fr);gap:28px;align-content:start}
+
+.personas{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:88px;border-top:1px solid var(--line)}
+.persona{padding:36px 32px 8px 0}
+.persona:not(:first-child){padding-left:32px;border-left:1px solid var(--line)}
+.persona .who{font-size:13px;color:var(--ink-3);font-family:var(--mono);letter-spacing:.02em}
+.persona h3{font-size:24px;font-weight:600;letter-spacing:-.025em;margin:10px 0 22px;line-height:1.15}
+.persona ul{list-style:none;display:grid;gap:18px}
+.persona li b{display:block;font-weight:600;font-size:15.5px;letter-spacing:-.01em}
+.persona li span{color:var(--ink-2);font-size:15px;line-height:1.5}
+.persona li.ai b::after{content:"AI";margin-left:8px;font-size:10px;font-weight:600;letter-spacing:.06em;color:var(--bt);border:1px solid #BFDBFE;background:var(--bt-50);padding:1px 6px;border-radius:99px;vertical-align:2px}
+
+/* photo band */
+.band{position:relative;color:#fff;overflow:hidden;background:radial-gradient(90% 120% at 85% 110%,rgba(245,158,11,.28) 0%,rgba(245,158,11,0) 55%),#0B0B0C;padding:150px 0}
+.band .wrap{position:relative;z-index:2;width:100%}
+.band blockquote{font-size:clamp(30px,4.2vw,58px);font-weight:500;letter-spacing:-.035em;line-height:1.05;max-width:20ch}
+.band-top{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.band-kicker{font-family:var(--mono);font-size:13px;color:#A1A1AA;margin-bottom:22px}
+/* the dot field: scattered points get measured, thinned out and locked to a grid as the band scrolls past */
+#field{width:100%;height:340px}
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);margin-top:72px;border-top:1px solid #2A2A2D}
+.steps4 > div{padding:28px 28px 0 0}
+.steps4 > div:not(:first-child){padding-left:28px;border-left:1px solid #2A2A2D}
+.steps4 .n{display:block;font-size:clamp(44px,5vw,64px);font-weight:500;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;color:#3F3F46;margin-bottom:22px;transition:color .4s}
+.steps4 .on .n{color:#fff}
+.steps4 b{display:block;font-size:24px;font-weight:600;letter-spacing:-.03em;margin-bottom:12px}
+.steps4 p{color:#A1A1AA;font-size:15px;line-height:1.55}
+@media (max-width:900px){.steps4{grid-template-columns:1fr 1fr}.steps4 > div:nth-child(3){padding-left:0;border-left:0}.steps4 > div:nth-child(n+3){border-top:1px solid #2A2A2D;margin-top:28px}}
+@media (max-width:560px){.steps4{grid-template-columns:1fr}.steps4 > div,.steps4 > div:not(:first-child){padding:24px 0;border-left:0}.steps4 > div + div{border-top:1px solid #2A2A2D;margin-top:0}}
+.band cite{display:block;margin-top:18px;font-style:normal;color:rgba(255,255,255,.75);font-size:15px}
+.band cite span{font-family:"Noto Sans Devanagari",var(--sans)}
+
+/* Bahi */
+.bh-sec{background:var(--navy-950);color:#fff;position:relative;overflow:hidden}
+.bh-sec::before{content:"";position:absolute;width:720px;height:720px;right:-200px;top:-260px;border-radius:50%;background:rgba(14,166,115,.14);filter:blur(120px)}
+.bh-sec .p-head p{color:#9FB2CC}
+.bh-sec .p-brand{color:#fff}
+.bh-show{position:relative;display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:end}
+.bahi-ui{font-family:"Plus Jakarta Sans",var(--sans);color:var(--ink-bahi)}
+.ledger{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 50px 100px -40px rgba(0,0,0,.6)}
+.ledger-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 24px;border-bottom:1px solid #E2E8F0;flex-wrap:wrap}
+.ledger-top h4{font-family:"Outfit",var(--sans);font-size:19px;font-weight:700;letter-spacing:-.02em}
+.ledger-top small{display:block;font-size:12px;color:#64748B;font-weight:500;margin-top:2px}
+.seg{display:inline-flex;background:#F1F5F9;border-radius:12px;padding:4px;font-size:12px;font-weight:600;color:#475569}
+.seg span{padding:6px 12px;border-radius:9px}
+.seg .on{background:#fff;color:var(--ink-bahi);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.ledger table{width:100%;border-collapse:collapse}
+.ledger th{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#64748B;text-align:left;padding:12px 24px;background:#F8FAFC;border-bottom:1px solid #E2E8F0}
+.ledger td{padding:12px 24px;border-bottom:1px solid #F1F5F9;font-size:13.5px;vertical-align:middle}
+.ledger .r{text-align:right}
+.ledger .mono{font-family:var(--mono);font-weight:700;font-size:13px;font-variant-numeric:tabular-nums}
+.ledger .row-b td{background:rgba(248,250,252,.7);font-weight:600;color:#475569}
+.ledger .p{display:flex;align-items:center;gap:12px}
+.ledger .p b{font-weight:600;display:block}
+.ledger .p small{color:#64748B;font-size:12px}
+.drcr{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
+.drcr.cr{background:#ECFDF5;color:#059669}
+.drcr.dr{background:#F1F5F9;color:#475569}
+.badge{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:99px;font-size:11.5px;font-weight:600;box-shadow:inset 0 0 0 1px currentColor}
+.badge.g{background:#ECFDF5;color:#047857;box-shadow:inset 0 0 0 1px #A7F3D0}
+.badge.a{background:#FFFBEB;color:#B45309;box-shadow:inset 0 0 0 1px #FDE68A}
+.badge.s{background:#F0F9FF;color:#0369A1;box-shadow:inset 0 0 0 1px #BAE6FD}
+.phone{background:#0E0E10;border-radius:40px;padding:10px;box-shadow:0 50px 100px -40px rgba(0,0,0,.7),0 0 0 1px #2A2A2E;max-width:330px;width:100%;justify-self:center}
+.screen{background:#fff;border-radius:31px;overflow:hidden;min-height:520px;display:flex;flex-direction:column}
+.ph-bar{display:flex;justify-content:space-between;padding:14px 22px 6px;font-size:12px;font-weight:600}
+.ph-head{padding:8px 18px 14px;border-bottom:1px solid #F1F5F9}
+.ph-head h5{font-family:"Outfit",var(--sans);font-size:17px;font-weight:700;letter-spacing:-.02em}
+.ph-head small{display:block;font-size:11.5px;color:#64748B;margin-top:2px;line-height:1.4}
+.chat{flex:1;padding:16px 14px;display:flex;flex-direction:column;gap:10px;background:#fff}
+.bub{max-width:86%;padding:10px 13px;border-radius:16px;font-size:13px;line-height:1.45}
+.bub.me{align-self:flex-end;background:var(--navy-700);color:#fff;border-bottom-right-radius:5px}
+.bub.ai{align-self:flex-start;background:#F1F5F9;color:var(--ink-bahi);border-bottom-left-radius:5px}
+.bub.ai .mono{font-family:var(--mono);font-weight:700}
+.sugg{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 12px}
+.sugg span{font-size:11.5px;font-weight:500;border:1px solid #E2E8F0;border-radius:99px;padding:5px 10px;color:#334155}
+.ph-in{margin:0 12px 14px;display:flex;align-items:center;gap:8px;border:1px solid #E2E8F0;border-radius:14px;padding:8px 8px 8px 14px;font-size:12.5px;color:#64748B}
+.ph-in i{margin-left:auto;width:30px;height:30px;border-radius:10px;background:var(--green);display:grid;place-items:center}
+.ph-in i svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round}
+
+.groups{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin-top:96px;border-top:1px solid rgba(255,255,255,.12)}
+.group{padding:36px 32px 0 0}
+.group:not(:first-child){padding-left:32px;border-left:1px solid rgba(255,255,255,.12)}
+.group h3{font-size:13px;font-family:var(--mono);font-weight:500;color:var(--green-400);letter-spacing:.02em;margin-bottom:22px}
+.group ul{list-style:none;display:grid;gap:18px}
+.group li b{display:block;font-weight:600;font-size:15.5px}
+.group li span{color:#9FB2CC;font-size:15px;line-height:1.5}
+
+/* together */
+.together{padding:150px 0}
+.together .p-head{margin-bottom:64px}
+.flow{display:grid;grid-template-columns:1fr 190px 1fr;align-items:center}
+.flow-card{border:1px solid var(--line);background:#fff;border-radius:20px;padding:24px;box-shadow:0 30px 60px -40px rgba(0,0,0,.18)}
+.flow-card .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.flow-card .who{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14.5px}
+.flow-card .who svg{width:26px;height:26px}
+.flow-card .big{font-size:28px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.flow-card .rows{margin-top:16px;border-top:1px solid var(--line-2)}
+.flow-card .rows div{display:flex;justify-content:space-between;padding:10px 0;font-size:14px;color:var(--ink-2);border-bottom:1px solid var(--line-2)}
+.flow-card .rows div b{color:var(--ink);font-weight:500}
+.flow-mid{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.flow-mid .line{position:absolute;left:0;right:0;top:50%;height:1px;background:repeating-linear-gradient(90deg,var(--ink-3) 0 6px,transparent 6px 12px)}
+.flow-mid .pill{position:relative;z-index:1;background:var(--ink);color:#fff;font-size:13px;font-weight:500;padding:9px 14px;border-radius:99px;white-space:nowrap}
+.flow-mid .back{position:relative;z-index:1;font-family:var(--mono);font-size:11px;color:var(--ink-3);background:var(--bg);padding:2px 6px;text-align:center;line-height:1.5}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:72px}
+.facts div{border-top:1px solid var(--ink);padding-top:18px}
+.facts b{display:block;font-weight:600;font-size:16px;letter-spacing:-.01em;margin-bottom:6px}
+.facts span{color:var(--ink-2);font-size:15px}
+
+/* contact */
+.contact{background:var(--night);color:#fff;padding:140px 0 0}
+.contact h2{font-size:clamp(48px,8vw,120px);font-weight:600;letter-spacing:-.05em;line-height:.95}
+.contact-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:44px}
+.contact-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:0;margin-top:72px;border-top:1px solid var(--night-line)}
+.contact-grid > *{padding:28px 28px 28px 0;display:block}
+.contact-grid > *:not(:first-child){padding-left:28px;border-left:1px solid var(--night-line)}
+.contact-grid small{display:block;font-family:var(--mono);font-size:12px;color:var(--night-ink);margin-bottom:10px}
+.contact-grid .v{font-size:clamp(18px,1.8vw,24px);font-weight:500;letter-spacing:-.02em;overflow-wrap:anywhere}
+.contact-grid a .v{transition:color .2s;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em;text-decoration-color:rgba(255,255,255,.4)}
+.contact-grid a:hover .v{color:#FCD34D}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px 0 36px;border-top:1px solid var(--night-line);font-size:13.5px;color:var(--night-ink)}
+footer nav{display:flex;gap:24px}
+footer a:hover{color:#fff}
+
+
+/* ---------- responsive ---------- */
+@media (max-width:1060px){
+  .shell{grid-template-columns:1fr}
+  .rail{display:none}
+  .bh-show{grid-template-columns:1fr}
+  .phone{margin-top:8px}
 }
-@media (max-width:520px){.caps li{grid-template-columns:1fr;gap:2px}}
+@media (max-width:900px){
+  .wrap{padding:0 20px}
+  .statement-grid,.p-head{grid-template-columns:1fr;gap:24px}
+  .tiles{grid-template-columns:1fr}
+  .main{grid-template-columns:1fr;padding:14px}
+  .personas,.groups,.facts{grid-template-columns:1fr}
+  .persona,.persona:not(:first-child),.group,.group:not(:first-child){padding:30px 0 6px;border-left:0}
+  .js .persona,.js .persona:not(:first-child){grid-template-columns:1fr;gap:22px;padding:32px 0 0}
+  .js .persona ul{grid-template-columns:1fr;gap:18px}
+  .shell .main{min-height:0}
+  .band-top{grid-template-columns:1fr;gap:32px}
+  #field{height:220px}
+  .tile-art{padding:36px 36px 0}
+  .tile-card{zoom:1.4}
+  .persona + .persona,.group + .group{border-top:1px solid var(--line)}
+  .group + .group{border-top-color:rgba(255,255,255,.12)}
+  .flow{grid-template-columns:1fr;gap:0}
+  .flow-mid{height:110px}
+  .flow-mid .line{left:50%;right:auto;top:0;bottom:0;width:1px;height:auto;background:repeating-linear-gradient(180deg,var(--ink-3) 0 6px,transparent 6px 12px)}
+  .contact-grid{grid-template-columns:1fr}
+  .contact-grid > *,.contact-grid > *:not(:first-child){padding:22px 0;border-left:0}
+  .contact-grid > * + *{border-top:1px solid var(--night-line)}
+  .product,.together{padding:100px 0}
+  .statement{padding:110px 0 80px}
+  .tiles{padding-bottom:100px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .nav-links a:not(.nav-cta){display:none}
+  .nav-menu{display:block}
+  .hero-inner{padding-bottom:28px}
+  .hero-copy{padding:36px 0}
+  .hero-foot{grid-template-columns:1fr}
+  .hero-foot > *,.hero-foot > *:not(:first-child){padding:14px 0;border-left:0}
+  .hero-foot > * + *{border-top:1px solid rgba(255,255,255,.16)}
+  .hero-foot > :last-child{display:none}
+  .tile-art{padding:18px 18px 0;aspect-ratio:auto;height:340px}
+  .tile-card{zoom:1}
+  .tile-card .stat{padding:12px 10px}
+  .tile-card .stat .v{font-size:13px !important;white-space:nowrap}
+  .tile-card .steps{font-size:10.5px}
+  .who-tabs{gap:14px}
+  .who-tabs button{flex:1;font-size:16px}
+  .fl-row{grid-template-columns:1.2fr 1fr 84px;font-size:12.5px}
+  .fl-row > :nth-child(3){display:none}
+  .ledger th,.ledger td{padding-left:14px;padding-right:14px}
+  .ledger .hide{display:none}
+  .stats .v{font-size:16px}
+  .band{padding:100px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+<div id="intro" aria-hidden="true"><canvas></canvas></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bt-logo" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#2563eb"/><g fill="#fff"><rect x="96" y="196" width="200" height="120" rx="14"/><path d="M296 236h64l52 56v24h-116z"/><circle cx="168" cy="340" r="34" fill="#1e3a8a"/><circle cx="168" cy="340" r="16"/><circle cx="360" cy="340" r="34" fill="#1e3a8a"/><circle cx="360" cy="340" r="16"/></g></symbol>
+  <symbol id="bahi-logo" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#0EA673"/><path d="M10 9h11a3 3 0 0 1 3 3v13H13a3 3 0 0 1-3-3z" fill="none" stroke="#fff" stroke-width="2"/><path d="M14 14h6M14 18h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
 
-/* connect */
-.connect{background:var(--band);color:var(--bandfg);margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));
-  padding:clamp(36px,6vw,64px) max(16px,env(safe-area-inset-left,0px))}
-.connect-in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:start}
-.flow{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;font-family:var(--display);font-weight:500;font-size:clamp(26px,3.6vw,40px);line-height:1.1;letter-spacing:-.02em}
-.flow .arrow{color:var(--mark1);font-weight:400}
-.connect p{margin:0;color:var(--bandmuted);font-size:15.5px;line-height:1.65;max-width:46ch}
-.connect p strong{color:var(--bandfg);font-weight:600}
-@media (max-width:760px){.connect-in{grid-template-columns:1fr}}
-
-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--display);font-size:13px;color:var(--faint);
-  padding:22px 0 calc(28px + env(safe-area-inset-bottom,0px))}
-footer span:last-child{letter-spacing:.04em}
-</style></head><body>
-
-<div class="wrap">
-  <header class="bar">
-    <a class="lock" href="#top" aria-label="Entropy LLP">
-      <svg viewBox="-8 -10 640 150" role="img" aria-hidden="true">
-        <rect class="m1" x="0" y="1" width="28" height="28" transform="rotate(-11 14 15)"/><rect class="m1" x="0" y="39" width="28" height="28" transform="rotate(9 14 53)"/><rect class="m1" x="0" y="77" width="28" height="28" transform="rotate(-7 14 91)"/>
-        <rect class="m2" x="38" y="1" width="28" height="28" transform="rotate(8 52 15)"/><rect class="m2" x="38" y="39" width="28" height="28" transform="rotate(-6 52 53)"/><rect class="m2" x="38" y="77" width="28" height="28" transform="rotate(5 52 91)"/>
-        <rect class="m3" x="76" y="0" width="28" height="28"/><rect class="m3" x="76" y="38" width="28" height="28"/><rect class="m3" x="76" y="76" width="28" height="28"/>
-        <rect class="m3" x="110" y="0" width="66" height="28"/><rect class="m3" x="110" y="38" width="58" height="28"/><rect class="m3" x="110" y="76" width="66" height="28"/>
-        <text class="m3" x="190" y="104" font-family="Jost,Helvetica Neue,Helvetica,sans-serif" font-weight="600" font-size="142" letter-spacing="-2">ntropy</text>
-      </svg>
-      <span class="llp">LLP</span>
-    </a>
-    <nav aria-label="Products"><a href="#bharattruck">BharatTruck</a><a href="#bahi">Bahi</a></nav>
-  </header>
-
-  <section class="hero" id="top">
-    <div class="lockup">
-      <svg viewBox="-8 -10 640 150" role="img" aria-label="Entropy">
-        <rect class="m1" x="0" y="1" width="28" height="28" transform="rotate(-11 14 15)"/><rect class="m1" x="0" y="39" width="28" height="28" transform="rotate(9 14 53)"/><rect class="m1" x="0" y="77" width="28" height="28" transform="rotate(-7 14 91)"/>
-        <rect class="m2" x="38" y="1" width="28" height="28" transform="rotate(8 52 15)"/><rect class="m2" x="38" y="39" width="28" height="28" transform="rotate(-6 52 53)"/><rect class="m2" x="38" y="77" width="28" height="28" transform="rotate(5 52 91)"/>
-        <rect class="m3" x="76" y="0" width="28" height="28"/><rect class="m3" x="76" y="38" width="28" height="28"/><rect class="m3" x="76" y="76" width="28" height="28"/>
-        <rect class="m3" x="110" y="0" width="66" height="28"/><rect class="m3" x="110" y="38" width="58" height="28"/><rect class="m3" x="110" y="76" width="66" height="28"/>
-        <text class="m3" x="190" y="104" font-family="Jost,Helvetica Neue,Helvetica,sans-serif" font-weight="600" font-size="142" letter-spacing="-2">ntropy</text>
-      </svg>
-      <span class="llp">LLP</span>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="wordmark" href="#top" aria-label="Entropy LLP">Entropy<span>LLP</span></a>
+    <div class="nav-right">
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#bharattruck">BharatTruck</a>
+        <a href="#bahi">Bahi</a>
+        <a href="#together">How they connect</a>
+        <a class="nav-cta" href="#contact">Contact</a>
+      </nav>
+      <details class="nav-menu" id="navMenu">
+        <summary class="swap" aria-label="Menu">
+          <svg class="a" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 5.5h11M2.5 10.5h11"/></svg>
+          <svg class="b" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+        </summary>
+        <nav aria-label="Sections">
+          <a href="#bharattruck">BharatTruck</a>
+          <a href="#bahi">Bahi</a>
+          <a href="#together">How they connect</a>
+        </nav>
+      </details>
     </div>
-    <p class="tagline">Measure Randomness Of Your Business Universe</p>
-    <div class="hero-grid">
-      <h1>Operating systems for Indian freight and Indian SMEs</h1>
-      <p>Entropy LLP builds software that brings order to the paperwork, payments and phone calls that run a business. BharatTruck runs road freight. Bahi runs the business behind it.</p>
-    </div>
-  </section>
-
-  <div class="products">
-    <article class="prod" id="bharattruck">
-      <div class="head">
-        <div><h2>BharatTruck</h2><div class="kind">Logistics operating system</div></div>
-        <div class="glyph" aria-hidden="true"><svg viewBox="-8 -8 192 120"><rect class="m1" x="0" y="1" width="28" height="28" transform="rotate(-11 14 15)"/><rect class="m1" x="0" y="39" width="28" height="28" transform="rotate(9 14 53)"/><rect class="m1" x="0" y="77" width="28" height="28" transform="rotate(-7 14 91)"/><rect class="m2" x="38" y="1" width="28" height="28" transform="rotate(8 52 15)"/><rect class="m2" x="38" y="39" width="28" height="28" transform="rotate(-6 52 53)"/><rect class="m2" x="38" y="77" width="28" height="28" transform="rotate(5 52 91)"/><rect class="m3" x="76" y="0" width="28" height="28"/><rect class="m3" x="76" y="38" width="28" height="28"/><rect class="m3" x="76" y="76" width="28" height="28"/><rect class="m3" x="110" y="0" width="66" height="28"/><rect class="m3" x="110" y="38" width="58" height="28"/><rect class="m3" x="110" y="76" width="66" height="28"/></svg></div>
-      </div>
-      <p class="lede">For fleet operators and the shippers they carry for. Every trip runs from booking to settlement in one place, with the documents to prove it.</p>
-      <ul class="caps">
-        <li><b>Fleet and drivers</b><span>Register trucks by RC, affiliate drivers, and run trips from the driver's phone.</span></li>
-        <li><b>Trips and tracking</b><span>Bookings, live GPS tracking, and shipper tracking links for every load.</span></li>
-        <li><b>Proof of delivery</b><span>POD photos, settlement records and trip documents kept against each trip.</span></li>
-        <li><b>E-way bills</b><span>Generate and extend e-way bills from the assigned truck.</span></li>
-        <li><b>Preferred partners</b><span>Shippers nominate their carrier; the carrier onboards its own trucks and drivers.</span></li>
-        <li><b>Load marketplace</b><span>Find loads for empty return legs.</span></li>
-        <li><b>Trip ledger</b><span>Every party confirms its role and terms through DigiLocker, for payment recovery and legal protection.</span></li>
-        <li><b>AI agent</b><span>Takes load requests, sends status updates and follows up on balances across WhatsApp, app and web.</span></li>
-      </ul>
-    </article>
-
-    <article class="prod" id="bahi">
-      <div class="head">
-        <div><h2>Bahi</h2><div class="kind">Business operating system for SMEs</div></div>
-        <div class="glyph" aria-hidden="true"><svg viewBox="-8 -8 192 120"><rect class="m1" x="0" y="1" width="28" height="28" transform="rotate(-11 14 15)"/><rect class="m1" x="0" y="39" width="28" height="28" transform="rotate(9 14 53)"/><rect class="m1" x="0" y="77" width="28" height="28" transform="rotate(-7 14 91)"/><rect class="m2" x="38" y="1" width="28" height="28" transform="rotate(8 52 15)"/><rect class="m2" x="38" y="39" width="28" height="28" transform="rotate(-6 52 53)"/><rect class="m2" x="38" y="77" width="28" height="28" transform="rotate(5 52 91)"/><rect class="m3" x="76" y="0" width="28" height="28"/><rect class="m3" x="76" y="38" width="28" height="28"/><rect class="m3" x="76" y="76" width="28" height="28"/><rect class="m3" x="110" y="0" width="66" height="28"/><rect class="m3" x="110" y="38" width="58" height="28"/><rect class="m3" x="110" y="76" width="66" height="28"/></svg></div>
-      </div>
-      <p class="lede">For manufacturers, traders and distributors. GST-ready from the first invoice, run by the owner on a phone and the munim at the desk.</p>
-      <ul class="caps">
-        <li><b>Invoicing</b><span>Sales and purchase invoices with e-invoice IRN, sent on WhatsApp with a UPI link.</span></li>
-        <li><b>GST compliance</b><span>E-way bills, GSTR-1 and 3B with one approval, and GSTR-2B reconciliation.</span></li>
-        <li><b>Receivables</b><span>Payment reminders, ageing and cash-flow forecasts.</span></li>
-        <li><b>Sales and POS</b><span>Sales orders and counter billing with day close.</span></li>
-        <li><b>Catalogue and stock</b><span>Products, warehouses and an append-only stock ledger.</span></li>
-        <li><b>CRM and SRM</b><span>Customer and supplier records, RFQs and supplier links.</span></li>
-        <li><b>Owner's view</b><span>A decision feed with voice in Hindi, Hinglish and Marathi.</span></li>
-        <li><b>Accountant ready</b><span>A desk interface for the munim and CA, with Tally export.</span></li>
-      </ul>
-    </article>
   </div>
-</div>
+</header>
 
-<section class="connect" aria-label="How the products connect">
-  <div class="connect-in">
-    <div class="flow"><span>Bahi invoice</span><span class="arrow">→</span><span>BharatTruck load</span></div>
-    <p>The two products stay independent, with separate accounts and data. When a Bahi invoice needs a truck, <strong>Post-a-load</strong> books it on BharatTruck, and documents move between them at each step of the trip.</p>
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+    <h1><span class="ln">Measure the randomness</span> <span class="ln">of your business universe.</span></h1>
+    <p class="sub">Operating systems for Indian freight and Indian SMEs. Software that brings order to the paperwork, payments and phone calls that run a business.</p>
+    <div class="hero-actions">
+      <a class="btn btn-sun" href="#products">See our products <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <a class="btn btn-glass" href="#contact">Talk to us</a>
+    </div>
+    </div>
+    <div class="hero-foot">
+      <a href="#bharattruck"><span><b>BharatTruck</b>Logistics operating system</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <a href="#bahi"><span><b>Bahi</b>Business operating system for SMEs</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <div><span><b>Entropy LLP</b>Mumbai, India</span></div>
+    </div>
   </div>
 </section>
 
-<div class="wrap">
-  <footer><span>Entropy LLP · Mumbai</span><span>Measure · Reduce · Lock in · Order</span></footer>
-</div>
+<!-- STATEMENT -->
+<section class="statement" id="products">
+  <div class="wrap">
+    <div class="statement-grid rv">
+      <p>Every Indian business runs on paper, payments and phone calls. <span class="dim">We build the systems that bring order to all three.</span></p>
+      <aside>Two independent products from one team in Mumbai. BharatTruck runs the trucks on the road. Bahi runs the business behind them.</aside>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:96px">
+    <div class="tiles">
+      <a class="tile bt rv" href="#bharattruck">
+        <div class="tile-art" aria-hidden="true">
+          <div class="app-card tile-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid #F3F4F6">
+              <div><div class="lbl">Load · BT-2481</div><div style="font-weight:700;font-size:16px;color:#111827;margin-top:2px">Bhiwandi → Nagpur</div></div>
+              <span class="chip transit">In transit</span>
+            </div>
+            <div style="padding:16px 18px">
+              <div class="bars" style="margin-top:0"><i class="d"></i><i class="c"></i><i></i><i></i></div>
+              <div class="steps"><span class="d">Carrier booked</span><span class="d">In transit</span><span>Delivered</span><span>Paid</span></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid #F3F4F6;border-bottom:1px solid #F3F4F6">
+              <div class="stat"><div class="lbl">Truck</div><div class="v" style="font-size:14px">MH 04 · 32ft</div></div>
+              <div class="stat" style="border-left:1px solid #F3F4F6;border-right:1px solid #F3F4F6"><div class="lbl">Distance</div><div class="v num" style="font-size:14px">812 km</div></div>
+              <div class="stat"><div class="lbl">Covered</div><div class="v num" style="font-size:14px">46%</div></div>
+            </div>
+            <div class="docs">
+              <div class="doc"><span><svg viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg>E-way bill</span><span class="chip paid">Valid · 2 days</span></div>
+              <div class="doc"><span><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>Trip ledger</span><span class="chip paid">3 of 3 signed</span></div>
+              <div class="doc"><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg>Proof of delivery</span><span class="chip done">On arrival</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="tile-meta">
+          <div><h3>BharatTruck</h3><p>For fleet operators and the shippers they carry for. Booking to settlement, with every document, in one place.</p></div>
+          <span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </div>
+      </a>
+      <a class="tile bh rv" href="#bahi">
+        <div class="tile-art" aria-hidden="true">
+          <div class="bahi-ui tile-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid #E2E8F0">
+              <div><div style="font-family:Outfit,sans-serif;font-weight:700;font-size:16px">Tax invoice · INV-0413</div><div style="font-size:12px;color:#64748B">Gupta Traders · IRN generated</div></div>
+              <span class="badge a">Due in 12 days</span>
+            </div>
+            <div style="padding:14px 18px;display:grid;gap:8px;font-size:13px">
+              <div style="display:flex;justify-content:space-between"><span style="color:#64748B">Taxable value</span><span style="font-family:var(--mono);font-weight:700">₹36,017</span></div>
+              <div style="display:flex;justify-content:space-between"><span style="color:#64748B">CGST + SGST 18%</span><span style="font-family:var(--mono);font-weight:700">₹6,483</span></div>
+              <div style="display:flex;justify-content:space-between;border-top:1px solid #E2E8F0;padding-top:10px;font-weight:700"><span>Total</span><span style="font-family:var(--mono)">₹42,500</span></div>
+            </div>
+            <div style="display:flex;gap:8px;padding:0 18px 16px">
+              <span style="flex:1;text-align:center;background:#0B3A78;color:#fff;border-radius:12px;padding:10px;font-size:13px;font-weight:600">Send on WhatsApp</span>
+              <span style="flex:1;text-align:center;background:#EBF9F3;color:#0A8A60;border-radius:12px;padding:10px;font-size:13px;font-weight:600">UPI link</span>
+            </div>
+            <div style="border-top:1px solid #E2E8F0;font-size:12.5px">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 18px"><span style="color:#64748B">E-way bill</span><span class="badge g">Ready</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 18px;border-top:1px solid #F1F5F9"><span style="color:#64748B">Payment reminder</span><span class="badge s">Goes out in 9 days</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 18px;border-top:1px solid #F1F5F9"><span style="color:#64748B">GSTR-1</span><span class="badge g">Included</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="tile-meta">
+          <div><h3>Bahi</h3><p>For manufacturers, traders and distributors. GST-ready from the first invoice. The owner on the phone, the munim at the desk.</p></div>
+          <span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
 
-</body></html>
+<!-- BHARATTRUCK -->
+<section class="product bt-sec" id="bharattruck">
+  <div class="wrap">
+    <div class="p-head rv">
+      <div>
+        <div class="p-brand">
+          <svg aria-hidden="true"><use href="#bt-logo"/></svg>
+          BharatTruck
+        </div>
+        <h2>One login for every load and every truck.</h2>
+      </div>
+      <p>The logistics operating system for fleet operators and the shippers they carry for. Every trip runs from booking to settlement in one place, with the documents to prove it.</p>
+    </div>
+
+    <div class="who-tabs" role="tablist" aria-label="Who uses BharatTruck" hidden>
+      <button type="button" role="tab" id="who-ship" aria-controls="persona-ship" aria-selected="true">I ship goods</button>
+      <button type="button" role="tab" id="who-fleet" aria-controls="persona-fleet" aria-selected="false" tabindex="-1">I run a fleet</button>
+      <button type="button" role="tab" id="who-drive" aria-controls="persona-drive" aria-selected="false" tabindex="-1">I drive a truck</button>
+    </div>
+    <div class="shell rv" role="img" aria-label="Sample BharatTruck screen: a load from Bhiwandi to Nagpur in transit, 46% covered, with its e-way bill, trip ledger and proof of delivery">
+      <aside class="rail">
+        <div class="rail-brand"><svg><use href="#bt-logo"/></svg>BharatTruck</div>
+        <a data-pane="2"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21H3z"/></svg>Home</a>
+        <a class="on" data-pane="0"><svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>My Loads</a>
+        <a><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Post a Load</a>
+        <a><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/></svg>Live Fleet</a>
+        <div class="sep"></div>
+        <a data-pane="1"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="12" height="9" rx="1"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Trucks</a>
+        <a><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Drivers</a>
+        <a><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Find Work</a>
+        <a><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6"/></svg>Utilisation</a>
+      </aside>
+      <div class="main" data-label="Sample BharatTruck screen: a load from Bhiwandi to Nagpur in transit, 46% covered, with its e-way bill, trip ledger and proof of delivery">
+        <div class="load-head">
+          <h4>Bhiwandi <span class="ar">→</span> Nagpur <span class="chip transit">In transit</span></h4>
+          <span class="meta num">Load BT-2481 · Pharma cartons · 14 t</span>
+        </div>
+        <div class="app-card map">
+          <svg class="m" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid meet" style="overflow:visible" aria-hidden="true">
+            <rect x="-600" y="-400" width="1800" height="1160" fill="#EEF2F6"/>
+            <path d="M-600 240 L0 250 C 120 230, 180 300, 300 270 S 480 180, 600 200 L1200 210" stroke="#fff" stroke-width="14" fill="none"/>
+            <path d="M70 -400 L80 0 C 120 120, 60 220, 140 360 L160 760" stroke="#fff" stroke-width="10" fill="none"/>
+            <path d="M430 -400 L420 0 C 400 90, 470 160, 440 360 L430 760" stroke="#fff" stroke-width="10" fill="none"/>
+            <path d="M-600 95 L0 90 C 200 110, 380 60, 600 80 L1200 70" stroke="#fff" stroke-width="7" fill="none"/>
+            <path d="M220 -400 L 340 760" stroke="#fff" stroke-width="6" fill="none"/>
+            <path d="M520 360 C 540 300, 590 280, 600 260" stroke="#DCE7D5" stroke-width="40" fill="none" opacity=".8"/>
+            <ellipse cx="190" cy="40" rx="70" ry="26" fill="#D5E6F3"/>
+            <path id="route" d="M118 272 C 180 258, 210 205, 280 192 S 400 156, 450 122 S 492 98, 504 88" stroke="#2563EB" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M118 272 C 180 258, 210 205, 280 192 S 400 156, 450 122 S 492 98, 504 88" stroke="#2563EB" stroke-opacity=".18" stroke-width="14" stroke-linecap="round" fill="none"/>
+            <g><circle cx="118" cy="272" r="13" fill="#16A34A"/><text x="118" y="277" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Geist,sans-serif">A</text></g>
+            <g><circle cx="504" cy="88" r="13" fill="#DC2626"/><text x="504" y="93" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Geist,sans-serif">B</text></g>
+            <g id="truckDot" transform="translate(296 188.8)"><circle r="15" fill="#2563EB" fill-opacity=".2"/><circle r="8" fill="#fff"/><circle r="5.5" fill="#2563EB"/></g>
+          </svg>
+          <div class="float"><span><b>Near Jalna, NH-753F</b><br><span style="color:#6B7280">Updated 40s ago · 58 km/h</span></span><span class="live">Live</span></div>
+        </div>
+        <div class="side">
+          <div class="app-card stats">
+            <div class="stat"><div class="lbl">Truck</div><div class="v">MH 04 · 32ft</div></div>
+            <div class="stat"><div class="lbl">Driver</div><div class="v">R. Yadav</div></div>
+            <div class="stat"><div class="lbl">Distance</div><div class="v num">812 km</div></div>
+            <div class="stat"><div class="lbl">Covered</div><div class="v num">46%</div></div>
+          </div>
+          <div class="app-card timeline">
+            <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13.5px;font-weight:600;color:#111827">Trip status</span><span style="font-size:12px;color:#6B7280">ETA tomorrow, 11:30</span></div>
+            <div class="bars"><i class="d"></i><i class="c"></i><i></i><i></i></div>
+            <div class="steps"><span class="d">Carrier booked</span><span class="d">In transit</span><span>Delivered</span><span>Paid</span></div>
+          </div>
+          <div class="app-card docs">
+            <div class="doc"><span><svg viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg>E-way bill</span><span class="chip paid">Valid · 2 days</span></div>
+            <div class="doc"><span><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>Trip ledger · DigiLocker</span><span class="chip paid">3 of 3 signed</span></div>
+            <div class="doc"><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg>Proof of delivery</span><span class="chip done">On arrival</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="main" hidden data-label="Sample BharatTruck screen: a fleet of four trucks with their drivers and trip status, and a return load offered for the truck that would otherwise come back empty">
+        <div class="load-head">
+          <h4>Trucks <span class="chip blue">4 registered</span></h4>
+          <span class="meta num">2 on trips · 1 unloading · 1 at the yard</span>
+        </div>
+        <div class="app-card fleet">
+          <div class="fl-row fl-head"><span>Truck</span><span>Driver</span><span>Where</span><span>Status</span></div>
+          <div class="fl-row"><b>MH 04 · 32ft</b><span>R. Yadav</span><span>Near Jalna</span><span class="chip transit">In transit</span></div>
+          <div class="fl-row"><b>MH 12 · 20ft</b><span>S. Patil</span><span>Dhule bypass</span><span class="chip transit">In transit</span></div>
+          <div class="fl-row"><b>GJ 05 · 32ft</b><span>A. Khan</span><span>Nagpur</span><span class="chip pending">Unloading</span></div>
+          <div class="fl-row"><b>MH 43 · 24ft</b><span>Unassigned</span><span>Bhiwandi yard</span><span class="chip done">Idle</span></div>
+        </div>
+        <div class="side">
+          <div class="app-card offer">
+            <div class="lbl">Return load for GJ 05</div>
+            <div class="offer-route">Nagpur → Bhiwandi</div>
+            <div class="offer-meta num">Steel coils · 18 t · loads tomorrow</div>
+            <div class="offer-foot"><b class="num">₹38,500</b><span class="mock-btn">Accept load</span></div>
+          </div>
+          <div class="app-card stats">
+            <div class="stat" style="border-bottom:0"><div class="lbl">Utilisation</div><div class="v num">78%</div></div>
+            <div class="stat" style="border-bottom:0"><div class="lbl">Empty km</div><div class="v num">12%</div></div>
+          </div>
+          <div class="app-card agent"><span class="ai-tag">AI</span><span>3 balance reminders sent on WhatsApp today.</span></div>
+        </div>
+      </div>
+      <div class="main" hidden data-label="Sample BharatTruck screen: a driver's trip from Bhiwandi to Nagpur, with the trip ledger signed, the e-way bill valid for two days, and delivery photos still to take">
+        <div class="load-head">
+          <h4>Bhiwandi <span class="ar">→</span> Nagpur <span class="chip transit">Your trip</span></h4>
+          <span class="meta num">MH 04 · 32ft · 438 km to go</span>
+        </div>
+        <div class="app-card todo">
+          <div class="td done"><i>✓</i><span><b>Loaded at Bhiwandi</b><small>Yesterday, 18:40 · 14 t pharma cartons</small></span></div>
+          <div class="td done"><i>✓</i><span><b>Trip ledger signed</b><small>Shipper, fleet owner and you, through DigiLocker</small></span></div>
+          <div class="td now"><i>3</i><span><b>E-way bill valid for 2 days</b><small>Running late? Extend it from here.</small></span><span class="mock-btn ghost">Extend</span></div>
+          <div class="td"><i>4</i><span><b>Photos on arrival</b><small>Take them at the unloading point to close the trip.</small></span></div>
+        </div>
+        <div class="side">
+          <div class="app-card offer">
+            <div class="lbl">Next stop</div>
+            <div class="offer-route">Nagpur, MIDC Hingna</div>
+            <div class="offer-meta num">ETA tomorrow, 11:30</div>
+            <div class="offer-foot"><span class="mock-btn">Open in Google Maps</span></div>
+          </div>
+          <div class="app-card shots"><div class="lbl">Delivery photos</div><div class="shot-row"><i></i><i></i><i></i></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="personas">
+      <div class="persona rv" id="persona-ship" role="tabpanel" aria-labelledby="who-ship">
+        <div class="who">I ship goods</div>
+        <h3>Post loads. Track every delivery.</h3>
+        <ul>
+          <li><b>Trips &amp; tracking</b><span>Bookings, live GPS and a tracking link for every load.</span></li>
+          <li><b>Preferred partners</b><span>Nominate a carrier, who onboards its own trucks and drivers.</span></li>
+          <li><b>Proof of delivery</b><span>POD photos, settlement records and trip documents, per trip.</span></li>
+        </ul>
+      </div>
+      <div class="persona rv" id="persona-fleet" role="tabpanel" aria-labelledby="who-fleet">
+        <div class="who">I run a fleet</div>
+        <h3>Trucks, drivers and work for the way back.</h3>
+        <ul>
+          <li><b>Fleet &amp; drivers</b><span>Register trucks by RC and affiliate the drivers who run them.</span></li>
+          <li><b>Load marketplace</b><span>Find loads for empty return legs instead of running back light.</span></li>
+          <li class="ai"><b>AI agent</b><span>Takes load requests, sends status updates and follows up on balances across WhatsApp, app and web.</span></li>
+        </ul>
+      </div>
+      <div class="persona rv" id="persona-drive" role="tabpanel" aria-labelledby="who-drive">
+        <div class="who">I drive a truck</div>
+        <h3>Run the whole trip from a phone.</h3>
+        <ul>
+          <li><b>E-way bills</b><span>Generate and extend them from the truck assigned to the load.</span></li>
+          <li><b>Trip ledger</b><span>Every party confirms role and terms through DigiLocker, for payment recovery and legal protection.</span></li>
+          <li><b>Photos on arrival</b><span>Delivery proof captured where it happens, filed against the trip.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENTROPY APPROACH -->
+<section class="band" aria-label="How Entropy works">
+  <div class="wrap">
+    <div class="band-top">
+      <div>
+        <div class="band-kicker">How Entropy builds</div>
+        <blockquote>Every product we make follows the same four steps.</blockquote>
+      </div>
+      <canvas id="field" aria-hidden="true"></canvas>
+    </div>
+    <div class="steps4">
+      <div><span class="n" aria-hidden="true">1</span><b>Measure</b><p>See where the time, money and paper actually go. Every trip tracked, every invoice and payment recorded.</p></div>
+      <div><span class="n" aria-hidden="true">2</span><b>Reduce</b><p>Cut the phone calls, follow-ups and double entry. Reminders and status updates go out on their own.</p></div>
+      <div><span class="n" aria-hidden="true">3</span><b>Lock in</b><p>Make records hold. Trip terms confirmed through DigiLocker; books closed with a period lock.</p></div>
+      <div><span class="n" aria-hidden="true">4</span><b>Order</b><p>What's left is a business you can read at a glance, on a phone or at the desk.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BAHI -->
+<section class="product bh-sec" id="bahi">
+  <div class="wrap">
+    <div class="p-head rv">
+      <div>
+        <div class="p-brand">
+          <svg aria-hidden="true"><use href="#bahi-logo"/></svg>
+          Bahi
+        </div>
+        <h2>GST-ready from the first invoice.</h2>
+      </div>
+      <p>The business operating system for manufacturers, traders and distributors. The owner runs it on a phone. The munim runs it at the desk. The books stay the same.</p>
+    </div>
+
+    <div class="bh-show rv">
+      <div class="ledger bahi-ui" role="img" aria-label="Sample Bahi screen: a ledger statement for one customer, with invoices, a matched UPI payment and the closing balance">
+        <div class="ledger-top">
+          <div><h4>Gupta Traders</h4><small>Ledger statement · 1 Nov – 4 Dec</small></div>
+          <div class="seg"><span>Summary</span><span class="on">Statement</span><span>Ageing</span></div>
+        </div>
+        <table>
+          <thead><tr><th>Entry</th><th class="hide">Status</th><th class="r">Amount</th></tr></thead>
+          <tbody>
+            <tr class="row-b"><td>Opening balance</td><td class="hide"></td><td class="r mono">₹1,04,200</td></tr>
+            <tr><td><div class="p"><span class="drcr dr">Dr</span><span><b>INV-0413</b><small>Tax invoice · IRN</small></span></div></td><td class="hide"><span class="badge a">Due 12d</span></td><td class="r mono">₹42,500</td></tr>
+            <tr><td><div class="p"><span class="drcr cr">Cr</span><span><b>Payment received</b><small>UPI · ref 4471</small></span></div></td><td class="hide"><span class="badge g">Matched</span></td><td class="r mono" style="color:#059669">−₹60,000</td></tr>
+            <tr><td><div class="p"><span class="drcr dr">Dr</span><span><b>INV-0398</b><small>Tax invoice · e-way bill</small></span></div></td><td class="hide"><span class="badge s">In transit</span></td><td class="r mono">₹25,300</td></tr>
+            <tr class="row-b"><td>Closing balance</td><td class="hide"></td><td class="r mono" style="color:#071A36">₹1,12,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="phone bahi-ui" role="img" aria-label="Sample Bahi phone screen: the owner asks in Hinglish how much credit is outstanding, and Bahi answers from the books and offers to send a reminder">
+        <div class="screen">
+          <div class="ph-bar"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="ph-head"><h5>Ask about your books</h5><small>Hindi, English or Hinglish. Answers come only from your own books.</small></div>
+          <div class="chat">
+            <div class="bub me">Is mahine kitna udhaar baaki hai?</div>
+            <div class="bub ai"><span class="mono">₹4,82,300</span> baaki hai, 23 parties se. Sabse zyada Gupta Traders ka — <span class="mono">₹1,12,000</span>, 45 din purana. Reminder bhej dun?</div>
+            <div class="bub me">Haan, WhatsApp pe bhejo</div>
+          </div>
+          <div class="sugg"><span>Aaj ki sale kitni hui?</span><span>GSTR-1 ready hai?</span></div>
+          <div class="ph-in">Bolkar poochiye…<i><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="groups">
+      <div class="group rv">
+        <h3>Billing &amp; GST</h3>
+        <ul>
+          <li><b>Invoicing</b><span>Sales and purchase invoices with e-invoice IRN, sent on WhatsApp with a UPI link.</span></li>
+          <li><b>GST compliance</b><span>E-way bills, GSTR-1 and 3B with one approval, and GSTR-2B reconciliation.</span></li>
+          <li><b>Sales &amp; POS</b><span>Sales orders and counter billing, with a clean day close.</span></li>
+        </ul>
+      </div>
+      <div class="group rv">
+        <h3>Money &amp; stock</h3>
+        <ul>
+          <li><b>Receivables</b><span>Payment reminders, ageing and cash-flow forecasts.</span></li>
+          <li><b>Catalogue &amp; stock</b><span>Products, warehouses and an append-only stock ledger.</span></li>
+          <li><b>CRM &amp; SRM</b><span>Customer and supplier records, RFQs and supplier links.</span></li>
+        </ul>
+      </div>
+      <div class="group rv">
+        <h3>Owner &amp; munim</h3>
+        <ul>
+          <li><b>Owner's view</b><span>A decision feed with voice input in Hindi, Hinglish and Marathi.</span></li>
+          <li><b>Accountant ready</b><span>A desk interface for the munim and CA, with Tally export.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOGETHER -->
+<section class="together" id="together">
+  <div class="wrap">
+    <div class="p-head rv">
+      <h2>An invoice that books its own truck.</h2>
+      <p>The two products stay independent, with separate accounts and separate data. When a Bahi invoice needs a truck, one action posts it as a load on BharatTruck, and the documents move between them at every step of the trip.</p>
+    </div>
+    <div class="flow rv">
+      <div class="flow-card">
+        <div class="top"><span class="who"><svg><use href="#bahi-logo"/></svg>Bahi</span><span class="chip blue">Needs a truck</span></div>
+        <div class="lbl">INV-0413 · Gupta Traders</div>
+        <div class="big">₹42,500</div>
+        <div class="rows"><div>Ship to<b>Nagpur</b></div><div>Goods<b>Pharma cartons · 14 t</b></div></div>
+      </div>
+      <div class="flow-mid"><div class="line"></div><span class="pill">Post a load →</span><span class="back">← e-way bill · POD<br>trip ledger</span></div>
+      <div class="flow-card">
+        <div class="top"><span class="who"><svg><use href="#bt-logo"/></svg>BharatTruck</span><span class="chip transit">In transit</span></div>
+        <div class="lbl">Load BT-2481</div>
+        <div class="big">Bhiwandi → Nagpur</div>
+        <div class="rows"><div>Truck<b>MH 04 · 32ft</b></div><div>Tracking link<b>Shared with buyer</b></div></div>
+      </div>
+    </div>
+    <div class="facts">
+      <div class="rv"><b>Separate accounts</b><span>Use one without the other. Nobody is pushed into both.</span></div>
+      <div class="rv"><b>Separate data</b><span>Each business owns its records. Sharing happens per trip, on purpose.</span></div>
+      <div class="rv"><b>One action between them</b><span>Post a load is the bridge, and the paper trail follows it.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 class="rv">Let's bring some<br>order to it.</h2>
+    <div class="contact-actions">
+      <a class="btn btn-sun" href="https://wa.me/918840307904"><svg class="lead" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5l.9-2.9A5.5 5.5 0 1 1 5.6 12.7z"/></svg>Message us on WhatsApp</a>
+      <a class="btn btn-glass" href="mailto:vertika.shukla@entropyllp.com">Email us</a>
+    </div>
+    <div class="contact-grid">
+      <a href="mailto:vertika.shukla@entropyllp.com"><small>Email</small><span class="v">vertika.shukla@entropyllp.com</span></a>
+      <a href="tel:+918840307904"><small>Phone</small><span class="v">+91 88403 07904</span></a>
+      <div><small>Office</small><span class="v">Mumbai, India</span></div>
+    </div>
+    <div style="height:110px"></div>
+    <footer>
+      <span>© <span id="yr">2026</span> Entropy LLP</span>
+      <nav><a href="#bharattruck">BharatTruck</a><a href="#bahi">Bahi</a><a href="#contact">Contact</a></nav>
+    </footer>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+  document.documentElement.classList.add('js');
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const nav = document.getElementById('nav'), hero = document.querySelector('.hero');
+  const onScroll = () => nav.classList.toggle('solid', scrollY > hero.offsetHeight - 80);
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // intro: scattered dots are measured, reduced and locked into the name while the count runs to 100; the dots become
+  // the solid wordmark; the night colour rises; the name shrinks into the navigation while the hero comes in under it.
+  // Any tap, key or scroll ends it at once, and it gives up if the font is slow, so it never stands between a reader and the page.
+  (() => {
+    const root = document.documentElement, box = document.getElementById('intro'), mark = nav.querySelector('.wordmark');
+    if (!root.classList.contains('intro')) return;
+    const cv = box.firstElementChild, g = cv.getContext('2d');
+    const stops = ['pointerdown', 'keydown', 'wheel', 'touchmove', 'resize'];
+    let raf = 0, over = false;
+    const end = skipped => {
+      if (over) return; over = true; cancelAnimationFrame(raf);
+      stops.forEach(e => removeEventListener(e, skip));
+      box.remove();
+      if (skipped) root.classList.remove('intro', 'intro-go');
+      else { root.classList.add('intro-done'); setTimeout(() => root.classList.remove('intro', 'intro-go', 'intro-done'), 2000); }
+    };
+    const skip = () => end(true);
+    stops.forEach(e => addEventListener(e, skip, {passive:true}));
+    if (scrollY > 4 || !g || !document.fonts) return end(true);
+
+    const clamp = v => v < 0 ? 0 : v > 1 ? 1 : v, part = (t, a, b) => clamp((t - a) / (b - a)), mix = (a, b, t) => a + (b - a) * t;
+    const out = t => 1 - Math.pow(1 - clamp(t), 3), inOut = t => { t = clamp(t); return t < .5 ? 8*t*t*t*t : 1 - Math.pow(-2*t + 2, 4) / 2; };
+    const INK = '#0A0A0A', PAPER = '#FAFAF9', NIGHT = '#0B0B0C', SUN = '#F59E0B', LLP = .42, STAGES = ['Measure', 'Reduce', 'Lock in', 'Order'];
+
+    const play = () => {
+      const W = innerWidth, H = innerHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+      cv.width = W * dpr; cv.height = H * dpr;
+      const FS = Math.min(132, Math.round(W * .164)), TRACK = -.03 * FS, STEP = Math.max(3, Math.round(FS * 7 / 132)), u = STEP / 7;
+      const CX = W / 2, BASE = Math.round(H / 2 + FS * .09), FONT = '600 ' + FS + 'px Geist', native = 'letterSpacing' in g;
+      // text with the wordmark's tracking; browsers without canvas letter-spacing get it one letter at a time
+      const adv = (c, str) => native ? c.measureText(str).width : [...str].reduce((w, ch) => w + c.measureText(ch).width + TRACK, 0);
+      const put = (c, str, x) => { if (native) return c.fillText(str, x, 0); for (const ch of str) { c.fillText(ch, x, 0); x += c.measureText(ch).width + TRACK; } };
+      const setType = c => { c.font = FONT; if (native) c.letterSpacing = TRACK + 'px'; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; };
+      setType(g);
+      const wE = adv(g, 'Entropy'), w = wE + adv(g, 'LLP') - TRACK, x0 = Math.round((W - w) / 2);
+      const wordmark = (c, x, y, scale, color, alpha, llp) => {
+        c.save(); c.translate(x, y); c.scale(scale, scale); setType(c); c.fillStyle = color;
+        c.globalAlpha = alpha; put(c, 'Entropy', 0); c.globalAlpha = alpha * llp; put(c, 'LLP', wE);
+        c.restore();
+      };
+      // where the name comes to rest: the left end of the real wordmark's baseline
+      const probe = document.createElement('i'); probe.style.cssText = 'display:inline-block;width:0;height:0';
+      mark.prepend(probe); const pr = probe.getBoundingClientRect(), navX = pr.left, navY = pr.bottom, navFS = parseFloat(getComputedStyle(mark).fontSize); probe.remove();
+
+      // the name as dots: one per cell of a regular grid, sized by how much of the cell the letters cover
+      let seed = 20260712; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+      const scatter = () => {
+        let sx, sy, n = 0;
+        do { sx = 20 + rnd() * (W - 40); sy = 30 + rnd() * Math.max(60, H - 140); }
+        while (n++ < 20 && Math.abs(sx - CX) < 80 && sy > BASE + FS * .45 && sy < BASE + FS * .85);
+        return {sx, sy};
+      };
+      const o = document.createElement('canvas'); o.width = Math.ceil(w) + STEP * 2; o.height = Math.ceil(FS * 1.45);
+      const oc = o.getContext('2d', {willReadFrequently:true});
+      wordmark(oc, STEP, FS, 1, '#000', 1, 1);
+      const px = oc.getImageData(0, 0, o.width, o.height).data, dots = [];
+      for (let y = 0; y + STEP <= o.height; y += STEP) for (let x = 0; x + STEP <= o.width; x += STEP) {
+        let sum = 0;
+        for (let j = 0; j < STEP; j++) for (let i = 0; i < STEP; i++) sum += px[((y + j) * o.width + x + i) * 4 + 3];
+        const cov = sum / (255 * STEP * STEP);
+        if (cov < .24) continue;
+        const gx = x0 - STEP + x + STEP / 2, gy = BASE - FS + y + STEP / 2;
+        dots.push({...scatter(), d: rnd(), keep: true, gx, gy, gr: 3 * u * Math.sqrt(cov), del: .68 * (gx - x0) / w + .32 * rnd(), quiet: gx > x0 + wE - 2});
+      }
+      const kept = dots.length, r0 = Math.max(1.4, 2.2 * Math.sqrt(u));
+      for (let i = W < 700 ? 60 : 110; i--;) dots.push({...scatter(), d: rnd(), keep: false});
+      // the one amber dot: the end of the arm of the "r"
+      const tx = x0 + adv(g, 'Entr') - FS * .045, ty = BASE - FS * .5; let accent = -1, best = 1e9;
+      for (let i = 0; i < kept; i++) { const q = (dots[i].gx - tx) ** 2 + (dots[i].gy - ty) ** 2; if (q < best) { best = q; accent = i; } }
+
+      const label = (str, y, font, color, alpha, spacing) => {
+        g.globalAlpha = alpha; g.font = font; g.fillStyle = color; g.textAlign = 'center'; if (native) g.letterSpacing = spacing;
+        g.fillText(str, CX, y); g.globalAlpha = 1;
+      };
+      let cleared = false;
+      const draw = t => {
+        g.setTransform(dpr, 0, 0, dpr, 0, 0);
+        // count: uneven on purpose, like real loading — quick start, a pause while things lock, then done
+        const p = t < .55 ? 0 : t < 1.5 ? .46 * out(part(t, .55, 1.5)) : t < 2.45 ? .46 + .54 * inOut(part(t, 1.5, 2.45)) : 1;
+        const measure = part(t, .55, 1.1), reduce = part(t, 1.0, 1.5), lock = part(t, 1.35, 2.45);
+        const stage = t < 1.0 ? 0 : t < 1.4 ? 1 : t < 2.42 ? 2 : 3;
+        const solid = out(part(t, 2.45, 2.85));                       // the dots resolve into the solid wordmark
+        const rise = inOut(part(t, 2.95, 3.5)), wipeY = H - H * rise;  // the night colour rises from the bottom
+        const go = inOut(part(t, 3.45, 4.25));                        // the name travels to the navigation
+        if (rise >= 1) {                                              // the real hero is the same colour: let it show through
+          if (!cleared) { cleared = true; box.classList.add('clear'); root.classList.add('intro-go'); }
+          g.clearRect(0, 0, W, H);
+        } else {
+          g.fillStyle = PAPER; g.fillRect(0, 0, W, H);
+          if (rise > 0) { g.fillStyle = NIGHT; g.fillRect(0, wipeY, W, H - wipeY); }
+        }
+        const dotOut = 1 - part(t, 2.6, 2.92), sun = out(part(t, 2.3, 2.6));
+        if (dotOut > 0) dots.forEach((d, i) => {
+          const born = out(part(t, .15 + d.d * .5, .65 + d.d * .5)), lit = out((measure - d.d * .6) / .4);
+          let x = d.sx, y = d.sy, a = born * (.22 + .78 * lit), r = r0;
+          if (!d.keep) { const gone = out((reduce - d.d * .5) / .5); a *= 1 - gone; r *= 1 - .6 * gone; }
+          else {
+            const k = inOut((lock - d.del * .52) / .48);
+            x = mix(x, d.gx, k); y = mix(y, d.gy, k); r = mix(r, d.gr, k);
+            if (d.quiet) a *= mix(1, LLP + .1, k);
+            if (i === accent) { r += 2.2 * u * sun; a = Math.max(a, sun); }
+            else r *= 1 - .35 * solid;                                // pull in so no dot pokes past the solid letters
+          }
+          a *= dotOut;
+          if (a < .01) return;
+          g.globalAlpha = a; g.fillStyle = i === accent && sun > .4 ? SUN : INK;
+          g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill();
+        });
+        g.globalAlpha = 1;
+        if (solid > 0) {                                              // ink above the rising line, white below it
+          const sc = mix(1, navFS / FS, go), x = mix(x0, navX, go), y = mix(BASE, navY, go);
+          if (rise < 1) { g.save(); g.beginPath(); g.rect(0, 0, W, wipeY); g.clip(); wordmark(g, x, y, sc, INK, solid, LLP); g.restore(); }
+          if (rise > 0) { g.save(); g.beginPath(); g.rect(0, wipeY, W, H - wipeY); g.clip(); wordmark(g, x, y, sc, '#fff', solid, mix(LLP, .6, go)); g.restore(); }
+        }
+        const ui = out(part(t, .5, .9)) * (1 - part(t, 2.75, 2.95));
+        if (ui > 0) {
+          label(STAGES[stage], BASE + Math.max(44, FS * .68), '500 13px Geist', INK, ui, '0px');
+          label(String(Math.round(p * 100)).padStart(3, '0'), H - 54, '500 13px "Geist Mono", ui-monospace, monospace', '#525252', ui, '1px');
+        }
+      };
+      // time only advances while frames are being drawn, so a tab opened in the background plays from the start
+      let t = 0, last = 0;
+      const frame = now => {
+        if (over) return;
+        if (last) t += Math.min((now - last) / 1000, .1); last = now;
+        draw(t);
+        if (t >= 4.25) return end(false);
+        raf = requestAnimationFrame(frame);
+      };
+      raf = requestAnimationFrame(frame);
+    };
+    const fonts = Promise.all([document.fonts.load('600 100px Geist'), document.fonts.load('500 13px Geist'), document.fonts.load('500 13px "Geist Mono"')]).then(f => f[0].length > 0, () => false);
+    Promise.race([fonts, new Promise(r => setTimeout(r, 1500, false))]).then(ok => { if (!over) ok ? play() : end(true); });
+  })();
+  // phone menu: close after choosing a link, on Escape, or on a tap outside
+  const menu = document.getElementById('navMenu');
+  menu.addEventListener('click', e => { if (e.target.closest('nav a')) menu.open = false; });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+  addEventListener('click', e => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  // truck on the sample map: one short move to the 46% mark when the map comes into view, then it rests
+  const route = document.getElementById('route'), dot = document.getElementById('truckDot');
+  if (!still && route && dot && route.getTotalLength) {
+    const len = route.getTotalLength();
+    const at = f => { const p = route.getPointAtLength(len * f); dot.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`); };
+    at(.3);
+    const mo = new IntersectionObserver(es => {
+      if (!es[0].isIntersecting) return;
+      mo.disconnect();
+      const t0 = performance.now(), dur = 4500;
+      const step = t => { const k = Math.min(1, (t - t0) / dur); at(.3 + .16 * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }, {threshold:.5});
+    mo.observe(document.querySelector('.map'));
+  }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+  // who it's for: each statement swaps the sample screen and the copy under it
+  const tabs = [...document.querySelectorAll('.who-tabs [role=tab]')], shell = document.querySelector('.shell');
+  const panes = [...shell.querySelectorAll('.main')], copy = [...document.querySelectorAll('.persona')], rail = [...shell.querySelectorAll('.rail a')];
+  const pick = (n, focus) => {
+    tabs.forEach((t,i) => { t.setAttribute('aria-selected', i===n); t.tabIndex = i===n ? 0 : -1; });
+    panes.forEach((p,i) => p.hidden = i!==n);
+    copy.forEach((c,i) => c.hidden = i!==n);
+    rail.forEach(a => a.classList.toggle('on', a.dataset.pane === String(n)));
+    shell.setAttribute('aria-label', panes[n].dataset.label);
+    if (focus) tabs[n].focus();
+  };
+  tabs.forEach((t,i) => {
+    t.addEventListener('click', () => pick(i));
+    t.addEventListener('keydown', e => {
+      const to = e.key === 'ArrowRight' ? i+1 : e.key === 'ArrowLeft' ? i-1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length-1 : -9;
+      if (to !== -9) { e.preventDefault(); pick((to + tabs.length) % tabs.length, true); }
+    });
+  });
+  document.querySelector('.who-tabs').hidden = false; pick(0);
+  // dot field: scattered points are measured (they light up), reduced (the noise drops out), locked to a grid, and left in order.
+  // Progress follows the scroll, so it only moves when the reader does; with reduced motion it is drawn once, in order.
+  const field = document.getElementById('field'), ctx = field.getContext && field.getContext('2d');
+  if (ctx) {
+    const band = field.closest('.band'), stepEls = [...band.querySelectorAll('.steps4 > div')];
+    const COLS = 14, ROWS = 8, KEEP = COLS * ROWS, NOISE = 80, ACCENT = COLS * 2 + 10;
+    let seed = 20260712; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const dots = Array.from({length: KEEP + NOISE}, (_, i) => ({x: rnd(), y: rnd(), d: rnd(), keep: i < KEEP, c: i % COLS, r: Math.floor(i / COLS)}));
+    const clamp = t => t < 0 ? 0 : t > 1 ? 1 : t, ease = t => 1 - Math.pow(1 - clamp(t), 3), part = (v, a, b) => clamp((v - a) / (b - a));
+    let w = 0, h = 0, shown = -1;
+    const draw = v => {
+      shown = v;
+      ctx.clearRect(0, 0, w, h);
+      const measure = part(v, 0, .26), reduce = part(v, .26, .5), lock = part(v, .5, .82), order = part(v, .82, 1);
+      const gap = Math.min(w / (COLS + 1), h / (ROWS + 1)), ox = (w - gap * (COLS - 1)) / 2, oy = (h - gap * (ROWS - 1)) / 2;
+      dots.forEach((d, i) => {
+        const lit = ease((measure - d.d * .6) / .4);
+        let x = 8 + d.x * (w - 16), y = 8 + d.y * (h - 16), a = .16 + .6 * lit, r = 2.2, sun = 0;
+        if (!d.keep) { const gone = ease((reduce - d.d * .5) / .5); a *= 1 - gone; r *= 1 - .6 * gone; }
+        else {
+          const t = ease((lock - d.d * .45) / .55);
+          x += (ox + d.c * gap - x) * t; y += (oy + d.r * gap - y) * t;
+          if (i === ACCENT) { sun = ease(order); r += 2.2 * sun; a += (1 - a) * sun; }
+        }
+        if (a < .01) return;
+        ctx.globalAlpha = a; ctx.fillStyle = sun > .5 ? '#F59E0B' : '#fff';
+        ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
+      });
+      const stage = v < .26 ? 0 : v < .5 ? 1 : v < .82 ? 2 : 3;
+      stepEls.forEach((el, i) => el.classList.toggle('on', i <= stage));
+    };
+    const progress = () => {
+      if (still) return 1;
+      const b = field.getBoundingClientRect(), mid = b.top + b.height / 2, vh = innerHeight;
+      return part(vh * .82 - mid, 0, vh * .5);   // starts as the field rises into view, done when it sits above the middle
+    };
+    const size = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      w = field.clientWidth; h = field.clientHeight;
+      field.width = w * dpr; field.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw(progress());
+    };
+    let queued = false;
+    const tick = () => { queued = false; const v = progress(); if (Math.abs(v - shown) > .001) draw(v); };
+    const onMove = () => { if (!queued) { queued = true; requestAnimationFrame(tick); } };
+    new ResizeObserver(size).observe(field);
+    if (!still) new IntersectionObserver(es => { if (es[0].isIntersecting) addEventListener('scroll', onMove, {passive:true}); else removeEventListener('scroll', onMove); }).observe(band);
+  }
+})();
+</script>
+</body>
+</html>
