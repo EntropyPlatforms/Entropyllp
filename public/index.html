@@ -5,23 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Entropy LLP — Operating systems for Indian freight and SMEs</title>
 <meta name="description" content="Entropy LLP builds BharatTruck, the logistics operating system, and Bahi, the business operating system for Indian SMEs. Mumbai.">
-<meta name="theme-color" content="#0B0B0C">
+<meta name="theme-color" content="#081C3A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23081c3a'/%3E%3Cg transform='translate(9.1 18.5) scale(.26)'%3E%3Cg fill='%23cbd5e1' opacity='.5'%3E%3Crect x='0' y='1' width='28' height='28' transform='rotate(-11 14 15)'/%3E%3Crect x='0' y='39' width='28' height='28' transform='rotate(9 14 53)'/%3E%3Crect x='0' y='77' width='28' height='28' transform='rotate(-7 14 91)'/%3E%3C/g%3E%3Cg fill='%232563eb'%3E%3Crect x='38' y='1' width='28' height='28' transform='rotate(8 52 15)'/%3E%3Crect x='38' y='39' width='28' height='28' transform='rotate(-6 52 53)'/%3E%3Crect x='38' y='77' width='28' height='28' transform='rotate(5 52 91)'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Crect x='76' y='0' width='28' height='28'/%3E%3Crect x='76' y='38' width='28' height='28'/%3E%3Crect x='76' y='76' width='28' height='28'/%3E%3Crect x='110' y='0' width='66' height='28'/%3E%3Crect x='110' y='38' width='58' height='28'/%3E%3Crect x='110' y='76' width='66' height='28'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
 <script>
 /* The intro plays only at the top of the page, with script on and motion allowed. Everything it hides is keyed off this class. */
 try{if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro')}catch(e){}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;700&family=Outfit:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;700&family=Outfit:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#FAFAF9; --white:#fff; --ink:#0A0A0A; --ink-2:#525252; --ink-3:#6B6B6B; --ink-dim:#78716C; --line:#E7E5E4; --line-2:#F0EFED;
-  --night:#0B0B0C; --night-line:#232325; --night-ink:#A1A1AA;
+  --bg:#fff; --white:#fff; --ink:#081C3A; --ink-2:#4D5B70; --ink-3:#5B6A80; --ink-dim:#64748B; --line:#DDE2E9; --line-2:#EEF1F5;
+  --night:#081C3A; --night-line:rgba(203,213,225,.18); --night-ink:#CBD5E1;
+  /* Entropy: silver = chaos, royal = analysis, navy = order. No gradients. */
+  --royal:#2563EB; --royal-700:#1D4ED8; --silver:#CBD5E1;
   /* BharatTruck (bt-app) */
-  --bt:#2563EB; --bt-700:#1D4ED8; --bt-50:#EFF6FF; --bt-900:#1E3A8A; --sun:#F59E0B;
+  --bt:#2563EB; --bt-700:#1D4ED8; --bt-50:#EFF6FF; --bt-900:#1E3A8A;
   /* Bahi (Maapan/dukaan tokens) */
   --navy:#062C60; --navy-700:#0B3A78; --navy-950:#03183A; --green:#0EA673; --green-50:#EBF9F3; --green-400:#34BB8A; --ink-bahi:#071A36;
-  --sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --display:"Jost","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --app:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;   /* the product sample screens keep their own face */
   --mono:"Geist Mono",ui-monospace,Consolas,monospace;
   --ease:cubic-bezier(.2,.7,.2,1);
   --max:1240px;
@@ -33,28 +38,28 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16p
 a{color:inherit;text-decoration:none}
 img,svg,canvas{display:block;max-width:100%}
 [hidden]{display:none !important}
-::selection{background:var(--sun);color:var(--ink)}
+::selection{background:var(--royal);color:#fff}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
 .num{font-variant-numeric:tabular-nums}
 
 /* ---------- nav ---------- */
-.nav{position:fixed;inset:0 0 auto 0;z-index:60;transition:background .35s var(--ease),border-color .35s,color .35s;border-bottom:1px solid transparent;color:#fff}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
-.nav.solid{background:rgba(250,250,249,.82);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);border-bottom-color:var(--line);color:var(--ink)}
-.wordmark{font-weight:600;font-size:19px;letter-spacing:-.03em;white-space:nowrap}
-.wordmark span{opacity:.6}
-.nav-links{display:flex;align-items:center;gap:30px;font-size:14.5px}
-.nav-links a{opacity:.82;transition:opacity .2s}
-.nav-links a:hover{opacity:1}
-.nav-cta{opacity:1 !important;padding:9px 16px;border-radius:999px;border:1px solid currentColor;font-weight:500}
-.nav.solid .nav-cta{background:var(--ink);color:#fff;border-color:var(--ink)}
+.nav{position:fixed;inset:0 0 auto 0;z-index:60;background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:71px}
+.wordmark{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:21px;letter-spacing:-.01em;line-height:1;white-space:nowrap}
+.wordmark .mark{height:26px;width:auto;overflow:visible}
+.wordmark .wm-text span{margin-left:5px;font-size:10px;letter-spacing:.18em;color:var(--royal)}
+.nav-links{display:flex;align-items:center;gap:30px;font-size:14.5px;color:var(--ink-2)}
+.nav-links a{transition:color .2s,background .2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a.nav-cta{padding:10px 16px;border-radius:5px;background:var(--royal);color:#fff;font-weight:600}
+@media (hover:hover){.nav-links a.nav-cta:hover{background:var(--royal-700)}}
 .nav-right{display:flex;align-items:center;gap:10px}
 /* phone menu: the three section links, behind a native <details> so it works without script */
 .nav-menu{display:none;position:relative}
-.nav-menu summary{list-style:none;width:44px;height:44px;border-radius:50%;border:1px solid currentColor;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nav-menu summary{list-style:none;width:44px;height:44px;border-radius:5px;border:1px solid var(--line);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .nav-menu summary::-webkit-details-marker{display:none}
-.nav-menu nav{position:absolute;right:0;top:calc(100% + 10px);min-width:220px;padding:6px;display:grid;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 48px -20px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.06)}
-.nav-menu nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;font-size:15px;font-weight:500}
+.nav-menu nav{position:absolute;right:0;top:calc(100% + 10px);min-width:220px;padding:6px;display:grid;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 24px 48px -20px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.06)}
+.nav-menu nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:5px;font-size:15px;font-weight:500}
 .nav-menu nav a:active{background:var(--line-2)}
 @media (hover:hover){.nav-menu nav a:hover{background:var(--line-2)}}
 /* two icons in one slot, cross-faded when the state flips (menu/close, pause/play) */
@@ -64,26 +69,27 @@ img,svg,canvas{display:block;max-width:100%}
 .swap.alt .b,.nav-menu[open] .swap .b{opacity:1;transform:none;filter:none}
 
 /* ---------- hero ---------- */
-.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;color:#fff;background:var(--night)}
-.hero-inner{display:flex;flex-direction:column;width:100%;padding-top:72px;padding-bottom:40px}
-.hero-copy{margin:auto 0;padding:48px 0;text-align:center}
-.hero h1{font-size:clamp(40px,5.9vw,88px);font-weight:600;letter-spacing:-.045em;line-height:1.05}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;color:#fff;background:var(--night);overflow:hidden}
+/* the mark, large and faint, behind the right side of the hero */
+.hero-mark{--m3:#fff;--mo:.14;position:absolute;right:-4%;top:50%;height:min(52vh,25vw,460px);width:auto;transform:translateY(-52%);opacity:var(--mo);pointer-events:none}
+.hero .hero-inner{position:relative;display:flex;flex-direction:column;width:100%;padding-top:72px;padding-bottom:40px}
+.hero-copy{margin:auto 0;padding:56px 0;max-width:min(66%,800px)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(203,213,225,.75)}
+.hero h1{margin-top:20px;font-size:clamp(36px,4.7vw,68px);font-weight:600;letter-spacing:-.015em;line-height:1.12}
 .hero h1 .ln{display:block;text-wrap:balance}
-.hero .sub{margin:28px auto 0;font-size:clamp(17px,1.6vw,20px);color:rgba(255,255,255,.78);max-width:52ch;line-height:1.5;text-wrap:pretty}
-.hero-actions{display:flex;justify-content:center;gap:12px;margin-top:34px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:999px;font-weight:500;font-size:15px;transition:transform .2s var(--ease),background .2s,color .2s,border-color .2s;white-space:nowrap}
+.hero .sub{margin-top:22px;font-size:clamp(16px,1.5vw,19px);color:var(--silver);max-width:52ch;line-height:1.6;text-wrap:pretty}
+.hero-actions{display:flex;align-items:center;gap:14px;margin-top:34px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:5px;font-weight:600;font-size:15px;transition:transform .2s var(--ease),background .2s,color .2s,border-color .2s;white-space:nowrap}
 .btn:active{transform:scale(.98)}
 .btn svg{width:16px;height:16px;transition:transform .2s var(--ease)}
 .btn:hover svg{transform:translateX(3px)}
 .btn svg.lead,.btn:hover svg.lead{transform:none}
-.btn-white{background:#fff;color:var(--ink)}
-.btn-white:hover{background:#F2F2F0}
-.btn-glass{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.btn-glass:hover{background:rgba(255,255,255,.2)}
-.btn-sun{background:var(--sun);color:var(--ink)}
-@media (hover:hover){.btn-sun:hover{background:#FBBF24}}
-.btn-dark{background:var(--ink);color:#fff}
-.btn-dark:hover{background:#262626}
+.btn-primary{background:var(--royal);color:#fff}
+@media (hover:hover){.btn-primary:hover{background:var(--royal-700)}}
+.btn-glass{color:#fff;border:1px solid rgba(203,213,225,.4)}
+@media (hover:hover){.btn-glass:hover{border-color:#fff}}
+.btn-text{padding:0 6px;color:var(--silver);font-weight:500}
+@media (hover:hover){.btn-text:hover{color:#fff}}
 .hero-foot{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.2)}
 .hero-foot a,.hero-foot div{padding:18px 0 0;display:flex;justify-content:space-between;gap:16px;font-size:14px;color:rgba(255,255,255,.7)}
 .hero-foot > *:not(:first-child){padding-left:24px;border-left:1px solid rgba(255,255,255,.2)}
@@ -93,23 +99,27 @@ img,svg,canvas{display:block;max-width:100%}
 @media (hover:hover){.hero-foot a:hover svg{transform:translateX(3px)}}
 
 /* ---------- intro ---------- */
-/* A canvas over the page: dots lock into the name, the night colour rises, the name travels to the navigation.
-   .intro is set in <head>; .intro-go starts the hero coming in; .intro-done hands the name back to the real wordmark. */
+/* A canvas over the page: scattered silver modules converge through royal blue into the navy E, the rest of the name is
+   set beside it, then the mark travels to the navigation while the navy hero rises under it. .intro is set in <head>;
+   .intro-go hands the mark back to the real logo and brings the hero in. */
 #intro{display:none}
-.intro #intro{display:block;position:fixed;inset:0;z-index:100;background:var(--bg)}
-.intro #intro.clear{background:none}
+.intro #intro{display:block;position:fixed;inset:0;z-index:100;background:#fff}
 #intro canvas{width:100%;height:100%}
-.intro .nav .wordmark{visibility:hidden}
-.intro.intro-done .nav .wordmark{visibility:visible}
-.intro .nav-right,.intro .hero h1 .ln,.intro .hero .sub,.intro .hero-actions,.intro .hero-foot{opacity:0}
-.intro-go .nav-right{animation:intro-in .7s .5s cubic-bezier(.33,1,.68,1) both}
-.intro-go .hero h1 .ln{--rise:34px;animation:intro-up .8s .35s cubic-bezier(.33,1,.68,1) both}
-.intro-go .hero h1 .ln + .ln{animation-delay:.45s}
-.intro-go .hero .sub{--rise:16px;animation:intro-up .7s .8s cubic-bezier(.33,1,.68,1) both}
-.intro-go .hero-actions{--rise:14px;animation:intro-up .7s 1s cubic-bezier(.33,1,.68,1) both}
-.intro-go .hero-foot{animation:intro-in .7s 1.15s cubic-bezier(.33,1,.68,1) both}
+.intro .nav .mark{visibility:hidden}
+.intro-go .nav .mark{visibility:visible}
+.intro .nav .wm-text,.intro .nav-right,.intro .hero .eyebrow,.intro .hero h1 .ln,.intro .hero .sub,.intro .hero-actions,.intro .hero-foot,.intro .hero-mark{opacity:0}
+.intro-go .nav .wm-text{animation:intro-in .6s .05s cubic-bezier(.33,1,.68,1) both}
+.intro-go .nav-right{animation:intro-in .7s .3s cubic-bezier(.33,1,.68,1) both}
+.intro-go .hero-mark{animation:intro-mark 1.4s .2s cubic-bezier(.33,1,.68,1) both}
+.intro-go .hero .eyebrow{--rise:14px;animation:intro-up .7s .1s cubic-bezier(.33,1,.68,1) both}
+.intro-go .hero h1 .ln{--rise:30px;animation:intro-up .8s .18s cubic-bezier(.33,1,.68,1) both}
+.intro-go .hero h1 .ln + .ln{animation-delay:.28s}
+.intro-go .hero .sub{--rise:16px;animation:intro-up .7s .55s cubic-bezier(.33,1,.68,1) both}
+.intro-go .hero-actions{--rise:14px;animation:intro-up .7s .75s cubic-bezier(.33,1,.68,1) both}
+.intro-go .hero-foot{animation:intro-in .7s .95s cubic-bezier(.33,1,.68,1) both}
 @keyframes intro-in{from{opacity:0}to{opacity:1}}
 @keyframes intro-up{from{opacity:0;transform:translateY(var(--rise))}to{opacity:1;transform:none}}
+@keyframes intro-mark{from{opacity:0}to{opacity:var(--mo)}}
 
 /* ---------- statement ---------- */
 .statement{padding:150px 0 120px}
@@ -121,19 +131,19 @@ img,svg,canvas{display:block;max-width:100%}
 /* product tiles */
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-bottom:140px}
 .tile{display:block;position:relative}
-.tile-art{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:5/4;display:flex;padding:44px 44px 0;transition:transform .5s var(--ease)}
+.tile-art{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:5/4;display:flex;padding:44px 44px 0;transition:transform .5s var(--ease)}
 /* the sample screen fills the tile and runs off its bottom edge, like a cropped screenshot */
 .tile-card{width:100%;zoom:1.05;border-radius:16px 16px 0 0;border-bottom:0;overflow:hidden}
 .tile-card .stat .v{white-space:nowrap}
 @media (min-width:1200px){.tile-card{zoom:1.25}}
 .tile.bh .tile-card{background:#fff;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
 .tile:hover .tile-art{transform:translateY(-4px)}
-.tile.bt .tile-art{background:linear-gradient(160deg,#F5F7FB 0%,#E9EEF7 100%)}
-.tile.bh .tile-art{background:radial-gradient(120% 90% at 80% 0%,#0B3A78 0%,#03183A 55%,#020F26 100%)}
+.tile.bt .tile-art{background:var(--line-2)}
+.tile.bh .tile-art{background:var(--night)}
 .tile-meta{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:22px 4px 0}
 .tile-meta h3{font-size:22px;font-weight:600;letter-spacing:-.02em}
 .tile-meta p{color:var(--ink-2);font-size:15px;margin-top:4px;max-width:40ch}
-.tile-meta .arrow{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .2s,border-color .2s,color .2s}
+.tile-meta .arrow{flex:none;width:44px;height:44px;border-radius:5px;border:1px solid var(--line);display:grid;place-items:center;transition:background .2s,border-color .2s,color .2s}
 .tile:hover .arrow{background:var(--ink);border-color:var(--ink);color:#fff}
 .arrow svg{width:16px;height:16px}
 
@@ -157,7 +167,7 @@ img,svg,canvas{display:block;max-width:100%}
 
 /* BharatTruck showcase */
 .bt-sec{background:#fff;border-top:1px solid var(--line)}
-.shell{border:1px solid #E5E7EB;border-radius:20px;overflow:hidden;background:#F9FAFB;display:grid;grid-template-columns:220px 1fr;box-shadow:0 40px 80px -40px rgba(15,23,42,.22),0 0 0 6px #F5F5F4}
+.shell{border:1px solid #E5E7EB;border-radius:10px;overflow:hidden;background:#F9FAFB;display:grid;grid-template-columns:220px 1fr;box-shadow:0 40px 80px -40px rgba(15,23,42,.22),0 0 0 6px var(--line-2)}
 .rail{background:#fff;border-right:1px solid #E5E7EB;padding:18px 12px;font-size:13.5px}
 .rail-brand{display:flex;align-items:center;gap:9px;font-weight:700;padding:2px 8px 18px;border-bottom:1px solid #F3F4F6;margin-bottom:12px;font-size:14px}
 .rail-brand svg{width:26px;height:26px}
@@ -252,22 +262,22 @@ img,svg,canvas{display:block;max-width:100%}
 .persona li.ai b::after{content:"AI";margin-left:8px;font-size:10px;font-weight:600;letter-spacing:.06em;color:var(--bt);border:1px solid #BFDBFE;background:var(--bt-50);padding:1px 6px;border-radius:99px;vertical-align:2px}
 
 /* photo band */
-.band{position:relative;color:#fff;overflow:hidden;background:radial-gradient(90% 120% at 85% 110%,rgba(245,158,11,.28) 0%,rgba(245,158,11,0) 55%),#0B0B0C;padding:150px 0}
+.band{position:relative;color:var(--ink);overflow:hidden;background:#F2F4F7;border-top:1px solid var(--line);padding:150px 0}
 .band .wrap{position:relative;z-index:2;width:100%}
 .band blockquote{font-size:clamp(30px,4.2vw,58px);font-weight:500;letter-spacing:-.035em;line-height:1.05;max-width:20ch}
 .band-top{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-.band-kicker{font-family:var(--mono);font-size:13px;color:#A1A1AA;margin-bottom:22px}
-/* the dot field: scattered points get measured, thinned out and locked to a grid as the band scrolls past */
+.band-kicker{font-family:var(--mono);font-size:13px;color:var(--ink-3);margin-bottom:22px}
+/* the module field: scattered squares get measured, thinned out and locked to a grid as the band scrolls past */
 #field{width:100%;height:340px}
-.steps4{display:grid;grid-template-columns:repeat(4,1fr);margin-top:72px;border-top:1px solid #2A2A2D}
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);margin-top:72px;border-top:1px solid var(--line)}
 .steps4 > div{padding:28px 28px 0 0}
-.steps4 > div:not(:first-child){padding-left:28px;border-left:1px solid #2A2A2D}
-.steps4 .n{display:block;font-size:clamp(44px,5vw,64px);font-weight:500;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;color:#3F3F46;margin-bottom:22px;transition:color .4s}
-.steps4 .on .n{color:#fff}
+.steps4 > div:not(:first-child){padding-left:28px;border-left:1px solid var(--line)}
+.steps4 .n{display:block;font-size:clamp(44px,5vw,64px);font-weight:500;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;color:#B4BFCD;margin-bottom:22px;transition:color .4s}
+.steps4 .on .n{color:var(--ink)}
 .steps4 b{display:block;font-size:24px;font-weight:600;letter-spacing:-.03em;margin-bottom:12px}
-.steps4 p{color:#A1A1AA;font-size:15px;line-height:1.55}
-@media (max-width:900px){.steps4{grid-template-columns:1fr 1fr}.steps4 > div:nth-child(3){padding-left:0;border-left:0}.steps4 > div:nth-child(n+3){border-top:1px solid #2A2A2D;margin-top:28px}}
-@media (max-width:560px){.steps4{grid-template-columns:1fr}.steps4 > div,.steps4 > div:not(:first-child){padding:24px 0;border-left:0}.steps4 > div + div{border-top:1px solid #2A2A2D;margin-top:0}}
+.steps4 p{color:var(--ink-2);font-size:15px;line-height:1.55}
+@media (max-width:900px){.steps4{grid-template-columns:1fr 1fr}.steps4 > div:nth-child(3){padding-left:0;border-left:0}.steps4 > div:nth-child(n+3){border-top:1px solid var(--line);margin-top:28px}}
+@media (max-width:560px){.steps4{grid-template-columns:1fr}.steps4 > div,.steps4 > div:not(:first-child){padding:24px 0;border-left:0}.steps4 > div + div{border-top:1px solid var(--line);margin-top:0}}
 .band cite{display:block;margin-top:18px;font-style:normal;color:rgba(255,255,255,.75);font-size:15px}
 .band cite span{font-family:"Noto Sans Devanagari",var(--sans)}
 
@@ -278,7 +288,7 @@ img,svg,canvas{display:block;max-width:100%}
 .bh-sec .p-brand{color:#fff}
 .bh-show{position:relative;display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:end}
 .bahi-ui{font-family:"Plus Jakarta Sans",var(--sans);color:var(--ink-bahi)}
-.ledger{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 50px 100px -40px rgba(0,0,0,.6)}
+.ledger{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 50px 100px -40px rgba(0,0,0,.6)}
 .ledger-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 24px;border-bottom:1px solid #E2E8F0;flex-wrap:wrap}
 .ledger-top h4{font-family:"Outfit",var(--sans);font-size:19px;font-weight:700;letter-spacing:-.02em}
 .ledger-top small{display:block;font-size:12px;color:#64748B;font-weight:500;margin-top:2px}
@@ -330,7 +340,7 @@ img,svg,canvas{display:block;max-width:100%}
 .together{padding:150px 0}
 .together .p-head{margin-bottom:64px}
 .flow{display:grid;grid-template-columns:1fr 190px 1fr;align-items:center}
-.flow-card{border:1px solid var(--line);background:#fff;border-radius:20px;padding:24px;box-shadow:0 30px 60px -40px rgba(0,0,0,.18)}
+.flow-card{border:1px solid var(--line);background:#fff;border-radius:8px;padding:24px;box-shadow:0 30px 60px -40px rgba(0,0,0,.18)}
 .flow-card .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
 .flow-card .who{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14.5px}
 .flow-card .who svg{width:26px;height:26px}
@@ -340,7 +350,7 @@ img,svg,canvas{display:block;max-width:100%}
 .flow-card .rows div b{color:var(--ink);font-weight:500}
 .flow-mid{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
 .flow-mid .line{position:absolute;left:0;right:0;top:50%;height:1px;background:repeating-linear-gradient(90deg,var(--ink-3) 0 6px,transparent 6px 12px)}
-.flow-mid .pill{position:relative;z-index:1;background:var(--ink);color:#fff;font-size:13px;font-weight:500;padding:9px 14px;border-radius:99px;white-space:nowrap}
+.flow-mid .pill{position:relative;z-index:1;background:var(--ink);color:#fff;font-size:13px;font-weight:500;padding:9px 14px;border-radius:5px;white-space:nowrap}
 .flow-mid .back{position:relative;z-index:1;font-family:var(--mono);font-size:11px;color:var(--ink-3);background:var(--bg);padding:2px 6px;text-align:center;line-height:1.5}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:72px}
 .facts div{border-top:1px solid var(--ink);padding-top:18px}
@@ -357,11 +367,24 @@ img,svg,canvas{display:block;max-width:100%}
 .contact-grid small{display:block;font-family:var(--mono);font-size:12px;color:var(--night-ink);margin-bottom:10px}
 .contact-grid .v{font-size:clamp(18px,1.8vw,24px);font-weight:500;letter-spacing:-.02em;overflow-wrap:anywhere}
 .contact-grid a .v{transition:color .2s;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em;text-decoration-color:rgba(255,255,255,.4)}
-.contact-grid a:hover .v{color:#FCD34D}
+.contact-grid a:hover .v{text-decoration-color:#fff}
 footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px 0 36px;border-top:1px solid var(--night-line);font-size:13.5px;color:var(--night-ink)}
 footer nav{display:flex;gap:24px}
 footer a:hover{color:#fff}
 
+
+/* ---------- brand type ---------- */
+/* Jost for display type; it wants far less negative tracking than the face it replaces */
+.hero h1,.statement p,.tile-meta h3,.p-head h2,.p-brand,.who-tabs button,.persona h3,.band blockquote,.steps4 .n,.steps4 b,.facts b,.contact h2,.contact-grid .v{font-family:var(--display)}
+.statement p,.p-head h2,.band blockquote,.contact h2{letter-spacing:-.02em}
+.tile-meta h3,.who-tabs button,.persona h3,.steps4 b,.steps4 .n,.contact-grid .v{letter-spacing:-.01em}
+.p-head h2{line-height:1.06}
+.contact h2{line-height:1.02}
+.shell,.tile.bt .tile-card,.flow-card{font-family:var(--app)}
+@media (max-width:900px){
+  .hero-copy{max-width:none}
+  .hero-mark{--mo:.09;height:220px;right:-70px;top:auto;bottom:170px;transform:none}
+}
 
 /* ---------- responsive ---------- */
 @media (max-width:1060px){
@@ -400,7 +423,7 @@ footer a:hover{color:#fff}
   .wrap{padding:0 16px}
   .nav-links a:not(.nav-cta){display:none}
   .nav-menu{display:block}
-  .hero-inner{padding-bottom:28px}
+  .hero .hero-inner{padding-bottom:28px}
   .hero-copy{padding:36px 0}
   .hero-foot{grid-template-columns:1fr}
   .hero-foot > *,.hero-foot > *:not(:first-child){padding:14px 0;border-left:0}
@@ -428,19 +451,20 @@ footer a:hover{color:#fff}
 <body>
 <div id="intro" aria-hidden="true"><canvas></canvas></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="e-mark" viewBox="-8 -8 192 120"><g style="fill:var(--m1,#CBD5E1);opacity:var(--m1o,1)"><rect x="0" y="1" width="28" height="28" transform="rotate(-11 14 15)"/><rect x="0" y="39" width="28" height="28" transform="rotate(9 14 53)"/><rect x="0" y="77" width="28" height="28" transform="rotate(-7 14 91)"/></g><g style="fill:var(--m2,#2563EB)"><rect x="38" y="1" width="28" height="28" transform="rotate(8 52 15)"/><rect x="38" y="39" width="28" height="28" transform="rotate(-6 52 53)"/><rect x="38" y="77" width="28" height="28" transform="rotate(5 52 91)"/></g><g style="fill:var(--m3,#081C3A)"><rect x="76" y="0" width="28" height="28"/><rect x="76" y="38" width="28" height="28"/><rect x="76" y="76" width="28" height="28"/><rect x="110" y="0" width="66" height="28"/><rect x="110" y="38" width="58" height="28"/><rect x="110" y="76" width="66" height="28"/></g></symbol>
   <symbol id="bt-logo" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#2563eb"/><g fill="#fff"><rect x="96" y="196" width="200" height="120" rx="14"/><path d="M296 236h64l52 56v24h-116z"/><circle cx="168" cy="340" r="34" fill="#1e3a8a"/><circle cx="168" cy="340" r="16"/><circle cx="360" cy="340" r="34" fill="#1e3a8a"/><circle cx="360" cy="340" r="16"/></g></symbol>
   <symbol id="bahi-logo" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#0EA673"/><path d="M10 9h11a3 3 0 0 1 3 3v13H13a3 3 0 0 1-3-3z" fill="none" stroke="#fff" stroke-width="2"/><path d="M14 14h6M14 18h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></symbol>
 </svg>
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="wordmark" href="#top" aria-label="Entropy LLP">Entropy<span>LLP</span></a>
+    <a class="wordmark" href="#top" aria-label="Entropy LLP"><svg class="mark" viewBox="-8 -8 192 120" aria-hidden="true"><use href="#e-mark"/></svg><span class="wm-text">Entropy<span>LLP</span></span></a>
     <div class="nav-right">
       <nav class="nav-links" aria-label="Primary">
         <a href="#bharattruck">BharatTruck</a>
         <a href="#bahi">Bahi</a>
         <a href="#together">How they connect</a>
-        <a class="nav-cta" href="#contact">Contact</a>
+        <a class="nav-cta" href="#contact">Talk to us</a>
       </nav>
       <details class="nav-menu" id="navMenu">
         <summary class="swap" aria-label="Menu">
@@ -460,13 +484,15 @@ footer a:hover{color:#fff}
 <main id="top">
 <!-- HERO -->
 <section class="hero">
+  <svg class="hero-mark" viewBox="-8 -8 192 120" aria-hidden="true"><use href="#e-mark"/></svg>
   <div class="wrap hero-inner">
     <div class="hero-copy">
-    <h1><span class="ln">Measure the randomness</span> <span class="ln">of your business universe.</span></h1>
-    <p class="sub">Operating systems for Indian freight and Indian SMEs. Software that brings order to the paperwork, payments and phone calls that run a business.</p>
+    <p class="eyebrow">Business intelligence &amp; transformation</p>
+    <h1><span class="ln">Turn chaotic operations</span> <span class="ln">into predictable systems.</span></h1>
+    <p class="sub">We measure the uncertainty in your business universe, then reduce it. Operating systems for Indian freight and Indian SMEs.</p>
     <div class="hero-actions">
-      <a class="btn btn-sun" href="#products">See our products <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-      <a class="btn btn-glass" href="#contact">Talk to us</a>
+      <a class="btn btn-primary" href="#contact">Measure your entropy</a>
+      <a class="btn btn-text" href="#products">Explore the platform <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
     </div>
     </div>
     <div class="hero-foot">
@@ -831,7 +857,7 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <h2 class="rv">Let's bring some<br>order to it.</h2>
     <div class="contact-actions">
-      <a class="btn btn-sun" href="https://wa.me/918840307904"><svg class="lead" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5l.9-2.9A5.5 5.5 0 1 1 5.6 12.7z"/></svg>Message us on WhatsApp</a>
+      <a class="btn btn-primary" href="https://wa.me/918840307904"><svg class="lead" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5l.9-2.9A5.5 5.5 0 1 1 5.6 12.7z"/></svg>Message us on WhatsApp</a>
       <a class="btn btn-glass" href="mailto:vertika.shukla@entropyllp.com">Email us</a>
     </div>
     <div class="contact-grid">
@@ -852,15 +878,14 @@ footer a:hover{color:#fff}
 (() => {
   document.documentElement.classList.add('js');
   document.getElementById('yr').textContent = new Date().getFullYear();
-  const nav = document.getElementById('nav'), hero = document.querySelector('.hero');
-  const onScroll = () => nav.classList.toggle('solid', scrollY > hero.offsetHeight - 80);
-  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  const nav = document.getElementById('nav');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // intro: scattered dots are measured, reduced and locked into the name while the count runs to 100; the dots become
-  // the solid wordmark; the night colour rises; the name shrinks into the navigation while the hero comes in under it.
+  // intro: hundreds of small silver squares drift at random, are measured, thinned out and sorted, turning royal blue and
+  // then navy as they lock into the E of the mark and the letters beside it; the pieces close up into the solid logo, the
+  // line is set under it, and the mark travels to the navigation while the navy hero rises under it.
   // Any tap, key or scroll ends it at once, and it gives up if the font is slow, so it never stands between a reader and the page.
   (() => {
-    const root = document.documentElement, box = document.getElementById('intro'), mark = nav.querySelector('.wordmark');
+    const root = document.documentElement, box = document.getElementById('intro'), logo = nav.querySelector('.wordmark .mark');
     if (!root.classList.contains('intro')) return;
     const cv = box.firstElementChild, g = cv.getContext('2d');
     const stops = ['pointerdown', 'keydown', 'wheel', 'touchmove', 'resize'];
@@ -869,8 +894,8 @@ footer a:hover{color:#fff}
       if (over) return; over = true; cancelAnimationFrame(raf);
       stops.forEach(e => removeEventListener(e, skip));
       box.remove();
-      if (skipped) root.classList.remove('intro', 'intro-go');
-      else { root.classList.add('intro-done'); setTimeout(() => root.classList.remove('intro', 'intro-go', 'intro-done'), 2000); }
+      if (skipped) root.classList.remove('intro');
+      else { root.classList.add('intro-go'); setTimeout(() => root.classList.remove('intro', 'intro-go'), 2800); }
     };
     const skip = () => end(true);
     stops.forEach(e => addEventListener(e, skip, {passive:true}));
@@ -878,103 +903,123 @@ footer a:hover{color:#fff}
 
     const clamp = v => v < 0 ? 0 : v > 1 ? 1 : v, part = (t, a, b) => clamp((t - a) / (b - a)), mix = (a, b, t) => a + (b - a) * t;
     const out = t => 1 - Math.pow(1 - clamp(t), 3), inOut = t => { t = clamp(t); return t < .5 ? 8*t*t*t*t : 1 - Math.pow(-2*t + 2, 4) / 2; };
-    const INK = '#0A0A0A', PAPER = '#FAFAF9', NIGHT = '#0B0B0C', SUN = '#F59E0B', LLP = .42, STAGES = ['Measure', 'Reduce', 'Lock in', 'Order'];
+    const SILVER = [203, 213, 225], ROYAL = [37, 99, 235], NAVY = [8, 28, 58], WHITE = [255, 255, 255], INK = '#081C3A';
+    const blend = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t), rgb = c => 'rgb(' + c.map(Math.round).join(',') + ')';
+    const STAGES = ['CHAOS', 'ANALYSIS', 'ORDER'];
+    // the mark in its own units: x, y, width, resting tilt in degrees, column (0 silver, 1 royal, 2 navy squares, 3 navy bars)
+    const MARK = [[0,1,28,-11,0],[0,39,28,9,0],[0,77,28,-7,0],[38,1,28,8,1],[38,39,28,-6,1],[38,77,28,5,1],[76,0,28,0,2],[76,38,28,0,2],[76,76,28,0,2],[110,0,66,0,3],[110,38,58,0,3],[110,76,66,0,3]];
 
     const play = () => {
       const W = innerWidth, H = innerHeight, dpr = Math.min(devicePixelRatio || 1, 2);
       cv.width = W * dpr; cv.height = H * dpr;
-      const FS = Math.min(132, Math.round(W * .164)), TRACK = -.03 * FS, STEP = Math.max(3, Math.round(FS * 7 / 132)), u = STEP / 7;
-      const CX = W / 2, BASE = Math.round(H / 2 + FS * .09), FONT = '600 ' + FS + 'px Geist', native = 'letterSpacing' in g;
-      // text with the wordmark's tracking; browsers without canvas letter-spacing get it one letter at a time
-      const adv = (c, str) => native ? c.measureText(str).width : [...str].reduce((w, ch) => w + c.measureText(ch).width + TRACK, 0);
-      const put = (c, str, x) => { if (native) return c.fillText(str, x, 0); for (const ch of str) { c.fillText(ch, x, 0); x += c.measureText(ch).width + TRACK; } };
-      const setType = c => { c.font = FONT; if (native) c.letterSpacing = TRACK + 'px'; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; };
-      setType(g);
-      const wE = adv(g, 'Entropy'), w = wE + adv(g, 'LLP') - TRACK, x0 = Math.round((W - w) / 2);
-      const wordmark = (c, x, y, scale, color, alpha, llp) => {
-        c.save(); c.translate(x, y); c.scale(scale, scale); setType(c); c.fillStyle = color;
-        c.globalAlpha = alpha; put(c, 'Entropy', 0); c.globalAlpha = alpha * llp; put(c, 'LLP', wE);
-        c.restore();
-      };
-      // where the name comes to rest: the left end of the real wordmark's baseline
-      const probe = document.createElement('i'); probe.style.cssText = 'display:inline-block;width:0;height:0';
-      mark.prepend(probe); const pr = probe.getBoundingClientRect(), navX = pr.left, navY = pr.bottom, navFS = parseFloat(getComputedStyle(mark).fontSize); probe.remove();
+      const native = 'letterSpacing' in g;
+      // text with tracking; browsers without canvas letter-spacing get it one letter at a time
+      const type = (c, font, spacing) => { c.font = font; if (native) c.letterSpacing = spacing + 'px'; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; };
+      const width = (c, str, spacing) => native ? c.measureText(str).width : [...str].reduce((w, ch) => w + c.measureText(ch).width + spacing, 0);
+      const put = (c, str, x, y, spacing) => { if (native) return c.fillText(str, x, y); for (const ch of str) { c.fillText(ch, x, y); x += c.measureText(ch).width + spacing; } };
+      // the lockup, in mark units scaled by k0: the E, "ntropy" on its baseline, a small tracked "LLP" at the descender line
+      const k0 = Math.min(.84, W * .86 / 704), fs = 142 * k0;
+      const nameFont = '600 ' + fs + 'px Jost', llpPx = Math.max(9, 22.6 * k0), llpFont = '600 ' + llpPx + 'px Jost';
+      type(g, nameFont, -2 * k0); const nameW = width(g, 'ntropy', -2 * k0);
+      type(g, llpFont, llpPx * .2); const llpW = width(g, 'LLP', llpPx * .2) - llpPx * .2;
+      const llpX = 190 * k0 + nameW + 16 * k0, total = llpX + llpW;
+      const X0 = Math.round((W - total) / 2), Y0 = Math.round((H - 140 * k0 - 44) / 2 - H * .02), base = Y0 + 104 * k0;
+      // where the mark comes to rest: the real one in the navigation
+      const lr = logo.getBoundingClientRect(), kn = lr.height / 120, NX = lr.left + 8 * kn, NY = lr.top + 8 * kn, navH = nav.offsetHeight;
 
-      // the name as dots: one per cell of a regular grid, sized by how much of the cell the letters cover
       let seed = 20260712; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-      const scatter = () => {
-        let sx, sy, n = 0;
-        do { sx = 20 + rnd() * (W - 40); sy = 30 + rnd() * Math.max(60, H - 140); }
-        while (n++ < 20 && Math.abs(sx - CX) < 80 && sy > BASE + FS * .45 && sy < BASE + FS * .85);
-        return {sx, sy};
-      };
-      const o = document.createElement('canvas'); o.width = Math.ceil(w) + STEP * 2; o.height = Math.ceil(FS * 1.45);
+      const loose = Math.max(3.5, 6.4 * Math.sqrt(k0)), DRIFT = [168, 182, 203];                         // side of a square while it is adrift
+      const spot = () => ({sx: 12 + rnd() * (W - 24), sy: 12 + rnd() * Math.max(60, H - 116), sr: (rnd() - .5) * 3, ph: rnd() * 6.28, d: rnd()});
+      const bits = [];
+      const place = (x, y, side, full, tilt, col) => bits.push({...spot(), keep: true, x, y, side, full, tilt, col, del: .7 * clamp((x - X0) / total) + .3 * rnd()});
+      // the mark: every module is a small grid of squares, tilted with it, so the pieces close up into the solid module
+      MARK.forEach(([mx, my, mw, deg, col]) => {
+        const n = Math.round(mw / 7), cw = mw / n, a = deg * Math.PI / 180, cos = Math.cos(a), sin = Math.sin(a);
+        for (let j = 0; j < 4; j++) for (let i = 0; i < n; i++) {
+          const lx = (i + .5) * cw - mw / 2, ly = (j + .5) * 7 - 14;
+          place(X0 + (mx + mw / 2 + lx * cos - ly * sin) * k0, Y0 + (my + 14 + lx * sin + ly * cos) * k0, 5.4 * k0, [cw * k0, 7 * k0], a, col);
+        }
+      });
+      // the letters: one square per cell of a regular grid, sized by how much of the cell the letter covers
+      const cell = Math.max(3, Math.round(7 * k0)), up = Math.ceil(fs);
+      const o = document.createElement('canvas'); o.width = Math.ceil(nameW) + cell * 2; o.height = Math.ceil(fs * 1.45);
       const oc = o.getContext('2d', {willReadFrequently:true});
-      wordmark(oc, STEP, FS, 1, '#000', 1, 1);
-      const px = oc.getImageData(0, 0, o.width, o.height).data, dots = [];
-      for (let y = 0; y + STEP <= o.height; y += STEP) for (let x = 0; x + STEP <= o.width; x += STEP) {
+      type(oc, nameFont, -2 * k0); oc.fillStyle = '#000'; put(oc, 'ntropy', cell, up, -2 * k0);
+      const px = oc.getImageData(0, 0, o.width, o.height).data;
+      for (let y = 0; y + cell <= o.height; y += cell) for (let x = 0; x + cell <= o.width; x += cell) {
         let sum = 0;
-        for (let j = 0; j < STEP; j++) for (let i = 0; i < STEP; i++) sum += px[((y + j) * o.width + x + i) * 4 + 3];
-        const cov = sum / (255 * STEP * STEP);
-        if (cov < .24) continue;
-        const gx = x0 - STEP + x + STEP / 2, gy = BASE - FS + y + STEP / 2;
-        dots.push({...scatter(), d: rnd(), keep: true, gx, gy, gr: 3 * u * Math.sqrt(cov), del: .68 * (gx - x0) / w + .32 * rnd(), quiet: gx > x0 + wE - 2});
+        for (let j = 0; j < cell; j++) for (let i = 0; i < cell; i++) sum += px[((y + j) * o.width + x + i) * 4 + 3];
+        const cov = sum / (255 * cell * cell);
+        if (cov >= .24) place(X0 + 190 * k0 - cell + x + cell / 2, base - up + y + cell / 2, cell * .8 * Math.sqrt(cov), null, 0, 2);
       }
-      const kept = dots.length, r0 = Math.max(1.4, 2.2 * Math.sqrt(u));
-      for (let i = W < 700 ? 60 : 110; i--;) dots.push({...scatter(), d: rnd(), keep: false});
-      // the one amber dot: the end of the arm of the "r"
-      const tx = x0 + adv(g, 'Entr') - FS * .045, ty = BASE - FS * .5; let accent = -1, best = 1e9;
-      for (let i = 0; i < kept; i++) { const q = (dots[i].gx - tx) ** 2 + (dots[i].gy - ty) ** 2; if (q < best) { best = q; accent = i; } }
-
-      const label = (str, y, font, color, alpha, spacing) => {
-        g.globalAlpha = alpha; g.font = font; g.fillStyle = color; g.textAlign = 'center'; if (native) g.letterSpacing = spacing;
-        g.fillText(str, CX, y); g.globalAlpha = 1;
+      for (let i = W < 700 ? 70 : 140; i--;) bits.push({...spot(), keep: false});
+      // the dotted paper of the brand sheet
+      const tile = document.createElement('canvas'); tile.width = tile.height = Math.round(24 * dpr);
+      const tg = tile.getContext('2d'); tg.fillStyle = '#D5DAE2'; tg.beginPath(); tg.arc(tile.width / 2, tile.height / 2, 1.4 * dpr, 0, 6.2832); tg.fill();
+      const paper = g.createPattern(tile, 'repeat');
+      const square = (x, y, w, h, rot, color, a) => {
+        const c = Math.cos(rot) * dpr, n = Math.sin(rot) * dpr;
+        g.setTransform(c, n, -n, c, x * dpr, y * dpr); g.globalAlpha = a; g.fillStyle = color; g.fillRect(-w / 2, -h / 2, w, h);
       };
-      let cleared = false;
+
       const draw = t => {
+        // how much of the uncertainty is gone: quick start, a pause while things lock, then done
+        const p = t < .5 ? 0 : t < 1.4 ? .42 * out(part(t, .5, 1.4)) : t < 2.5 ? .42 + .58 * inOut(part(t, 1.4, 2.5)) : 1;
+        const stage = t < 1.15 ? 0 : t < 2.4 ? 1 : 2;
+        const measure = part(t, .5, 1.1), reduce = part(t, 1.0, 1.6), lock = part(t, 1.2, 2.45);
+        const close = out(part(t, 2.45, 2.8));                                  // the pieces grow until each module is solid
+        const solid = out(part(t, 2.5, 2.85)), bitsOut = 1 - part(t, 2.65, 2.95); // the letters turn solid as their squares fade
+        const llp = out(part(t, 2.7, 3.1)), line = out(part(t, 2.8, 3.25));
+        const leave = part(t, 3.3, 3.6);                                        // the name, the line, the count and the paper fade
+        const go = inOut(part(t, 3.35, 4.0));                                   // the mark travels to the navigation
+        const rise = inOut(part(t, 3.6, 4.15)), wipeY = H - (H - navH) * rise;  // the navy hero rises to the navigation's edge
+        g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1;
+        g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height);
+        if (leave < 1) { g.globalAlpha = 1 - leave; g.fillStyle = paper; g.fillRect(0, 0, cv.width, cv.height); g.globalAlpha = 1; }
         g.setTransform(dpr, 0, 0, dpr, 0, 0);
-        // count: uneven on purpose, like real loading — quick start, a pause while things lock, then done
-        const p = t < .55 ? 0 : t < 1.5 ? .46 * out(part(t, .55, 1.5)) : t < 2.45 ? .46 + .54 * inOut(part(t, 1.5, 2.45)) : 1;
-        const measure = part(t, .55, 1.1), reduce = part(t, 1.0, 1.5), lock = part(t, 1.35, 2.45);
-        const stage = t < 1.0 ? 0 : t < 1.4 ? 1 : t < 2.42 ? 2 : 3;
-        const solid = out(part(t, 2.45, 2.85));                       // the dots resolve into the solid wordmark
-        const rise = inOut(part(t, 2.95, 3.5)), wipeY = H - H * rise;  // the night colour rises from the bottom
-        const go = inOut(part(t, 3.45, 4.25));                        // the name travels to the navigation
-        if (rise >= 1) {                                              // the real hero is the same colour: let it show through
-          if (!cleared) { cleared = true; box.classList.add('clear'); root.classList.add('intro-go'); }
-          g.clearRect(0, 0, W, H);
-        } else {
-          g.fillStyle = PAPER; g.fillRect(0, 0, W, H);
-          if (rise > 0) { g.fillStyle = NIGHT; g.fillRect(0, wipeY, W, H - wipeY); }
-        }
-        const dotOut = 1 - part(t, 2.6, 2.92), sun = out(part(t, 2.3, 2.6));
-        if (dotOut > 0) dots.forEach((d, i) => {
-          const born = out(part(t, .15 + d.d * .5, .65 + d.d * .5)), lit = out((measure - d.d * .6) / .4);
-          let x = d.sx, y = d.sy, a = born * (.22 + .78 * lit), r = r0;
-          if (!d.keep) { const gone = out((reduce - d.d * .5) / .5); a *= 1 - gone; r *= 1 - .6 * gone; }
+        if (rise > 0) { g.fillStyle = INK; g.fillRect(0, wipeY, W, H - wipeY); }
+
+        if (t < 2.95) bits.forEach(b => {
+          const lit = out((measure - b.d * .6) / .4);
+          let a = out(part(t, .1 + b.d * .5, .6 + b.d * .5)) * (.3 + .7 * lit), w = loose, h = loose, c = DRIFT;
+          let x = b.sx + Math.sin(t * .9 + b.ph) * 7, y = b.sy + Math.cos(t * .8 + b.ph) * 7, rot = b.sr + Math.sin(t * .7 + b.ph) * .3;   // adrift
+          if (!b.keep) { const gone = out((reduce - b.d * .5) / .5); a *= 1 - gone; w = h = loose * (1 - .5 * gone); }
           else {
-            const k = inOut((lock - d.del * .52) / .48);
-            x = mix(x, d.gx, k); y = mix(y, d.gy, k); r = mix(r, d.gr, k);
-            if (d.quiet) a *= mix(1, LLP + .1, k);
-            if (i === accent) { r += 2.2 * u * sun; a = Math.max(a, sun); }
-            else r *= 1 - .35 * solid;                                // pull in so no dot pokes past the solid letters
+            const q = inOut((lock - b.del * .55) / .45);                         // sorted from left to right
+            x = mix(x, b.x, q); y = mix(y, b.y, q); rot = mix(rot, b.tilt, q);
+            if (b.full) { w = mix(mix(loose, b.side, q), b.full[0], close); h = mix(mix(loose, b.side, q), b.full[1], close); if (t >= 2.85) return; }
+            else { w = h = mix(loose, b.side, q); a *= bitsOut; }
+            c = b.col === 0 ? blend(DRIFT, SILVER, q) : b.col === 1 ? blend(DRIFT, ROYAL, part(q, .15, .7)) : blend(blend(DRIFT, ROYAL, part(q, .1, .5)), NAVY, part(q, .6, 1));
           }
-          a *= dotOut;
-          if (a < .01) return;
-          g.globalAlpha = a; g.fillStyle = i === accent && sun > .4 ? SUN : INK;
-          g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill();
+          if (a >= .01) square(x, y, w, h, rot, rgb(c), a);
         });
-        g.globalAlpha = 1;
-        if (solid > 0) {                                              // ink above the rising line, white below it
-          const sc = mix(1, navFS / FS, go), x = mix(x0, navX, go), y = mix(BASE, navY, go);
-          if (rise < 1) { g.save(); g.beginPath(); g.rect(0, 0, W, wipeY); g.clip(); wordmark(g, x, y, sc, INK, solid, LLP); g.restore(); }
-          if (rise > 0) { g.save(); g.beginPath(); g.rect(0, wipeY, W, H - wipeY); g.clip(); wordmark(g, x, y, sc, '#fff', solid, mix(LLP, .6, go)); g.restore(); }
+        g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalAlpha = 1;
+
+        if (t >= 2.85) {                                                        // the solid mark: on white above the rising edge, on navy below it
+          const k = mix(k0, kn, go), ox = mix(X0, NX, go), oy = mix(Y0, NY, go);
+          const mark = onNavy => MARK.forEach(([mx, my, mw, deg, col]) =>
+            square(ox + (mx + mw / 2) * k, oy + (my + 14) * k, mw * k, 28 * k, deg * Math.PI / 180, rgb(col === 0 ? SILVER : col === 1 ? ROYAL : onNavy ? WHITE : NAVY), onNavy && col === 0 ? .5 : 1));
+          g.save(); g.beginPath(); g.rect(0, 0, W, wipeY); g.clip(); mark(false); g.restore();
+          if (rise > 0) { g.save(); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.beginPath(); g.rect(0, wipeY, W, H - wipeY); g.clip(); mark(true); g.restore(); }
+          g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalAlpha = 1;
         }
-        const ui = out(part(t, .5, .9)) * (1 - part(t, 2.75, 2.95));
+        if (leave >= 1) return;
+        const fade = 1 - leave;
+        if (solid > 0) { g.globalAlpha = solid * fade; g.fillStyle = INK; type(g, nameFont, -2 * k0); put(g, 'ntropy', X0 + 190 * k0, base, -2 * k0); }
+        if (llp > 0) { g.globalAlpha = llp * fade; g.fillStyle = rgb(ROYAL); type(g, llpFont, llpPx * .2); put(g, 'LLP', X0 + llpX, base + 27.6 * k0, llpPx * .2); }
+        if (line > 0) {                                                         // the line under the name, between two rules
+          const y = Y0 + 140 * k0 + 36; type(g, '500 15px Jost', .3); g.textAlign = 'center';
+          const half = g.measureText('Uncertainty, quantified').width / 2 + 14;
+          g.globalAlpha = line * fade; g.fillStyle = '#4D5B70'; g.fillText('Uncertainty, quantified', W / 2, y);
+          g.fillStyle = rgb(SILVER); g.fillRect(W / 2 - half - 34 * line, y - 5.5, 34 * line, 1); g.fillRect(W / 2 + half, y - 5.5, 34 * line, 1);
+        }
+        const ui = out(part(t, .4, .8)) * fade;
         if (ui > 0) {
-          label(STAGES[stage], BASE + Math.max(44, FS * .68), '500 13px Geist', INK, ui, '0px');
-          label(String(Math.round(p * 100)).padStart(3, '0'), H - 54, '500 13px "Geist Mono", ui-monospace, monospace', '#525252', ui, '1px');
+          type(g, '500 11px "Geist Mono", ui-monospace, monospace', 1.8); g.textAlign = 'center'; g.globalAlpha = ui;
+          g.fillStyle = '#6B7A90'; g.fillText(STAGES[stage], W / 2, H - 66);
+          g.fillStyle = INK; g.fillText('UNCERTAINTY ' + String(Math.round((1 - p) * 100)).padStart(3, '0') + '%', W / 2, H - 44);
         }
+        g.globalAlpha = 1;
       };
       // time only advances while frames are being drawn, so a tab opened in the background plays from the start
       let t = 0, last = 0;
@@ -982,12 +1027,12 @@ footer a:hover{color:#fff}
         if (over) return;
         if (last) t += Math.min((now - last) / 1000, .1); last = now;
         draw(t);
-        if (t >= 4.25) return end(false);
+        if (t >= 4.15) return end(false);
         raf = requestAnimationFrame(frame);
       };
       raf = requestAnimationFrame(frame);
     };
-    const fonts = Promise.all([document.fonts.load('600 100px Geist'), document.fonts.load('500 13px Geist'), document.fonts.load('500 13px "Geist Mono"')]).then(f => f[0].length > 0, () => false);
+    const fonts = Promise.all([document.fonts.load('600 100px Jost'), document.fonts.load('500 15px Jost'), document.fonts.load('500 11px "Geist Mono"')]).then(f => f[0].length > 0, () => false);
     Promise.race([fonts, new Promise(r => setTimeout(r, 1500, false))]).then(ok => { if (!over) ok ? play() : end(true); });
   })();
   // phone menu: close after choosing a link, on Escape, or on a tap outside
@@ -1031,33 +1076,37 @@ footer a:hover{color:#fff}
     });
   });
   document.querySelector('.who-tabs').hidden = false; pick(0);
-  // dot field: scattered points are measured (they light up), reduced (the noise drops out), locked to a grid, and left in order.
+  // module field: scattered silver squares are measured (they light up), reduced (the noise drops out) and locked to a grid,
+  // turning royal on the way and navy once in order: the same left-to-right story as the mark.
   // Progress follows the scroll, so it only moves when the reader does; with reduced motion it is drawn once, in order.
   const field = document.getElementById('field'), ctx = field.getContext && field.getContext('2d');
   if (ctx) {
     const band = field.closest('.band'), stepEls = [...band.querySelectorAll('.steps4 > div')];
-    const COLS = 14, ROWS = 8, KEEP = COLS * ROWS, NOISE = 80, ACCENT = COLS * 2 + 10;
+    const COLS = 10, ROWS = 6, KEEP = COLS * ROWS, NOISE = 34, SILVER = [203, 213, 225], ROYAL = [37, 99, 235], NAVY = [8, 28, 58];
     let seed = 20260712; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-    const dots = Array.from({length: KEEP + NOISE}, (_, i) => ({x: rnd(), y: rnd(), d: rnd(), keep: i < KEEP, c: i % COLS, r: Math.floor(i / COLS)}));
+    const mods = Array.from({length: KEEP + NOISE}, (_, i) => ({x: rnd(), y: rnd(), d: rnd(), a: (rnd() - .5) * 1.6, keep: i < KEEP, c: i % COLS, r: Math.floor(i / COLS)}));
     const clamp = t => t < 0 ? 0 : t > 1 ? 1 : t, ease = t => 1 - Math.pow(1 - clamp(t), 3), part = (v, a, b) => clamp((v - a) / (b - a));
+    const blend = (a, b, t) => 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * clamp(t))).join(',') + ')';
     let w = 0, h = 0, shown = -1;
     const draw = v => {
       shown = v;
       ctx.clearRect(0, 0, w, h);
       const measure = part(v, 0, .26), reduce = part(v, .26, .5), lock = part(v, .5, .82), order = part(v, .82, 1);
-      const gap = Math.min(w / (COLS + 1), h / (ROWS + 1)), ox = (w - gap * (COLS - 1)) / 2, oy = (h - gap * (ROWS - 1)) / 2;
-      dots.forEach((d, i) => {
-        const lit = ease((measure - d.d * .6) / .4);
-        let x = 8 + d.x * (w - 16), y = 8 + d.y * (h - 16), a = .16 + .6 * lit, r = 2.2, sun = 0;
-        if (!d.keep) { const gone = ease((reduce - d.d * .5) / .5); a *= 1 - gone; r *= 1 - .6 * gone; }
+      const gap = Math.min(w / (COLS + .4), h / (ROWS + .4)), ox = (w - gap * (COLS - 1)) / 2, oy = (h - gap * (ROWS - 1)) / 2, small = gap * .34, big = gap * .72;
+      mods.forEach(m => {
+        const lit = ease((measure - m.d * .6) / .4);
+        let x = small + m.x * (w - small * 2), y = small + m.y * (h - small * 2), a = .4 + .6 * lit, s = small, rot = m.a, col = blend(SILVER, SILVER, 0);
+        if (!m.keep) { const gone = ease((reduce - m.d * .5) / .5); a *= 1 - gone; s *= 1 - .5 * gone; }
         else {
-          const t = ease((lock - d.d * .45) / .55);
-          x += (ox + d.c * gap - x) * t; y += (oy + d.r * gap - y) * t;
-          if (i === ACCENT) { sun = ease(order); r += 2.2 * sun; a += (1 - a) * sun; }
+          const t = ease((lock - m.c / COLS * .35 - m.d * .1) / .55);
+          x += (ox + m.c * gap - x) * t; y += (oy + m.r * gap - y) * t; s += (big - s) * t;
+          // like the mark: the first columns stay silver and a little loose, the next stay royal, the rest resolve to navy
+          const rest = m.c < 2 ? .17 : m.c < 4 ? .1 : 0;
+          rot = m.a * (1 - t) + (m.a > 0 ? rest : -rest) * t;
+          if (m.c >= 2) col = m.c < 4 ? blend(SILVER, ROYAL, t * 1.4) : order > 0 ? blend(ROYAL, NAVY, ease(order * 1.5 - (m.c - 4) / COLS)) : blend(SILVER, ROYAL, t * 1.4);
         }
         if (a < .01) return;
-        ctx.globalAlpha = a; ctx.fillStyle = sun > .5 ? '#F59E0B' : '#fff';
-        ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
+        ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.globalAlpha = a; ctx.fillStyle = col; ctx.fillRect(-s / 2, -s / 2, s, s); ctx.restore();
       });
       const stage = v < .26 ? 0 : v < .5 ? 1 : v < .82 ? 2 : 3;
       stepEls.forEach((el, i) => el.classList.toggle('on', i <= stage));
