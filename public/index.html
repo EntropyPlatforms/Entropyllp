@@ -20,6 +20,8 @@ try{if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d
   --night:#081C3A; --night-line:rgba(203,213,225,.18); --night-ink:#CBD5E1;
   /* Entropy: silver = chaos, royal = analysis, navy = order. No gradients. */
   --royal:#2563EB; --royal-700:#1D4ED8; --silver:#CBD5E1;
+  /* navy = Entropy speaking, paper = a product's room, white = the pages between; samples sit on the dotted sheet */
+  --paper:#ECEFF3; --dot:#D5DAE2; --lift:0 1px 2px rgba(8,28,58,.06),0 22px 44px -30px rgba(8,28,58,.35);
   /* BharatTruck (bt-app) */
   --bt:#2563EB; --bt-700:#1D4ED8; --bt-50:#EFF6FF; --bt-900:#1E3A8A;
   /* Bahi (Maapan/dukaan tokens) */
@@ -53,13 +55,20 @@ img,svg,canvas{display:block;max-width:100%}
 .nav-links a:hover{color:var(--ink)}
 .nav-links a.nav-cta{padding:10px 16px;border-radius:5px;background:var(--royal);color:#fff;font-weight:600}
 @media (hover:hover){.nav-links a.nav-cta:hover{background:var(--royal-700)}}
+/* offered only while the reader is inside the BharatTruck section (script sets hidden and .at-bt) */
+.nav-links a.nav-go{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border:1px solid var(--line);border-radius:5px;color:var(--ink);font-weight:600;animation:intro-in .3s both}
+@media (hover:hover){.nav-links a.nav-go:hover{border-color:var(--ink)}}
+@media (max-width:900px){.nav.at-bt .nav-links a[href="#together"]{display:none}}
+.ext{width:13px;height:13px;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .nav-right{display:flex;align-items:center;gap:10px}
 /* phone menu: the three section links, behind a native <details> so it works without script */
 .nav-menu{display:none;position:relative}
 .nav-menu summary{list-style:none;width:44px;height:44px;border-radius:5px;border:1px solid var(--line);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .nav-menu summary::-webkit-details-marker{display:none}
 .nav-menu nav{position:absolute;right:0;top:calc(100% + 10px);min-width:220px;padding:6px;display:grid;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 24px 48px -20px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.06)}
-.nav-menu nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:5px;font-size:15px;font-weight:500}
+.nav-menu nav a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 14px;border-radius:5px;font-size:15px;font-weight:500}
+.nav-menu nav a.out{margin-top:6px;border-top:1px solid var(--line);border-radius:0 0 5px 5px;color:var(--royal-700)}
 .nav-menu nav a:active{background:var(--line-2)}
 @media (hover:hover){.nav-menu nav a:hover{background:var(--line-2)}}
 /* two icons in one slot, cross-faded when the state flips (menu/close, pause/play) */
@@ -88,6 +97,9 @@ img,svg,canvas{display:block;max-width:100%}
 @media (hover:hover){.btn-primary:hover{background:var(--royal-700)}}
 .btn-glass{color:#fff;border:1px solid rgba(203,213,225,.4)}
 @media (hover:hover){.btn-glass:hover{border-color:#fff}}
+.btn-line{color:var(--ink);border:1px solid var(--ink)}
+@media (hover:hover){.btn-line:hover{background:var(--ink);color:#fff}}
+.btn .ext,.btn:hover .ext{width:14px;height:14px;transform:none}
 .btn-text{padding:0 6px;color:var(--silver);font-weight:500}
 @media (hover:hover){.btn-text:hover{color:#fff}}
 .hero-foot{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.2)}
@@ -122,24 +134,23 @@ img,svg,canvas{display:block;max-width:100%}
 @keyframes intro-mark{from{opacity:0}to{opacity:var(--mo)}}
 
 /* ---------- statement ---------- */
-.statement{padding:150px 0 120px}
-.statement p{font-size:clamp(28px,3.6vw,48px);line-height:1.14;letter-spacing:-.03em;font-weight:500;max-width:22ch}
-.statement p .dim{color:var(--ink-dim)}
-.statement-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:64px;align-items:end}
-.statement aside{color:var(--ink-2);font-size:16.5px;max-width:38ch;padding-bottom:8px}
+.statement{padding:120px 0 0}
+.statement-grid p{font-size:clamp(26px,3vw,40px);line-height:1.18;font-weight:500;max-width:30ch;text-wrap:balance}
+.statement-grid p .dim{color:var(--ink-dim)}
+.statement-grid{display:block}
+.statement aside{color:var(--ink-2);font-size:17px;max-width:54ch;margin-top:22px}
 
 /* product tiles */
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-bottom:140px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-bottom:120px}
 .tile{display:block;position:relative}
-.tile-art{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:5/4;display:flex;padding:44px 44px 0;transition:transform .5s var(--ease)}
+.tile-art{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;aspect-ratio:5/4;display:flex;padding:44px 44px 0;background:#fff radial-gradient(var(--dot) 1.4px,transparent 1.4px) 0 0/24px 24px;transition:transform .5s var(--ease)}
 /* the sample screen fills the tile and runs off its bottom edge, like a cropped screenshot */
 .tile-card{width:100%;zoom:1.05;border-radius:16px 16px 0 0;border-bottom:0;overflow:hidden}
 .tile-card .stat .v{white-space:nowrap}
 @media (min-width:1200px){.tile-card{zoom:1.25}}
-.tile.bh .tile-card{background:#fff;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.tile.bh .tile-card{background:#fff;border:1px solid #E2E8F0;border-bottom:0}
+.tile .tile-card{box-shadow:var(--lift)}
 .tile:hover .tile-art{transform:translateY(-4px)}
-.tile.bt .tile-art{background:var(--line-2)}
-.tile.bh .tile-art{background:var(--night)}
 .tile-meta{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:22px 4px 0}
 .tile-meta h3{font-size:22px;font-weight:600;letter-spacing:-.02em}
 .tile-meta p{color:var(--ink-2);font-size:15px;margin-top:4px;max-width:40ch}
@@ -158,16 +169,15 @@ img,svg,canvas{display:block;max-width:100%}
 .lbl{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:#6B7280;font-weight:500}
 
 /* ---------- product sections ---------- */
-.product{padding:140px 0}
-.p-head{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;margin-bottom:72px}
-.p-brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px;letter-spacing:-.01em;margin-bottom:28px}
+.product{padding:120px 0;background:var(--paper);--line:#D0D7E0}
+.p-head{margin-bottom:56px}
+.p-brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px;letter-spacing:-.01em;margin-bottom:22px}
 .p-brand svg{width:34px;height:34px}
-.p-head h2{font-size:clamp(38px,5vw,68px);font-weight:600;letter-spacing:-.04em;line-height:1}
-.p-head p{font-size:18px;color:var(--ink-2);max-width:44ch}
+.p-head h2{font-size:clamp(30px,3.6vw,48px);font-weight:600;max-width:22ch;text-wrap:balance}
+.p-head p{font-size:17px;color:var(--ink-2);max-width:56ch;margin-top:18px}
 
 /* BharatTruck showcase */
-.bt-sec{background:#fff;border-top:1px solid var(--line)}
-.shell{border:1px solid #E5E7EB;border-radius:10px;overflow:hidden;background:#F9FAFB;display:grid;grid-template-columns:220px 1fr;box-shadow:0 40px 80px -40px rgba(15,23,42,.22),0 0 0 6px var(--line-2)}
+.shell{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#F9FAFB;display:grid;grid-template-columns:220px 1fr;box-shadow:var(--lift)}
 .rail{background:#fff;border-right:1px solid #E5E7EB;padding:18px 12px;font-size:13.5px}
 .rail-brand{display:flex;align-items:center;gap:9px;font-weight:700;padding:2px 8px 18px;border-bottom:1px solid #F3F4F6;margin-bottom:12px;font-size:14px}
 .rail-brand svg{width:26px;height:26px}
@@ -254,41 +264,62 @@ img,svg,canvas{display:block;max-width:100%}
 .personas{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:88px;border-top:1px solid var(--line)}
 .persona{padding:36px 32px 8px 0}
 .persona:not(:first-child){padding-left:32px;border-left:1px solid var(--line)}
-.persona .who{font-size:13px;color:var(--ink-3);font-family:var(--mono);letter-spacing:.02em}
+.persona .who{color:var(--ink-3)}
 .persona h3{font-size:24px;font-weight:600;letter-spacing:-.025em;margin:10px 0 22px;line-height:1.15}
 .persona ul{list-style:none;display:grid;gap:18px}
+/* the way out, worded for the person the tab is about */
+.go{display:inline-flex;align-items:center;gap:8px;margin:0 0 22px;color:var(--royal-700);font-weight:600;font-size:15px;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:text-decoration-color .2s}
+.go:hover{text-decoration-color:currentColor}
+.js .persona .go{margin:18px 0 0}
 .persona li b{display:block;font-weight:600;font-size:15.5px;letter-spacing:-.01em}
 .persona li span{color:var(--ink-2);font-size:15px;line-height:1.5}
 .persona li.ai b::after{content:"AI";margin-left:8px;font-size:10px;font-weight:600;letter-spacing:.06em;color:var(--bt);border:1px solid #BFDBFE;background:var(--bt-50);padding:1px 6px;border-radius:99px;vertical-align:2px}
 
-/* photo band */
-.band{position:relative;color:var(--ink);overflow:hidden;background:#F2F4F7;border-top:1px solid var(--line);padding:150px 0}
+/* the end of a product section: the one place the reader is handed on */
+.p-next{display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;margin-top:72px;padding-top:32px;border-top:1px solid var(--line)}
+.p-next p{font-size:clamp(20px,2vw,26px);font-weight:600;letter-spacing:-.01em;line-height:1.2;max-width:30ch}
+.p-next-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+/* the four steps */
+.band{position:relative;color:#fff;overflow:hidden;background:var(--night);padding:120px 0;--line:var(--night-line);--run:150vh}
 .band .wrap{position:relative;z-index:2;width:100%}
-.band blockquote{font-size:clamp(30px,4.2vw,58px);font-weight:500;letter-spacing:-.035em;line-height:1.05;max-width:20ch}
+.band blockquote{font-size:clamp(30px,3.6vw,48px);font-weight:600;line-height:1.1;max-width:20ch;text-wrap:balance}
 .band-top{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-.band-kicker{font-family:var(--mono);font-size:13px;color:var(--ink-3);margin-bottom:22px}
+.band-kicker{color:rgba(203,213,225,.75);margin-bottom:20px}
 /* the module field: scattered squares get measured, thinned out and locked to a grid as the band scrolls past */
 #field{width:100%;height:340px}
 .steps4{display:grid;grid-template-columns:repeat(4,1fr);margin-top:72px;border-top:1px solid var(--line)}
 .steps4 > div{padding:28px 28px 0 0}
 .steps4 > div:not(:first-child){padding-left:28px;border-left:1px solid var(--line)}
-.steps4 .n{display:block;font-size:clamp(44px,5vw,64px);font-weight:500;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;color:#B4BFCD;margin-bottom:22px;transition:color .4s}
-.steps4 .on .n{color:var(--ink)}
-.steps4 b{display:block;font-size:24px;font-weight:600;letter-spacing:-.03em;margin-bottom:12px}
-.steps4 p{color:var(--ink-2);font-size:15px;line-height:1.55}
+.steps4 .n{display:block;font-size:clamp(36px,3.8vw,52px);font-weight:500;line-height:1;font-variant-numeric:tabular-nums;color:rgba(203,213,225,.3);margin-bottom:20px;transition:color .4s}
+.steps4 .on .n{color:#fff}
+.steps4 b{display:block;font-size:22px;font-weight:600;margin-bottom:10px}
+.steps4 p{color:var(--silver);font-size:15px;line-height:1.55}
+/* When the section fits on the screen (script sets .pin) it holds still while the reader scrolls --run further,
+   and that scroll drives the four stages. On a narrow screen only the current step is shown under the field. */
+.band.pin{padding:0;overflow:clip}
+.band.pin .band-track{height:calc(100vh - 72px + var(--run));height:calc(100svh - 72px + var(--run))}
+.band.pin .band-pin{position:sticky;top:72px;height:calc(100vh - 72px);height:calc(100svh - 72px);display:flex;align-items:center}
+.band.pin #field{height:min(340px,36vh)}
+.band.pin .steps4{margin-top:48px}
+@media (max-width:900px){
+  .band{--run:170vh}
+  .band.pin .band-top{gap:20px}
+  .band.pin #field{height:min(220px,27vh)}
+  .band.pin .steps4{display:grid;grid-template-columns:1fr;margin-top:20px}
+  .band.pin .steps4 > div{grid-area:1/1;margin:0;padding:20px 0 0;border-left:0;border-top:0;opacity:0;transition:opacity .3s}
+  .band.pin .steps4 > div.now{opacity:1}
+  .band.pin .steps4 .n{display:inline;margin:0 12px 0 0;font-size:22px}
+  .band.pin .steps4 b{display:inline}
+  .band.pin .steps4 p{margin-top:10px;max-width:52ch}
+}
 @media (max-width:900px){.steps4{grid-template-columns:1fr 1fr}.steps4 > div:nth-child(3){padding-left:0;border-left:0}.steps4 > div:nth-child(n+3){border-top:1px solid var(--line);margin-top:28px}}
 @media (max-width:560px){.steps4{grid-template-columns:1fr}.steps4 > div,.steps4 > div:not(:first-child){padding:24px 0;border-left:0}.steps4 > div + div{border-top:1px solid var(--line);margin-top:0}}
-.band cite{display:block;margin-top:18px;font-style:normal;color:rgba(255,255,255,.75);font-size:15px}
-.band cite span{font-family:"Noto Sans Devanagari",var(--sans)}
 
 /* Bahi */
-.bh-sec{background:var(--navy-950);color:#fff;position:relative;overflow:hidden}
-.bh-sec::before{content:"";position:absolute;width:720px;height:720px;right:-200px;top:-260px;border-radius:50%;background:rgba(14,166,115,.14);filter:blur(120px)}
-.bh-sec .p-head p{color:#9FB2CC}
-.bh-sec .p-brand{color:#fff}
 .bh-show{position:relative;display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:end}
 .bahi-ui{font-family:"Plus Jakarta Sans",var(--sans);color:var(--ink-bahi)}
-.ledger{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 50px 100px -40px rgba(0,0,0,.6)}
+.ledger{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:var(--lift)}
 .ledger-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 24px;border-bottom:1px solid #E2E8F0;flex-wrap:wrap}
 .ledger-top h4{font-family:"Outfit",var(--sans);font-size:19px;font-weight:700;letter-spacing:-.02em}
 .ledger-top small{display:block;font-size:12px;color:#64748B;font-weight:500;margin-top:2px}
@@ -311,7 +342,7 @@ img,svg,canvas{display:block;max-width:100%}
 .badge.g{background:#ECFDF5;color:#047857;box-shadow:inset 0 0 0 1px #A7F3D0}
 .badge.a{background:#FFFBEB;color:#B45309;box-shadow:inset 0 0 0 1px #FDE68A}
 .badge.s{background:#F0F9FF;color:#0369A1;box-shadow:inset 0 0 0 1px #BAE6FD}
-.phone{background:#0E0E10;border-radius:40px;padding:10px;box-shadow:0 50px 100px -40px rgba(0,0,0,.7),0 0 0 1px #2A2A2E;max-width:330px;width:100%;justify-self:center}
+.phone{background:var(--night);border-radius:40px;padding:10px;box-shadow:var(--lift);max-width:330px;width:100%;justify-self:center}
 .screen{background:#fff;border-radius:31px;overflow:hidden;min-height:520px;display:flex;flex-direction:column}
 .ph-bar{display:flex;justify-content:space-between;padding:14px 22px 6px;font-size:12px;font-weight:600}
 .ph-head{padding:8px 18px 14px;border-bottom:1px solid #F1F5F9}
@@ -328,19 +359,19 @@ img,svg,canvas{display:block;max-width:100%}
 .ph-in i{margin-left:auto;width:30px;height:30px;border-radius:10px;background:var(--green);display:grid;place-items:center}
 .ph-in i svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round}
 
-.groups{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin-top:96px;border-top:1px solid rgba(255,255,255,.12)}
+.groups{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin-top:88px;border-top:1px solid var(--line)}
 .group{padding:36px 32px 0 0}
-.group:not(:first-child){padding-left:32px;border-left:1px solid rgba(255,255,255,.12)}
-.group h3{font-size:13px;font-family:var(--mono);font-weight:500;color:var(--green-400);letter-spacing:.02em;margin-bottom:22px}
+.group:not(:first-child){padding-left:32px;border-left:1px solid var(--line)}
+.group h3{color:var(--ink-3);margin-bottom:22px}
 .group ul{list-style:none;display:grid;gap:18px}
 .group li b{display:block;font-weight:600;font-size:15.5px}
-.group li span{color:#9FB2CC;font-size:15px;line-height:1.5}
+.group li span{color:var(--ink-2);font-size:15px;line-height:1.5}
 
 /* together */
-.together{padding:150px 0}
-.together .p-head{margin-bottom:64px}
-.flow{display:grid;grid-template-columns:1fr 190px 1fr;align-items:center}
-.flow-card{border:1px solid var(--line);background:#fff;border-radius:8px;padding:24px;box-shadow:0 30px 60px -40px rgba(0,0,0,.18)}
+.together{padding:120px 0}
+.together .p-head{margin-bottom:48px}
+.flow{display:grid;grid-template-columns:1fr 190px 1fr;align-items:center;padding:40px;border:1px solid var(--line);border-radius:8px;background:#fff radial-gradient(var(--dot) 1.4px,transparent 1.4px) 0 0/24px 24px}
+.flow-card{border:1px solid var(--line);background:#fff;border-radius:8px;padding:24px;box-shadow:var(--lift)}
 .flow-card .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
 .flow-card .who{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14.5px}
 .flow-card .who svg{width:26px;height:26px}
@@ -352,38 +383,44 @@ img,svg,canvas{display:block;max-width:100%}
 .flow-mid .line{position:absolute;left:0;right:0;top:50%;height:1px;background:repeating-linear-gradient(90deg,var(--ink-3) 0 6px,transparent 6px 12px)}
 .flow-mid .pill{position:relative;z-index:1;background:var(--ink);color:#fff;font-size:13px;font-weight:500;padding:9px 14px;border-radius:5px;white-space:nowrap}
 .flow-mid .back{position:relative;z-index:1;font-family:var(--mono);font-size:11px;color:var(--ink-3);background:var(--bg);padding:2px 6px;text-align:center;line-height:1.5}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:72px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:56px}
 .facts div{border-top:1px solid var(--ink);padding-top:18px}
 .facts b{display:block;font-weight:600;font-size:16px;letter-spacing:-.01em;margin-bottom:6px}
 .facts span{color:var(--ink-2);font-size:15px}
 
 /* contact */
-.contact{background:var(--night);color:#fff;padding:140px 0 0}
-.contact h2{font-size:clamp(48px,8vw,120px);font-weight:600;letter-spacing:-.05em;line-height:.95}
-.contact-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:44px}
+.contact{position:relative;overflow:hidden;background:var(--night);color:#fff;padding:120px 0 0}
+.contact .wrap{position:relative}
+.sec-mark{--m3:#fff;position:absolute;right:-4%;top:104px;height:min(24vw,300px);width:auto;opacity:.14;pointer-events:none}
+.contact h2{margin-top:20px;font-size:clamp(36px,4.7vw,68px);font-weight:600}
+.contact-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
 .contact-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:0;margin-top:72px;border-top:1px solid var(--night-line)}
 .contact-grid > *{padding:28px 28px 28px 0;display:block}
 .contact-grid > *:not(:first-child){padding-left:28px;border-left:1px solid var(--night-line)}
-.contact-grid small{display:block;font-family:var(--mono);font-size:12px;color:var(--night-ink);margin-bottom:10px}
+.contact-grid small{display:block;color:rgba(203,213,225,.75);margin-bottom:10px}
 .contact-grid .v{font-size:clamp(18px,1.8vw,24px);font-weight:500;letter-spacing:-.02em;overflow-wrap:anywhere}
 .contact-grid a .v{transition:color .2s;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em;text-decoration-color:rgba(255,255,255,.4)}
 .contact-grid a:hover .v{text-decoration-color:#fff}
 footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px 0 36px;border-top:1px solid var(--night-line);font-size:13.5px;color:var(--night-ink)}
 footer nav{display:flex;gap:24px}
 footer a:hover{color:#fff}
+footer a .ext{display:inline;width:11px;height:11px;margin-left:5px;vertical-align:-1px}
 
 
 /* ---------- brand type ---------- */
 /* Jost for display type; it wants far less negative tracking than the face it replaces */
-.hero h1,.statement p,.tile-meta h3,.p-head h2,.p-brand,.who-tabs button,.persona h3,.band blockquote,.steps4 .n,.steps4 b,.facts b,.contact h2,.contact-grid .v{font-family:var(--display)}
-.statement p,.p-head h2,.band blockquote,.contact h2{letter-spacing:-.02em}
+.hero h1,.statement-grid p,.tile-meta h3,.p-head h2,.p-brand,.who-tabs button,.persona h3,.band blockquote,.steps4 .n,.steps4 b,.facts b,.contact h2,.contact-grid .v,.p-next p{font-family:var(--display)}
+.statement-grid p,.p-head h2,.band blockquote,.contact h2{letter-spacing:-.015em}
 .tile-meta h3,.who-tabs button,.persona h3,.steps4 b,.steps4 .n,.contact-grid .v{letter-spacing:-.01em}
-.p-head h2{line-height:1.06}
-.contact h2{line-height:1.02}
+.p-head h2{line-height:1.1}
+.contact h2{line-height:1.12}
+/* every small label is the hero's eyebrow */
+.band-kicker,.persona .who,.group h3,.contact-grid small{font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.16em;text-transform:uppercase}
 .shell,.tile.bt .tile-card,.flow-card{font-family:var(--app)}
 @media (max-width:900px){
   .hero-copy{max-width:none}
   .hero-mark{--mo:.09;height:220px;right:-70px;top:auto;bottom:170px;transform:none}
+  .sec-mark{display:none}
 }
 
 /* ---------- responsive ---------- */
@@ -408,16 +445,17 @@ footer a:hover{color:#fff}
   .tile-art{padding:36px 36px 0}
   .tile-card{zoom:1.4}
   .persona + .persona,.group + .group{border-top:1px solid var(--line)}
-  .group + .group{border-top-color:rgba(255,255,255,.12)}
-  .flow{grid-template-columns:1fr;gap:0}
+  .flow{grid-template-columns:1fr;gap:0;padding:16px}
   .flow-mid{height:110px}
   .flow-mid .line{left:50%;right:auto;top:0;bottom:0;width:1px;height:auto;background:repeating-linear-gradient(180deg,var(--ink-3) 0 6px,transparent 6px 12px)}
   .contact-grid{grid-template-columns:1fr}
   .contact-grid > *,.contact-grid > *:not(:first-child){padding:22px 0;border-left:0}
   .contact-grid > * + *{border-top:1px solid var(--night-line)}
-  .product,.together{padding:100px 0}
-  .statement{padding:110px 0 80px}
-  .tiles{padding-bottom:100px}
+  .product,.together{padding:88px 0}
+  .statement{padding:88px 0 0}
+  .tiles{padding-bottom:88px}
+  .contact{padding-top:88px}
+  .p-next{margin-top:56px}
 }
 @media (max-width:640px){
   .wrap{padding:0 16px}
@@ -441,7 +479,7 @@ footer a:hover{color:#fff}
   .ledger th,.ledger td{padding-left:14px;padding-right:14px}
   .ledger .hide{display:none}
   .stats .v{font-size:16px}
-  .band{padding:100px 0}
+  .band{padding:88px 0}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none !important;transition:none !important}
@@ -464,6 +502,7 @@ footer a:hover{color:#fff}
         <a href="#bharattruck">BharatTruck</a>
         <a href="#bahi">Bahi</a>
         <a href="#together">How they connect</a>
+        <a class="nav-go" id="navGo" href="https://www.bharattruck.net/?utm_source=entropyllp.com&amp;utm_medium=referral&amp;utm_content=nav" target="_blank" rel="noopener" hidden>Open BharatTruck <svg class="ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg><span class="sr"> (opens in a new tab)</span></a>
         <a class="nav-cta" href="#contact">Talk to us</a>
       </nav>
       <details class="nav-menu" id="navMenu">
@@ -475,6 +514,7 @@ footer a:hover{color:#fff}
           <a href="#bharattruck">BharatTruck</a>
           <a href="#bahi">Bahi</a>
           <a href="#together">How they connect</a>
+          <a class="out" href="https://www.bharattruck.net/?utm_source=entropyllp.com&amp;utm_medium=referral&amp;utm_content=menu" target="_blank" rel="noopener">bharattruck.net <svg class="ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg><span class="sr"> (opens in a new tab)</span></a>
         </nav>
       </details>
     </div>
@@ -511,7 +551,7 @@ footer a:hover{color:#fff}
       <aside>Two independent products from one team in Mumbai. BharatTruck runs the trucks on the road. Bahi runs the business behind them.</aside>
     </div>
   </div>
-  <div class="wrap" style="margin-top:96px">
+  <div class="wrap" style="margin-top:64px">
     <div class="tiles">
       <a class="tile bt rv" href="#bharattruck">
         <div class="tile-art" aria-hidden="true">
@@ -699,7 +739,7 @@ footer a:hover{color:#fff}
     <div class="personas">
       <div class="persona rv" id="persona-ship" role="tabpanel" aria-labelledby="who-ship">
         <div class="who">I ship goods</div>
-        <h3>Post loads. Track every delivery.</h3>
+        <div class="p-lead"><h3>Post loads. Track every delivery.</h3><a class="go" href="https://www.bharattruck.net/?utm_source=entropyllp.com&amp;utm_medium=referral&amp;utm_content=shipper" target="_blank" rel="noopener">Post a load on bharattruck.net <svg class="ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg><span class="sr"> (opens in a new tab)</span></a></div>
         <ul>
           <li><b>Trips &amp; tracking</b><span>Bookings, live GPS and a tracking link for every load.</span></li>
           <li><b>Preferred partners</b><span>Nominate a carrier, who onboards its own trucks and drivers.</span></li>
@@ -708,7 +748,7 @@ footer a:hover{color:#fff}
       </div>
       <div class="persona rv" id="persona-fleet" role="tabpanel" aria-labelledby="who-fleet">
         <div class="who">I run a fleet</div>
-        <h3>Trucks, drivers and work for the way back.</h3>
+        <div class="p-lead"><h3>Trucks, drivers and work for the way back.</h3><a class="go" href="https://www.bharattruck.net/?utm_source=entropyllp.com&amp;utm_medium=referral&amp;utm_content=fleet" target="_blank" rel="noopener">Add your trucks on bharattruck.net <svg class="ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg><span class="sr"> (opens in a new tab)</span></a></div>
         <ul>
           <li><b>Fleet &amp; drivers</b><span>Register trucks by RC and affiliate the drivers who run them.</span></li>
           <li><b>Load marketplace</b><span>Find loads for empty return legs instead of running back light.</span></li>
@@ -717,7 +757,7 @@ footer a:hover{color:#fff}
       </div>
       <div class="persona rv" id="persona-drive" role="tabpanel" aria-labelledby="who-drive">
         <div class="who">I drive a truck</div>
-        <h3>Run the whole trip from a phone.</h3>
+        <div class="p-lead"><h3>Run the whole trip from a phone.</h3><a class="go" href="https://www.bharattruck.net/?utm_source=entropyllp.com&amp;utm_medium=referral&amp;utm_content=driver" target="_blank" rel="noopener">Open your trips on bharattruck.net <svg class="ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg><span class="sr"> (opens in a new tab)</span></a></div>
         <ul>
           <li><b>E-way bills</b><span>Generate and extend them from the truck assigned to the load.</span></li>
           <li><b>Trip ledger</b><span>Every party confirms role and terms through DigiLocker, for payment recovery and legal protection.</span></li>
@@ -725,11 +765,20 @@ footer a:hover{color:#fff}
         </ul>
       </div>
     </div>
+
+    <div class="p-next rv">
+      <p>Ready to run a trip? BharatTruck lives on its own site.</p>
+      <div class="p-next-actions">
+        <a class="btn btn-primary" href="https://www.bharattruck.net/?utm_source=entropyllp.com&amp;utm_medium=referral&amp;utm_content=section-end" target="_blank" rel="noopener">Go to bharattruck.net <svg class="ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg><span class="sr"> (opens in a new tab)</span></a>
+        <a class="btn btn-line" href="https://wa.me/918840307904?text=Hi%2C%20I%27d%20like%20a%20demo%20of%20BharatTruck.">Ask for a demo first</a>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- ENTROPY APPROACH -->
 <section class="band" aria-label="How Entropy works">
+  <div class="band-track"><div class="band-pin">
   <div class="wrap">
     <div class="band-top">
       <div>
@@ -745,6 +794,7 @@ footer a:hover{color:#fff}
       <div><span class="n" aria-hidden="true">4</span><b>Order</b><p>What's left is a business you can read at a glance, on a phone or at the desk.</p></div>
     </div>
   </div>
+  </div></div>
 </section>
 
 <!-- BAHI -->
@@ -819,6 +869,11 @@ footer a:hover{color:#fff}
         </ul>
       </div>
     </div>
+
+    <div class="p-next rv">
+      <p>See Bahi with a month of your own invoices.</p>
+      <a class="btn btn-primary" href="https://wa.me/918840307904?text=Hi%2C%20I%27d%20like%20a%20demo%20of%20Bahi.">Ask for a Bahi demo</a>
+    </div>
   </div>
 </section>
 
@@ -854,7 +909,9 @@ footer a:hover{color:#fff}
 
 <!-- CONTACT -->
 <section class="contact" id="contact">
+  <svg class="sec-mark" viewBox="-8 -8 192 120" aria-hidden="true"><use href="#e-mark"/></svg>
   <div class="wrap">
+    <p class="eyebrow">Uncertainty, quantified</p>
     <h2 class="rv">Let's bring some<br>order to it.</h2>
     <div class="contact-actions">
       <a class="btn btn-primary" href="https://wa.me/918840307904"><svg class="lead" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5l.9-2.9A5.5 5.5 0 1 1 5.6 12.7z"/></svg>Message us on WhatsApp</a>
@@ -865,10 +922,10 @@ footer a:hover{color:#fff}
       <a href="tel:+918840307904"><small>Phone</small><span class="v">+91 88403 07904</span></a>
       <div><small>Office</small><span class="v">Mumbai, India</span></div>
     </div>
-    <div style="height:110px"></div>
+    <div style="height:72px"></div>
     <footer>
       <span>© <span id="yr">2026</span> Entropy LLP</span>
-      <nav><a href="#bharattruck">BharatTruck</a><a href="#bahi">Bahi</a><a href="#contact">Contact</a></nav>
+      <nav><a href="https://www.bharattruck.net/?utm_source=entropyllp.com&amp;utm_medium=referral&amp;utm_content=footer" target="_blank" rel="noopener">bharattruck.net<svg class="ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg><span class="sr"> (opens in a new tab)</span></a><a href="#bahi">Bahi</a><a href="#contact">Contact</a></nav>
     </footer>
   </div>
 </section>
@@ -1057,6 +1114,9 @@ footer a:hover{color:#fff}
   }
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1, rootMargin:'0px 0px -40px 0px'});
   document.querySelectorAll('.rv').forEach(el => io.observe(el));
+  // while the reader is inside the BharatTruck section, the top bar offers the way to its own site
+  const navGo = document.getElementById('navGo');
+  new IntersectionObserver(es => { const inside = es[0].isIntersecting; navGo.hidden = !inside; nav.classList.toggle('at-bt', inside); }, {rootMargin:'-45% 0px -45% 0px'}).observe(document.getElementById('bharattruck'));
   // who it's for: each statement swaps the sample screen and the copy under it
   const tabs = [...document.querySelectorAll('.who-tabs [role=tab]')], shell = document.querySelector('.shell');
   const panes = [...shell.querySelectorAll('.main')], copy = [...document.querySelectorAll('.persona')], rail = [...shell.querySelectorAll('.rail a')];
@@ -1077,12 +1137,13 @@ footer a:hover{color:#fff}
   });
   document.querySelector('.who-tabs').hidden = false; pick(0);
   // module field: scattered silver squares are measured (they light up), reduced (the noise drops out) and locked to a grid,
-  // turning royal on the way and navy once in order: the same left-to-right story as the mark.
-  // Progress follows the scroll, so it only moves when the reader does; with reduced motion it is drawn once, in order.
+  // turning royal on the way and white once in order (the band is navy, so order is drawn as in the reversed mark).
+  // Progress follows the scroll, so it only moves when the reader does, and it eases toward where the scroll is so a wheel
+  // notch or a flick never makes it jump. With reduced motion it is drawn once, in order, and nothing is pinned.
   const field = document.getElementById('field'), ctx = field.getContext && field.getContext('2d');
   if (ctx) {
     const band = field.closest('.band'), stepEls = [...band.querySelectorAll('.steps4 > div')];
-    const COLS = 10, ROWS = 6, KEEP = COLS * ROWS, NOISE = 34, SILVER = [203, 213, 225], ROYAL = [37, 99, 235], NAVY = [8, 28, 58];
+    const COLS = 10, ROWS = 6, KEEP = COLS * ROWS, NOISE = 34, SILVER = [203, 213, 225], ROYAL = [37, 99, 235], NAVY = [255, 255, 255];   // "navy" = order, drawn white on the navy band
     let seed = 20260712; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
     const mods = Array.from({length: KEEP + NOISE}, (_, i) => ({x: rnd(), y: rnd(), d: rnd(), a: (rnd() - .5) * 1.6, keep: i < KEEP, c: i % COLS, r: Math.floor(i / COLS)}));
     const clamp = t => t < 0 ? 0 : t > 1 ? 1 : t, ease = t => 1 - Math.pow(1 - clamp(t), 3), part = (v, a, b) => clamp((v - a) / (b - a));
@@ -1094,27 +1155,36 @@ footer a:hover{color:#fff}
       const measure = part(v, 0, .26), reduce = part(v, .26, .5), lock = part(v, .5, .82), order = part(v, .82, 1);
       const gap = Math.min(w / (COLS + .4), h / (ROWS + .4)), ox = (w - gap * (COLS - 1)) / 2, oy = (h - gap * (ROWS - 1)) / 2, small = gap * .34, big = gap * .72;
       mods.forEach(m => {
-        const lit = ease((measure - m.d * .6) / .4);
-        let x = small + m.x * (w - small * 2), y = small + m.y * (h - small * 2), a = .4 + .6 * lit, s = small, rot = m.a, col = blend(SILVER, SILVER, 0);
+        const lit = ease((measure * 1.3 - m.x * .95) / .3);   // measured left to right, like a scan
+        let x = small + m.x * (w - small * 2), y = small + m.y * (h - small * 2), a = .22 + .38 * lit, s = small, rot = m.a, col = blend(SILVER, SILVER, 0);
         if (!m.keep) { const gone = ease((reduce - m.d * .5) / .5); a *= 1 - gone; s *= 1 - .5 * gone; }
         else {
           const t = ease((lock - m.c / COLS * .35 - m.d * .1) / .55);
           x += (ox + m.c * gap - x) * t; y += (oy + m.r * gap - y) * t; s += (big - s) * t;
-          // like the mark: the first columns stay silver and a little loose, the next stay royal, the rest resolve to navy
+          // like the mark: the first columns stay silver and a little loose, the next stay royal, the rest resolve to white
           const rest = m.c < 2 ? .17 : m.c < 4 ? .1 : 0;
           rot = m.a * (1 - t) + (m.a > 0 ? rest : -rest) * t;
+          if (m.c >= 2) a += (1 - a) * t;   // silver stays quiet on the navy; royal and white come up to full strength
           if (m.c >= 2) col = m.c < 4 ? blend(SILVER, ROYAL, t * 1.4) : order > 0 ? blend(ROYAL, NAVY, ease(order * 1.5 - (m.c - 4) / COLS)) : blend(SILVER, ROYAL, t * 1.4);
         }
         if (a < .01) return;
         ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.globalAlpha = a; ctx.fillStyle = col; ctx.fillRect(-s / 2, -s / 2, s, s); ctx.restore();
       });
       const stage = v < .26 ? 0 : v < .5 ? 1 : v < .82 ? 2 : 3;
-      stepEls.forEach((el, i) => el.classList.toggle('on', i <= stage));
+      stepEls.forEach((el, i) => { el.classList.toggle('on', i <= stage); el.classList.toggle('now', i === stage); });
     };
+    const track = band.querySelector('.band-track'), pin = band.querySelector('.band-pin'), inner = pin.firstElementChild;
+    // pin the section only when everything in it fits under the navigation
+    const fit = () => { if (still) return; band.classList.add('pin'); if (inner.offsetHeight > pin.clientHeight - 8) band.classList.remove('pin'); };
     const progress = () => {
       if (still) return 1;
+      const run = track.offsetHeight - pin.offsetHeight, stickAt = nav.offsetHeight;
+      if (band.classList.contains('pin') && run > 40) {
+        // 0 when the section locks under the navigation, 1 a little before it lets go, so the finished grid is seen at rest
+        return part((stickAt - track.getBoundingClientRect().top) / run, .02, .88);
+      }
       const b = field.getBoundingClientRect(), mid = b.top + b.height / 2, vh = innerHeight;
-      return part(vh * .82 - mid, 0, vh * .5);   // starts as the field rises into view, done when it sits above the middle
+      return part(vh * .82 - mid, 0, vh * .5);   // not pinned: starts as the field rises into view, done when it sits above the middle
     };
     const size = () => {
       const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -1122,9 +1192,15 @@ footer a:hover{color:#fff}
       field.width = w * dpr; field.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       draw(progress());
     };
-    let queued = false;
-    const tick = () => { queued = false; const v = progress(); if (Math.abs(v - shown) > .001) draw(v); };
-    const onMove = () => { if (!queued) { queued = true; requestAnimationFrame(tick); } };
+    let running = false, last = 0;
+    const step = now => {
+      const dt = Math.min(.1, (now - last) / 1000); last = now;
+      const to = progress(), next = shown + (to - shown) * (1 - Math.exp(-dt * 6));
+      if (Math.abs(to - next) < .0015) { draw(to); running = false; return; }
+      draw(next); requestAnimationFrame(step);
+    };
+    const onMove = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); } };
+    fit(); addEventListener('resize', fit);
     new ResizeObserver(size).observe(field);
     if (!still) new IntersectionObserver(es => { if (es[0].isIntersecting) addEventListener('scroll', onMove, {passive:true}); else removeEventListener('scroll', onMove); }).observe(band);
   }
