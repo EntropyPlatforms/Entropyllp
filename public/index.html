@@ -176,6 +176,15 @@ img,svg,canvas{display:block;max-width:100%}
 .p-head h2{font-size:clamp(30px,3.6vw,48px);font-weight:600;max-width:22ch;text-wrap:balance}
 .p-head p{font-size:17px;color:var(--ink-2);max-width:56ch;margin-top:18px}
 
+/* BharatTruck opens with a scene the scroll drives (script adds .on and .has-scene; without them the section starts at
+   its heading, as it does with reduced motion). The stage holds still under the navigation for 240vh of scroll. */
+.bt-track{display:none}
+.bt-track.on{display:block;height:calc(100vh - 72px + 240vh);height:calc(100svh - 72px + 240vh)}
+.bt-pin{position:sticky;top:72px;height:calc(100vh - 72px);height:calc(100svh - 72px)}
+#btScene{width:100%;height:100%}
+.bt-sec.has-scene{padding-top:0}
+.bt-sec.has-scene > .wrap{padding-top:32px}
+
 /* BharatTruck showcase */
 .shell{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#F9FAFB;display:grid;grid-template-columns:220px 1fr;box-shadow:var(--lift)}
 .rail{background:#fff;border-right:1px solid #E5E7EB;padding:18px 12px;font-size:13.5px}
@@ -279,6 +288,27 @@ img,svg,canvas{display:block;max-width:100%}
 .p-next{display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;margin-top:72px;padding-top:32px;border-top:1px solid var(--line)}
 .p-next p{font-size:clamp(20px,2vw,26px);font-weight:600;letter-spacing:-.01em;line-height:1.2;max-width:30ch}
 .p-next-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+/* The hand-off at the end of BharatTruck: words on the left, and a road that runs into a browser window holding the
+   way out. Without script it is the words and the two buttons; script adds .drawn (the drawn stage) and .arrived. */
+.hand{margin-top:72px;padding-top:32px;border-top:1px solid var(--line)}
+.hand-copy h3{font-family:var(--display);font-weight:600;font-size:clamp(24px,2.6vw,32px);line-height:1.15;letter-spacing:-.01em}
+.hand-copy p{margin-top:10px;font-size:17px;color:var(--ink-2);max-width:34ch}
+.hand-copy .btn{margin-top:22px}
+.hand-stage{margin-top:14px}
+.hand-stage canvas{display:none}
+.hand.drawn{position:relative}
+.hand.drawn .hand-copy{position:absolute;left:0;top:60px;width:40%;z-index:1}
+.hand.drawn .hand-stage{position:relative;height:430px;margin-top:0}
+.hand.drawn .hand-stage canvas{display:block;width:calc(100% + 20px);max-width:none;height:100%}   /* 20px of bleed for the window's shadow */
+.hand.drawn .hand-btn{position:absolute;justify-content:center;padding:0;visibility:hidden;opacity:0;transform:scale(.96);transition:opacity .3s,transform .3s var(--ease),background .2s}
+.hand.drawn.arrived .hand-btn{visibility:visible;opacity:1;transform:none}
+.hand.drawn.arrived .hand-btn::after{content:"";position:absolute;inset:0;border-radius:5px;border:1.5px solid var(--royal);animation:hand-ring 1s .45s var(--ease) both;pointer-events:none}
+@keyframes hand-ring{from{opacity:.9;inset:0}to{opacity:0;inset:-12px}}
+@media (max-width:719px){
+  .hand.drawn .hand-copy{position:static;width:auto}
+  .hand.drawn .hand-stage{height:400px;margin-top:8px}
+}
 
 /* the four steps */
 .band{position:relative;color:#fff;overflow:hidden;background:var(--night);padding:120px 0;--line:var(--night-line);--run:150vh}
@@ -455,7 +485,7 @@ footer a .ext{display:inline;width:11px;height:11px;margin-left:5px;vertical-ali
   .statement{padding:88px 0 0}
   .tiles{padding-bottom:88px}
   .contact{padding-top:88px}
-  .p-next{margin-top:56px}
+  .p-next,.hand{margin-top:56px}
 }
 @media (max-width:640px){
   .wrap{padding:0 16px}
@@ -615,6 +645,7 @@ footer a .ext{display:inline;width:11px;height:11px;margin-left:5px;vertical-ali
 
 <!-- BHARATTRUCK -->
 <section class="product bt-sec" id="bharattruck">
+  <div class="bt-track"><div class="bt-pin"><canvas id="btScene" aria-hidden="true"></canvas></div></div>
   <div class="wrap">
     <div class="p-head rv">
       <div>
@@ -766,11 +797,15 @@ footer a .ext{display:inline;width:11px;height:11px;margin-left:5px;vertical-ali
       </div>
     </div>
 
-    <div class="p-next rv">
-      <p>Ready to run a trip? BharatTruck lives on its own site.</p>
-      <div class="p-next-actions">
-        <a class="btn btn-primary" href="https://www.bharattruck.net/?utm_source=entropyllp.com&amp;utm_medium=referral&amp;utm_content=section-end" target="_blank" rel="noopener">Go to bharattruck.net <svg class="ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg><span class="sr"> (opens in a new tab)</span></a>
+    <div class="hand" id="btGo">
+      <div class="hand-copy">
+        <h3>Ready to run a trip?</h3>
+        <p>BharatTruck lives on its own site. This is the road to it.</p>
         <a class="btn btn-line" href="https://wa.me/918840307904?text=Hi%2C%20I%27d%20like%20a%20demo%20of%20BharatTruck.">Ask for a demo first</a>
+      </div>
+      <div class="hand-stage">
+        <canvas id="btGoCv" aria-hidden="true"></canvas>
+        <a class="btn btn-primary hand-btn" href="https://www.bharattruck.net/?utm_source=entropyllp.com&amp;utm_medium=referral&amp;utm_content=section-end" target="_blank" rel="noopener">Go to bharattruck.net <svg class="ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg><span class="sr"> (opens in a new tab)</span></a>
       </div>
     </div>
   </div>
@@ -1204,6 +1239,330 @@ footer a .ext{display:inline;width:11px;height:11px;margin-left:5px;vertical-ali
     new ResizeObserver(size).observe(field);
     if (!still) new IntersectionObserver(es => { if (es[0].isIntersecting) addEventListener('scroll', onMove, {passive:true}); else removeEventListener('scroll', onMove); }).observe(band);
   }
+  // BharatTruck has two drawn scenes that share one truck.
+  // It opens with: a truck rolls up to the BharatTruck line, is read into modules and records as it crosses, and becomes
+  // the tracked dot on its route. The stage holds still while the scroll drives it. Skipped with reduced motion and on
+  // very short screens; the section then starts at its heading.
+  // It closes with the hand-off: that truck drives into a browser window showing bharattruck.net, and the button to the
+  // site appears where it parks. It plays once, by the clock, when it comes into view, and never holds the scroll;
+  // with reduced motion it is drawn finished.
+  (() => {
+    if (!window.CanvasRenderingContext2D || !CanvasRenderingContext2D.prototype.roundRect) return;
+    const clamp = t => t < 0 ? 0 : t > 1 ? 1 : t, part = (v, a, b) => clamp((v - a) / (b - a)), mix = (a, b, t) => a + (b - a) * t;
+    const out = t => 1 - Math.pow(1 - clamp(t), 3), soft = t => { t = clamp(t); return t * t * (3 - 2 * t); };
+    const blend = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * clamp(t))), rgb = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+    const NAVY = [8, 28, 58], ROYAL = [37, 99, 235], LIGHT = [147, 180, 247], SILVER = [203, 213, 225], PAPER = '#ECEFF3', INK = '#081C3A';
+    const L = 520, TH = 200;        // the truck in its own units: length, height; origin at the ground under its rear end
+    const rr = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
+
+    function wheel(c, x, y, r, ang) {
+      c.fillStyle = '#0A1630'; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+      c.fillStyle = rgb(SILVER); c.beginPath(); c.arc(x, y, r * .58, 0, 7); c.fill();
+      c.fillStyle = '#0A1630';
+      for (let i = 0; i < 5; i++) { const a = ang + i * Math.PI * 2 / 5; c.beginPath(); c.arc(x + Math.cos(a) * r * .36, y + Math.sin(a) * r * .36, r * .1, 0, 7); c.fill(); }
+      c.beginPath(); c.arc(x, y, r * .15, 0, 7); c.fill();
+    }
+    // a 32 ft container truck, flat-nosed, seen from the side and heading right
+    function truck(c, ang) {
+      c.fillStyle = INK; rr(c, 8, -198, 366, 142, 6); c.fill();                                   // container
+      c.fillStyle = 'rgba(255,255,255,.07)'; for (let x = 28; x < 366; x += 20) c.fillRect(x, -190, 2, 126);
+      c.fillStyle = rgb(SILVER); c.fillRect(8, -92, 366, 4);
+      c.fillStyle = '#16294A'; c.fillRect(14, -56, 486, 12);                                      // chassis
+      c.fillStyle = '#31445F'; rr(c, 214, -46, 92, 24, 6); c.fill();                              // fuel tank
+      c.fillStyle = INK; c.beginPath(); c.moveTo(384, -44); c.lineTo(384, -170); c.quadraticCurveTo(384, -180, 394, -180); c.lineTo(458, -180);
+      c.quadraticCurveTo(474, -180, 481, -166); c.lineTo(500, -116); c.quadraticCurveTo(504, -106, 504, -96); c.lineTo(504, -44); c.closePath(); c.fill();   // cab
+      c.fillStyle = rgb(SILVER); c.beginPath(); c.moveTo(440, -168); c.lineTo(462, -168); c.quadraticCurveTo(469, -168, 472, -161); c.lineTo(489, -118); c.lineTo(440, -118); c.closePath(); c.fill();
+      c.fillStyle = rgb(SILVER, .5); rr(c, 396, -168, 34, 50, 4); c.fill();
+      c.fillStyle = 'rgba(255,255,255,.18)'; c.fillRect(435, -112, 1.5, 62); c.fillRect(446, -104, 14, 3);
+      c.fillStyle = rgb(SILVER); rr(c, 496, -86, 8, 13, 2); c.fill();                             // headlight
+      c.fillStyle = '#31445F'; rr(c, 488, -58, 22, 14, 3); c.fill();                              // bumper
+      for (const x of [92, 152, 440]) wheel(c, x, -27, 27, ang);
+    }
+    const LOGO = new Path2D('M296 236h64l52 56v24h-116z');
+    function btLogo(c, x, y, s) {
+      c.save(); c.translate(x, y); c.scale(s / 512, s / 512);
+      c.fillStyle = '#2563eb'; rr(c, 0, 0, 512, 512, 112); c.fill();
+      c.fillStyle = '#fff'; rr(c, 96, 196, 200, 120, 14); c.fill(); c.fill(LOGO);
+      for (const x of [168, 360]) { c.fillStyle = '#1e3a8a'; c.beginPath(); c.arc(x, 340, 34, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(x, 340, 16, 0, 7); c.fill(); }
+      c.restore();
+    }
+
+    function truckScene(cv) {
+      const g = cv.getContext('2d');
+      let W = 0, H = 0, k = 1, Lk = L, gx = 0, G = 0, x0 = 0, x1 = 0, cell = 6, cells = [], dots = null, shown = null;
+      let seed = 4041; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+      // what BharatTruck reads off the truck: where on the truck it is read from, and which side the label sits
+      const TAGS = [
+        { ax: 470, ay: -150, up: true, row: 0, text: 'MH 04 · 32 ft' },
+        { ax: 190, ay: -198, up: true, row: 1, text: 'Pharma cartons · 14 t' },
+        { ax: 330, ay: -50, up: false, row: 0, text: 'E-way bill · valid 2 days' },
+        { ax: 92, ay: -27, up: false, row: 1, text: '58 km/h · NH-753F' },
+      ];
+      // the paper that follows a truck around today: loose sheets in its wake
+      const SHEETS = Array.from({ length: 9 }, () => ({ x: -24 - rnd() * 170, y: -24 - rnd() * 150, s: 15 + rnd() * 9, p: rnd() * 6.3, q: rnd() * 6.3, d: rnd() < .5 ? 1 : -1 }));
+      const CAPS = [
+        ['On the road', 'A truck leaves Bhiwandi with 14 tonnes, and a folder of paper.'],
+        ['Digitised', 'BharatTruck reads the truck, its load and its papers as it rolls.'],
+        ['On one screen', 'From there the whole trip is tracked, from booking to paid.'],
+      ];
+
+      // the truck broken into square modules: sampled once from a drawing of it
+      const build = () => {
+        const pad = 6, o = document.createElement('canvas'); o.width = Math.ceil((L + pad * 2) * k); o.height = Math.ceil((TH + pad * 2) * k);
+        const c = o.getContext('2d', { willReadFrequently: true }); c.translate(pad * k, (TH + pad) * k); c.scale(k, k); truck(c, 0);
+        const d = c.getImageData(0, 0, o.width, o.height).data; cell = Math.max(4, Math.round(6.5 * k)); cells = []; seed = 90210;
+        for (let cy = 0; cy + cell <= o.height; cy += cell) for (let cx = 0; cx + cell <= o.width; cx += cell) {
+          let a = 0, l = 0;
+          for (let y = cy; y < cy + cell; y++) for (let x = cx; x < cx + cell; x++) { const i = (y * o.width + x) * 4, al = d[i + 3] / 255; a += al; l += al * (d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11) / 255; }
+          const cov = a / (cell * cell); if (cov < .28) continue;
+          cells.push({ x: cx + cell / 2 - pad * k, y: cy + cell / 2 - (TH + pad) * k, s: cell * .82 * Math.sqrt(cov), light: l / a > .5, r: rnd(), r2: rnd() });
+        }
+        const dc = document.createElement('canvas'); dc.width = dc.height = 24; const dg = dc.getContext('2d'); dg.fillStyle = '#C6CED9'; dg.beginPath(); dg.arc(12, 12, 1.4, 0, 7); dg.fill();
+        dots = g.createPattern(dc, 'repeat');
+      };
+      const size = () => {
+        const dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+        k = Math.min(Math.max(210, Math.min(520, W * .4)) / L, H * .3 / TH); Lk = L * k;
+        const m = W * .03; gx = Math.round(Math.min(W * .5, W - Lk - m * 2 - 4)); G = Math.round(H * .66);
+        x0 = gx - m - Lk; x1 = gx + m;                       // the truck's rear end: waiting before the line, and clear of it
+        build(); draw(shown ?? -1);
+      };
+      const type = (font, spacing = '0px') => { g.font = font; if ('letterSpacing' in g) g.letterSpacing = spacing; };
+      const wrap = (text, max) => { const lines = []; let line = ''; for (const w of text.split(' ')) { const t = line ? line + ' ' + w : w; if (line && g.measureText(t).width > max) { lines.push(line); line = w; } else line = t; } lines.push(line); return lines; };
+
+      const draw = v => {
+        shown = v;
+        const p = clamp(v), enter = part(v, -1, 0);
+        const t = part(p, .02, .6), xr = p <= 0 ? mix(-Lk - 60, x0, out(enter)) : mix(x0, x1, mix(t, soft(t), .7));    // rear end of the truck
+        const rolled = xr + Lk + 60, ang = rolled / (27 * k);
+        const sweep = soft(part(p, .62, .74)), gate = mix(gx, -30, sweep), gateA = 1 - part(p, .70, .74);
+        const mm = soft(part(p, .68, .86));                 // road into route, truck into dot
+        const bez = u => { const P = [[.16 * W, G + .03 * H], [.36 * W, G - .02 * H], [.52 * W, G - .30 * H], [.84 * W, G - .33 * H]], a = 1 - u;
+          return [0, 1].map(i => a * a * a * P[0][i] + 3 * a * a * u * P[1][i] + 3 * a * u * u * P[2][i] + u * u * u * P[3][i]); };
+        const at = bez(.46), dot = [mix(x1 + Lk / 2, at[0], mm), mix(G - 95 * k, at[1], mm)];
+
+        g.globalAlpha = 1; g.fillStyle = PAPER; g.fillRect(0, 0, W, H);
+        // the digital side of the line is the dotted sheet
+        g.save(); g.beginPath(); g.rect(Math.max(0, gate), 0, W, H); g.clip(); g.fillStyle = dots; g.fillRect(0, 0, W, H); g.restore();
+
+        // the road, which becomes the route
+        const path = () => { g.beginPath(); for (let i = 0; i <= 64; i++) { const u = i / 64, b = bez(u), x = mix(-10 + u * (W + 20), b[0], mm), y = mix(G, b[1], mm); i ? g.lineTo(x, y) : g.moveTo(x, y); } };
+        g.lineCap = 'round'; g.lineJoin = 'round';
+        if (mm === 0) {
+          g.save(); g.beginPath(); g.rect(0, 0, Math.max(0, gate), H); g.clip(); path(); g.strokeStyle = '#A9B4C4'; g.lineWidth = 1.5; g.stroke(); g.restore();
+          g.save(); g.beginPath(); g.rect(Math.max(0, gate), 0, W, H); g.clip(); path(); g.strokeStyle = rgb(ROYAL, .75); g.lineWidth = 1.5; g.setLineDash([6, 6]); g.stroke(); g.restore();
+        } else {
+          path(); g.strokeStyle = rgb(ROYAL, .16 * mm); g.lineWidth = 13; g.stroke();
+          path(); g.strokeStyle = rgb(ROYAL, mix(.75, 1, mm)); g.lineWidth = mix(1.5, 4, mm); g.stroke();
+        }
+
+        // the physical truck and its paper, on the near side of the line
+        if (gate > xr - 200 * k) {
+          g.save(); g.beginPath(); g.rect(0, 0, Math.max(0, gate), H); g.clip();
+          g.fillStyle = rgb(NAVY, .1); g.beginPath(); g.ellipse(xr + Lk / 2, G + 4 * k, Lk * .5, 7 * k, 0, 0, 7); g.fill();
+          SHEETS.forEach(s => {
+            const x = xr + (s.x + 14 * Math.sin(rolled * .011 + s.p)) * k, y = G + (s.y + 12 * Math.sin(rolled * .017 + s.q)) * k, a = part(gate - x, 0, 34 * k);
+            if (a <= 0) return;
+            g.save(); g.translate(x, y); g.rotate(s.p + s.d * rolled * .006); g.globalAlpha = a; g.fillStyle = '#fff'; g.strokeStyle = '#A9B4C4'; g.lineWidth = 1;
+            g.fillRect(-s.s * k / 2, -s.s * k * .65, s.s * k, s.s * k * 1.3); g.strokeRect(-s.s * k / 2, -s.s * k * .65, s.s * k, s.s * k * 1.3); g.restore();
+          });
+          g.translate(xr, G); g.scale(k, k); truck(g, ang); g.restore();
+        }
+
+        // the part of the truck that has crossed the line: modules, royal, each settling as it comes through
+        const R = rgb(ROYAL), Lt = rgb(LIGHT);
+        for (const c of cells) {
+          let x = xr + c.x; if (x <= gate) continue;
+          const q = part(x - gate, 0, 50 * k), loose = (1 - q) * (1 - q);
+          let y = G + c.y + (c.r - .5) * 16 * k * loose, s = c.s * (1 + .7 * loose), a = .78 + .22 * c.r2;
+          if (mm > 0) { const tm = out(part(mm * 1.35 - c.r2 * .35, 0, 1)); x = mix(x, dot[0], tm); y = mix(y, dot[1], tm); s *= 1 - tm * .8; a *= 1 - part(tm, .8, 1); if (a <= 0) continue; }
+          g.globalAlpha = a; g.fillStyle = q >= 1 ? (c.light ? Lt : R) : rgb(blend(c.light ? SILVER : NAVY, c.light ? LIGHT : ROYAL, q * 1.5));
+          g.fillRect(x - s / 2, y - s / 2, s, s);
+        }
+        g.globalAlpha = 1;
+
+        // the line itself, under the BharatTruck mark
+        const mx = Math.max(20, (W - 1240) / 2 + 32), cfs = Math.max(21, Math.min(34, W * .026)), capBottom = 70 + cfs * (W < 600 ? 3.6 : 2.4);
+        const top0 = G - TH * k - 138, top = mix(top0, Math.max(top0, capBottom + 16), part(p, .62, .65)), mark = 1 - part(p, .62, .65);
+        if (gateA > 0) {
+          g.globalAlpha = gateA; g.fillStyle = rgb(ROYAL, .07); g.fillRect(gate, top, 16, G + 96 - top);
+          g.fillStyle = R; g.fillRect(gate - .75, top, 1.5, G + 96 - top);
+          if (mark > 0) { g.globalAlpha = gateA * mark; btLogo(g, gate - 14, top0 - 38, 28); }
+          g.globalAlpha = 1;
+        }
+
+        // what was read, attached to where it was read from
+        const fade = 1 - part(p, .62, .68), fs = W < 600 ? 10.5 : 12;
+        if (fade > 0) { type(`500 ${fs}px "Geist Mono", monospace`); g.textBaseline = 'middle'; g.textAlign = 'left';
+          TAGS.forEach(tg => {
+            const ax = xr + tg.ax * k, ay = G + tg.ay * k, a = part(ax - gx - 10 * k, 0, 36 * k) * fade; if (a <= 0) return;
+            const bw = g.measureText(tg.text).width + 33, bh = 24, bx = Math.min(W - 8 - bw, Math.max(8, ax - bw / 2));
+            const by = (tg.up ? G - TH * k - 30 - bh - tg.row * 30 : G + 22 + tg.row * 30) + (1 - a) * (tg.up ? 6 : -6), lx = Math.min(bx + bw - 8, Math.max(bx + 8, ax));
+            g.globalAlpha = a; g.strokeStyle = rgb(ROYAL, .7); g.lineWidth = 1; g.beginPath(); g.moveTo(ax, ay); g.lineTo(lx, tg.up ? by + bh : by); g.stroke();
+            g.fillStyle = R; g.fillRect(ax - 3, ay - 3, 6, 6);
+            g.fillStyle = '#fff'; rr(g, bx, by, bw, bh, 5); g.fill(); g.strokeStyle = '#D0D7E0'; g.stroke();
+            g.fillStyle = R; g.fillRect(bx + 10, by + bh / 2 - 3, 6, 6); g.fillStyle = INK; g.fillText(tg.text, bx + 23, by + bh / 2 + .5);
+          }); g.globalAlpha = 1; }
+
+        // the trip on the map: the two ends, the truck as a dot, and its card
+        if (mm > 0) {
+          const ends = part(mm, .6, 1);
+          [[bez(0), 'A', 'Bhiwandi', 30], [bez(1), 'B', 'Nagpur', -26]].forEach(([pt, letter, name, off]) => {
+            g.globalAlpha = ends; g.fillStyle = INK; g.beginPath(); g.arc(pt[0], pt[1], 12, 0, 7); g.fill();
+            g.fillStyle = '#fff'; type('700 12px Geist, sans-serif'); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(letter, pt[0], pt[1] + .5);
+            g.fillStyle = INK; type('600 13px Geist, sans-serif'); g.fillText(name, pt[0], pt[1] + off);
+          });
+          g.globalAlpha = part(mm, .15, .6); g.fillStyle = rgb(ROYAL, .2); g.beginPath(); g.arc(dot[0], dot[1], 16, 0, 7); g.fill();
+          g.fillStyle = '#fff'; g.beginPath(); g.arc(dot[0], dot[1], 8.5, 0, 7); g.fill(); g.fillStyle = R; g.beginPath(); g.arc(dot[0], dot[1], 5.5, 0, 7); g.fill(); g.globalAlpha = 1;
+        }
+        const card = out(part(p, .84, .94));
+        if (card > 0) {
+          const cw = Math.min(280, W - 24), ch = 126, cx = Math.min(W - 12 - cw, Math.max(12, at[0] + 30)), cy = (W >= 700 ? at[1] + 30 : bez(0)[1] + 52) + (1 - card) * 12;
+          g.globalAlpha = card; g.save(); g.shadowColor = rgb(NAVY, .2); g.shadowBlur = 34; g.shadowOffsetY = 16; g.fillStyle = '#fff'; rr(g, cx, cy, cw, ch, 8); g.fill(); g.restore();
+          g.strokeStyle = '#D0D7E0'; g.lineWidth = 1; rr(g, cx, cy, cw, ch, 8); g.stroke();
+          g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+          g.fillStyle = '#6B7280'; type('500 10.5px Geist, sans-serif', '.06em'); g.fillText('LOAD · BT-2481', cx + 16, cy + 26);
+          g.fillStyle = '#111827'; type('700 16px Geist, sans-serif'); g.fillText('Bhiwandi → Nagpur', cx + 16, cy + 48);
+          type('500 11.5px Geist, sans-serif'); const cwid = g.measureText('In transit').width + 18;
+          g.fillStyle = '#DBEAFE'; rr(g, cx + cw - 16 - cwid, cy + 14, cwid, 22, 11); g.fill(); g.fillStyle = '#1E40AF'; g.fillText('In transit', cx + cw - 16 - cwid + 9, cy + 29);
+          const bwid = (cw - 32 - 18) / 4; for (let i = 0; i < 4; i++) { g.fillStyle = i < 1 ? R : '#E5E7EB'; rr(g, cx + 16 + i * (bwid + 6), cy + 66, bwid, 6, 3); g.fill(); if (i === 1) { g.fillStyle = R; rr(g, cx + 16 + i * (bwid + 6), cy + 66, bwid * .55, 6, 3); g.fill(); } }
+          g.fillStyle = '#6B7280'; type('400 12px Geist, sans-serif'); g.fillText('46% covered · ETA tomorrow, 11:30', cx + 16, cy + 100);
+          g.globalAlpha = 1;
+        }
+
+        // one line of words per stage, where a heading would sit
+        [[1 - part(p, .12, .17)], [part(p, .19, .24) * (1 - part(p, .58, .63))], [part(p, .66, .72)]].forEach(([a], i) => {
+          if (a <= 0) return;
+          g.globalAlpha = a; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; const y0 = 52 + (1 - a) * 8;
+          g.fillStyle = '#5B6A80'; type('400 12px "Geist Mono", monospace', '.16em'); g.fillText(CAPS[i][0].toUpperCase(), mx, y0);
+          g.fillStyle = INK; type(`600 ${cfs}px Jost, sans-serif`, '-.01em');
+          wrap(CAPS[i][1], Math.min(W - mx * 2, cfs * 15)).forEach((ln, n) => g.fillText(ln, mx, y0 + 18 + cfs * (1 + n * 1.16)));
+        });
+        g.globalAlpha = 1; if ('letterSpacing' in g) g.letterSpacing = '0px';
+      };
+      return { draw, size, get shown() { return shown; } };
+    }
+
+    function handoffScene(cv, full) {
+      const g = cv.getContext('2d'), SITE = 'bharattruck.net', DUR = 4.7;
+      let W = 0, H = 0, k = 1, Lk = 200, cell = 3, cells = [], win = { x: 0, y: 0, w: 0, h: 0 }, road = 0, park = 0, btn = { x: 0, y: 0, w: 0, h: 0 }, shown = 0;
+      let seed = 90210; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+      const build = () => {
+        const pad = 6, o = document.createElement('canvas'); o.width = Math.ceil((L + pad * 2) * k); o.height = Math.ceil((TH + pad * 2) * k);
+        const c = o.getContext('2d', { willReadFrequently: true }); c.translate(pad * k, (TH + pad) * k); c.scale(k, k); truck(c, 0);
+        const d = c.getImageData(0, 0, o.width, o.height).data; cell = Math.max(3, Math.round(6.5 * k)); cells = []; seed = 90210;
+        for (let cy = 0; cy + cell <= o.height; cy += cell) for (let cx = 0; cx + cell <= o.width; cx += cell) {
+          let a = 0, l = 0;
+          for (let y = cy; y < cy + cell; y++) for (let x = cx; x < cx + cell; x++) { const i = (y * o.width + x) * 4, al = d[i + 3] / 255; a += al; l += al * (d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11) / 255; }
+          const cov = a / (cell * cell); if (cov < .28) continue;
+          cells.push({ x: cx + cell / 2 - pad * k, y: cy + cell / 2 - (TH + pad) * k, s: cell * .9 * Math.sqrt(cov), light: l / a > .5, r: rnd() });
+        }
+      };
+      const size = () => {
+        const dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const wide = W >= 700, ww = wide ? Math.min(540, (W - 20) * .46) : (W - 20) * .86;
+        win = { x: W - 20 - ww, y: 14, w: ww, h: H - 54 };
+        Lk = Math.min(250, ww * .46); k = Lk / L;
+        road = win.y + win.h - (wide ? 92 : 88); park = win.x + ww - Lk - (wide ? 40 : 18);
+        btn = wide ? { x: win.x + 24, y: road + 22, w: 236, h: 46 } : { x: win.x + 16, y: road + 22, w: ww - 32, h: 46 };
+        build(); draw(shown);
+      };
+      const type = (font, spacing = '0px') => { g.font = font; if ('letterSpacing' in g) g.letterSpacing = spacing; };
+
+      const draw = t => {
+        shown = t;
+        g.globalAlpha = 1; g.fillStyle = PAPER; g.fillRect(0, 0, W, H);
+        // the road off this page
+        g.strokeStyle = rgb(ROYAL, .75); g.lineWidth = 1.5; g.setLineDash([6, 6]); g.beginPath(); g.moveTo(0, road); g.lineTo(win.x * out(part(t, 0, .7)), road); g.stroke(); g.setLineDash([]);
+
+        // the window
+        const wa = part(t, .15, .6);
+        if (wa > 0) {
+          g.save(); g.globalAlpha = wa; g.translate(0, (1 - out(part(t, .15, .8))) * 12);
+          g.save(); g.shadowColor = rgb(NAVY, .2); g.shadowBlur = 26; g.shadowOffsetY = 10; g.fillStyle = '#fff'; rr(g, win.x, win.y, win.w, win.h, 10); g.fill(); g.restore();
+          g.fillStyle = '#F5F7FA'; g.beginPath(); g.roundRect(win.x, win.y, win.w, 38, [10, 10, 0, 0]); g.fill();
+          g.strokeStyle = '#D0D7E0'; g.lineWidth = 1; rr(g, win.x, win.y, win.w, win.h, 10); g.stroke(); g.fillStyle = '#D0D7E0'; g.fillRect(win.x, win.y + 38, win.w, 1);
+          for (let i = 0; i < 3; i++) { g.fillStyle = '#CBD5E1'; g.beginPath(); g.arc(win.x + 18 + i * 14, win.y + 19, 4, 0, 7); g.fill(); }
+          // the address, typed
+          const pw = Math.min(250, win.w - 120), px = win.x + (win.w - pw) / 2, py = win.y + 7;
+          g.fillStyle = '#fff'; rr(g, px, py, pw, 24, 12); g.fill(); g.strokeStyle = '#D0D7E0'; g.stroke();
+          const n = Math.floor(part(t, .9, 1.9) * SITE.length + .001), typed = SITE.slice(0, n);
+          type('500 12px "Geist Mono", monospace'); g.textAlign = 'left'; g.textBaseline = 'middle';
+          g.fillStyle = rgb(ROYAL); g.fillRect(px + 12, py + 9, 6, 6); g.fillStyle = INK; g.fillText(typed, px + 26, py + 12.5);
+          if (t > .7 && t < 2.5 && (n < SITE.length ? true : Math.floor(t * 3) % 2 === 0)) g.fillRect(px + 27 + g.measureText(typed).width, py + 6, 1.5, 12);
+          // the road inside, and the page that builds once the truck is in
+          g.fillStyle = '#D0D7E0'; g.fillRect(win.x + 1, road, win.w - 2, 1.5);
+          const cx = win.x + 24, cy = win.y + 60, cw = win.w - 48, lp = out(part(t, 2.3, 2.65));
+          if (lp > 0) btLogo(g, cx + 15 - 15 * lp, cy + 15 - 15 * lp, 30 * lp);
+          g.globalAlpha = wa * part(t, 2.45, 2.75); g.fillStyle = '#111827'; type('700 15px Geist, sans-serif'); g.fillText('BharatTruck', cx + 40, cy + 16); g.globalAlpha = wa;
+          [[46, 14, .62, NAVY], [68, 14, .44, NAVY], [94, 8, .7, SILVER], [108, 8, .52, SILVER]].forEach(([dy, bh, f, col], i) => {
+            const q = out(part(t, 2.5 + i * .12, 2.95 + i * .12)); if (q <= 0) return; g.fillStyle = rgb(col, col === NAVY ? .92 : 1); rr(g, cx, cy + dy, cw * f * q, bh, 4); g.fill(); });
+          if (full) {
+            const ba = part(t, 3.0, 3.3), sc = mix(.96, 1, out(part(t, 3.0, 3.4)));
+            if (ba > 0) { g.save(); g.globalAlpha = wa * ba; g.translate(btn.x + btn.w / 2, btn.y + btn.h / 2); g.scale(sc, sc); g.translate(-btn.w / 2, -btn.h / 2);
+              g.fillStyle = rgb(ROYAL); rr(g, 0, 0, btn.w, btn.h, 5); g.fill(); g.fillStyle = '#fff'; type('600 15px "Helvetica Neue", Helvetica, Arial, sans-serif'); g.textAlign = 'center';
+              const label = 'Go to bharattruck.net', tw = g.measureText(label).width; g.fillText(label, btn.w / 2 - 11, btn.h / 2 + 1);
+              g.strokeStyle = '#fff'; g.lineWidth = 1.6; const ix = btn.w / 2 - 11 + tw / 2 + 10, iy = btn.h / 2 - 6; g.beginPath(); g.moveTo(ix + 2, iy + 10); g.lineTo(ix + 10, iy + 2); g.moveTo(ix + 3, iy + 2); g.lineTo(ix + 10, iy + 2); g.lineTo(ix + 10, iy + 9); g.stroke(); g.restore(); }
+            const ring = part(t, 3.5, 4.5); if (ring > 0 && ring < 1) { const e = out(ring) * 12; g.globalAlpha = .9 * (1 - ring); g.strokeStyle = rgb(ROYAL); g.lineWidth = 1.5; rr(g, btn.x - e, btn.y - e, btn.w + e * 2, btn.h + e * 2, 5 + e * .4); g.stroke(); }
+          }
+          g.restore();
+        }
+
+        // the truck: pale modules on the road, solid royal once inside the window
+        const dt = part(t, .2, 2.55), xr = mix(-Lk - 30, park, mix(dt, soft(dt), .5) * .55 + out(dt) * .45), R = rgb(ROYAL), Lt = rgb(LIGHT);
+        for (const c of cells) {
+          const x = xr + c.x, q = part(x - win.x, 0, 34 * k + 8), loose = (1 - q) * (1 - q), s = c.s * (x > win.x ? 1 + .6 * loose : 1);
+          g.globalAlpha = x > win.x ? mix(.55, .86 + .14 * c.r, q) : .55; g.fillStyle = q >= 1 ? (c.light ? Lt : R) : x > win.x ? rgb(blend(LIGHT, c.light ? LIGHT : ROYAL, q)) : Lt;
+          g.fillRect(x - s / 2, road + c.y - s / 2, s, s);
+        }
+        g.globalAlpha = 1;
+
+        if (full) {     // the words, as they stand on the page
+          g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillStyle = INK; type('600 32px Jost, sans-serif', '-.01em'); g.fillText('Ready to run a trip?', 0, 62);
+          g.fillStyle = '#4D5B70'; type('400 17px "Helvetica Neue", Helvetica, Arial, sans-serif'); g.fillText('BharatTruck lives on its own site.', 0, 96); g.fillText('This is the road to it.', 0, 122);
+          g.strokeStyle = INK; g.lineWidth = 1; rr(g, .5, 146.5, 196, 45, 5); g.stroke(); g.fillStyle = INK; type('600 15px "Helvetica Neue", Helvetica, Arial, sans-serif'); g.textAlign = 'center'; g.fillText('Ask for a demo first', 98, 174);
+        }
+        if ('letterSpacing' in g) g.letterSpacing = '0px';
+      };
+      return { draw, size, DUR, get button() { return btn; }, get shown() { return shown; } };
+    }
+
+    (() => {
+    const cv = document.getElementById('btScene'), track = cv && cv.closest('.bt-track');
+    if (!cv || still || innerHeight < 520) return;
+    track.classList.add('on'); document.getElementById('bharattruck').classList.add('has-scene');
+    const pin = track.firstElementChild, sc = truckScene(cv);
+    // -1..0 as the stage scrolls up into place, 0..1 across the pinned stretch (finished a little before it lets go)
+    const want = () => { const top = track.getBoundingClientRect().top - nav.offsetHeight, run = track.offsetHeight - pin.offsetHeight;
+      return top > 0 ? -clamp(top / (innerHeight - nav.offsetHeight)) : part(-top / run, 0, .93); };
+    let running = false, last = 0;
+    const step = now => { const dt = Math.min(.1, (now - last) / 1000); last = now; const to = want(), next = sc.shown + (to - sc.shown) * (1 - Math.exp(-dt * 6));
+      if (Math.abs(to - next) < .0015) { sc.draw(to); running = false; return; } sc.draw(next); requestAnimationFrame(step); };
+    const move = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); } };
+    Promise.all(['600 30px Jost', '500 12px "Geist Mono"', '400 12px "Geist Mono"', '700 16px Geist', '600 13px Geist', '500 12px Geist', '400 12px Geist'].map(f => document.fonts.load(f))).catch(() => {}).then(() => {
+      sc.size(); sc.draw(want());
+      new ResizeObserver(() => { sc.size(); sc.draw(want()); }).observe(cv);
+      new IntersectionObserver(es => { if (es[0].isIntersecting) { addEventListener('scroll', move, {passive:true}); move(); } else removeEventListener('scroll', move); }, {rootMargin:'100% 0px'}).observe(track);
+    });
+    })();
+
+    (() => {
+      const go = document.getElementById('btGo'), cv = document.getElementById('btGoCv'), goBtn = go && go.querySelector('.hand-btn');
+      if (!go || !cv || !goBtn) return;
+      go.classList.add('drawn');
+      const sc = handoffScene(cv, false);
+      const place = () => { const b = sc.button; Object.assign(goBtn.style, {left: b.x + 'px', top: b.y + 'px', width: b.w + 'px', height: b.h + 'px'}); };
+      const play = () => { const t0 = performance.now();
+        const step = now => { const t = Math.min(sc.DUR, (now - t0) / 1000); sc.draw(t); if (t >= 3) go.classList.add('arrived'); if (t < sc.DUR) requestAnimationFrame(step); };
+        requestAnimationFrame(step); };
+      Promise.all(['600 30px Jost', '500 12px "Geist Mono"', '700 15px Geist'].map(f => document.fonts.load(f))).catch(() => {}).then(() => {
+        sc.size(); place();
+        if (still) { sc.draw(sc.DUR); go.classList.add('arrived'); }
+        new ResizeObserver(() => { sc.size(); place(); }).observe(cv);
+        if (!still) { const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); play(); } }, {threshold:.55}); io.observe(cv); }
+      });
+    })();
+  })();
 })();
 </script>
 </body>
