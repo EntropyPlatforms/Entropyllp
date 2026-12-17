@@ -322,7 +322,7 @@ function Advisors() {
         n="05"
         eyebrow="Leadership & advisory"
         title="Decades of industry experience, on your side."
-        right="Entropy LLP · HCL · Samsung R&D"
+        right="Tata Steel · HCL · Samsung R&D"
       />
       <p className="mt-6 max-w-3xl text-base leading-relaxed text-muted-light">{ADVISORS_INTRO}</p>
       <div className="mt-10 grid gap-4 lg:grid-cols-3">
